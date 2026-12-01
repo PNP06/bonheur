@@ -24,6 +24,8 @@ Le site a la même structure que [Psytest](https://psytest.ddlab.fr) : même cha
 | L’Art d’être heureux | `#art/adulte`, `#art/jeunesse` | Les 50 règles, par ressenti, thème ou au hasard. |
 | Méthode et sources | `#methode` | Principes, niveaux de preuve, calcul du questionnaire, documents complémentaires (`#lire/<document>`). |
 
+**Progression jamais perdue** (1er décembre 2026) : tout est gardé dans ce navigateur à chaque geste, sans rien envoyer. Dans les racines, les réponses de chaque notion et l’étape ouverte de chaque chapitre, et les réponses du test final (`bonheur-comprendre-v1`, rejouées au retour) ; dans le test, les réponses (`bonheur-questionnaire-v3`) et la question ouverte (`bonheur-lieu-v1`, dernier endroit des racines, du test ou de la fleur). En revenant sur le site par son adresse, on reprend là où l’on s’était arrêté, avec un court message, sans la fenêtre d’accueil ; celle-ci ne s’ouvre qu’une fois par onglet. Les boutons « Faire une pause » et « Enregistrer ma progression » restent, pour changer d’appareil ou garder une trace (fichier de reprise).
+
 Les anciennes adresses (`#/synthese`, `#/guide`, `#/lire/…`, `#/art-heureux/…`, `#/tableau-de-bord`, `#/sources`) redirigent vers les nouvelles. Les réponses déjà enregistrées dans le navigateur sont conservées (même clé de stockage).
 
 ### Journal du questionnaire

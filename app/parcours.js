@@ -10,13 +10,15 @@ import { diplomeCle, cleValide, cleTexte, cleDepuisTexte, dipAujourdhui } from '
 
 const PARCOURS_KEY = 'bonheur-comprendre-v1';
 // cle : la clé du diplôme, dès le test final terminé ; ouvert : le diplôme a été téléchargé ou chargé.
-const pState = { done: new Set(), quiz: false, premier: null, cle: null, ouvert: false };
+// encours : pour chaque chapitre, les réponses déjà données et l'étape où l'on était ; qz : les réponses du test final.
+// Ils permettent de reprendre exactement où l'on s'était arrêté après avoir fermé l'onglet (demande de David, 1er décembre 2026).
+const pState = { done: new Set(), quiz: false, premier: null, cle: null, ouvert: false, encours: {}, qz: null };
 
 /** Stockage du navigateur, s'il existe (absent dans les tests node). */
 const pStore = () => { try { return globalThis.localStorage || null; } catch { return null; } };
 
 function pSave() {
-  try { pStore()?.setItem(PARCOURS_KEY, JSON.stringify({ done: [...pState.done], quiz: pState.quiz, premier: pState.premier, cle: pState.cle ? cleTexte(pState.cle) : '', ouvert: pState.ouvert })); } catch { /* stockage indisponible */ }
+  try { pStore()?.setItem(PARCOURS_KEY, JSON.stringify({ done: [...pState.done], quiz: pState.quiz, premier: pState.premier, cle: pState.cle ? cleTexte(pState.cle) : '', ouvert: pState.ouvert, encours: pState.encours, qz: pState.qz })); } catch { /* stockage indisponible */ }
 }
 
 /** Relit l'état gardé dans ce navigateur. */
@@ -30,7 +32,30 @@ export function parcoursLoad() {
     const k = cleDepuisTexte(raw.cle);
     if (k && cleValide(k)) { pState.cle = k; pState.ouvert = !!raw.ouvert; if (raw.ouvert) { CHAPTERS.forEach((c) => pState.done.add(c.id)); pState.quiz = true; } }
     else if (pState.quiz) pState.cle = diplomeCle(dipAujourdhui(), pState.premier);
+    const ec = raw.encours && typeof raw.encours === 'object' ? raw.encours : {};
+    Object.keys(ec).forEach((id) => { if (CHAPTERS.some((c) => c.id === id) && enCoursValide(ec[id])) pState.encours[id] = ec[id]; });
+    if (enCoursValide(raw.qz)) pState.qz = raw.qz;
   } catch { /* état illisible : on repart de zéro */ }
+}
+
+/** Une progression en cours lisible : { ev: [[type, i, j?], …], step?: nombre }. */
+function enCoursValide(x) {
+  return !!x && Array.isArray(x.ev) && x.ev.length < 500 && x.ev.every((e) => Array.isArray(e) && typeof e[0] === 'string' && e.slice(1).every(Number.isInteger))
+    && (x.step === undefined || Number.isInteger(x.step));
+}
+/** Où l'on en était dans un chapitre (réponses données, étape ouverte), ou null. */
+export const chapitreEnCours = (id) => pState.encours[id] || null;
+/** Garde la progression d'un chapitre dans ce navigateur, à chaque réponse et à chaque étape. */
+export function noteChapitre(id, x) {
+  if (!CHAPTERS.some((c) => c.id === id) || !enCoursValide(x)) return;
+  pState.encours[id] = { ev: x.ev, step: x.step }; pSave();
+}
+/** Où l'on en était dans le test final, ou null. */
+export const quizEnCours = () => pState.qz;
+/** Garde les réponses du test final (null pour l'effacer quand on le recommence). */
+export function noteQuiz(x) {
+  if (x !== null && !enCoursValide(x)) return;
+  pState.qz = x; pSave();
 }
 
 /** Vrai si les trois notions du chapitre ont été appliquées (pendant cette visite ou une précédente). */
@@ -92,6 +117,6 @@ export function parcoursFromCode(code) {
 
 /** Remet tout à zéro (tests, et « Effacer ma progression »). */
 export function parcoursReset() {
-  pState.done.clear(); pState.quiz = false; pState.premier = null; pState.cle = null; pState.ouvert = false;
+  pState.done.clear(); pState.quiz = false; pState.premier = null; pState.cle = null; pState.ouvert = false; pState.encours = {}; pState.qz = null;
   try { pStore()?.removeItem(PARCOURS_KEY); } catch { /* rien */ }
 }

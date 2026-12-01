@@ -11,7 +11,7 @@ import { fleurSVG, petalsOf } from './fleur.js';
 import { comprendreHTML, comprendreSpy, resetComprendreSpy, comprendrePageOf } from './comprendre.js';
 import { wireFormation, RAPPELS, cxSteps } from './formation.js';
 import { presentationHTML } from './presentation.js';
-import { parcoursLoad, chapitreFini, chapitreTermine, quizFini, comprendreFini, chapitresRestants, parcoursCode, parcoursFromCode, diplomeActuel, diplomeOuvert, diplomeTelecharge, diplomeCharge } from './parcours.js';
+import { parcoursLoad, chapitreFini, chapitreTermine, chapitreEnCours, noteChapitre, quizEnCours, noteQuiz, quizFini, comprendreFini, chapitresRestants, parcoursCode, parcoursFromCode, diplomeActuel, diplomeOuvert, diplomeTelecharge, diplomeCharge } from './parcours.js';
 import { dessinerDiplome, dipPolicesPretes, diplomePNG, diplomeNomFichier, lireCle, cleValide } from './diplome.js';
 import { QUIZ } from './formation.js';
 import { artHTML, artBind } from './art.js';
@@ -37,6 +37,21 @@ function loadAnswers() {
 }
 function saveAnswers() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.q)); } catch { /* stockage indisponible : le fichier de reprise reste possible */ }
+}
+// Le dernier endroit du parcours (racines, test, fleur) et, dans le test, la question ouverte : au retour sur le site,
+// on y revient tout seul (demande de David, 1er décembre 2026). Les pages annexes ne le changent pas.
+const LIEU_KEY = 'bonheur-lieu-v1';
+function saveLieu() {
+  const v = state.view;
+  if (!['comprendre', 'screen', 'end'].includes(v)) return;
+  try { localStorage.setItem(LIEU_KEY, JSON.stringify({ h: location.hash, p: v === 'screen' ? state.pos : null })); } catch { /* rien */ }
+}
+function loadLieu() {
+  try {
+    const x = JSON.parse(localStorage.getItem(LIEU_KEY) || 'null');
+    if (!x || typeof x.h !== 'string' || !/^#(comprendre|questionnaire\/\d+|plan)\b/.test(x.h)) return null;
+    return { h: x.h, p: x.p === 'open' || x.p === 'review' || Number.isInteger(x.p) ? x.p : null };
+  } catch { return null; }
 }
 const started = () => progress(cfg, state.q).answered > 0;
 // Le test s'ouvre avec le diplôme des racines du bonheur, téléchargé ou chargé (décisions de David, 1er décembre 2026,
@@ -126,7 +141,7 @@ function route() {
   else if (page === 'questionnaire' && sub[0] && /^\d+$/.test(sub[0])) {
     const screen = Math.min(Math.max(+sub[0] - 1, 0), cfg.domains.length - 1);
     // Nouvelle partie : on arrive sur son ouverture (ou sur son résumé quand on revient en arrière).
-    if (state.view !== 'screen' || screen !== state.screen) state.pos = state.landing || 'open';
+    if (state.view !== 'screen' || screen !== state.screen) state.pos = state.landing ?? 'open';
     state.landing = null;
     state.view = 'screen'; state.screen = screen;
   }
@@ -529,6 +544,7 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 function show(focus = true) {
   clearTimeout(advanceTimer);
   render();
+  saveLieu();
   window.scrollTo(0, 0);
   state.notice = null;
   if (focus) $('#q-label')?.focus({ preventScroll: true });
@@ -644,6 +660,7 @@ function bind() {
     document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => { state.pos = Number(b.dataset.jump); show(); }));
   }
   wireFormation(document, {
+    saved: chapitreEnCours, keep: noteChapitre, quizSaved: quizEnCours, quizKeep: noteQuiz,
     onStep: (k, total) => {
       const steps = cxSteps(state.sub[0]);
       if ($('#cx-jt')) $('#cx-jt').textContent = steps[k] || '';
@@ -702,7 +719,7 @@ function wireDiplome() {
 
 // ---------- Fenêtre d'accueil ----------
 // Comme dans Papillon (app/main.js, BIENVENUE) : à l'ouverture du site, quelle que soit la page d'arrivée, une fois par
-// chargement. Rien n'est mémorisé pour elle. Le texte dit où restent les données : ici, dans ce navigateur.
+// onglet (un rechargement ne la rouvre pas), et pas quand on reprend son parcours. Le texte dit où restent les données : ici, dans ce navigateur.
 const BIENVENUE = {
   titre: 'La méthode Fleur est faite pour t’aider',
   texte: 'Elle se fait en deux temps. <b>D’abord les racines</b> : huit chapitres courts pour comprendre, qui expliquent puis font appliquer, puis un test final qui te délivre un diplôme. <b>Ensuite le test</b> : une centaine de questions sur douze domaines de ta vie, et un rapport qui te dit par quoi commencer.',
@@ -721,6 +738,16 @@ function openBienvenue() {
   d.setAttribute('aria-labelledby', 'welcome-title');
   $('#welcome-resume', d).addEventListener('click', () => { d.close(); openResume(); });
   d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+}
+
+/** Petit message qui s'efface tout seul (lu par les lecteurs d'écran). */
+function toast(text) {
+  const t = document.createElement('p');
+  t.className = 'bh-toast'; t.setAttribute('role', 'status'); t.textContent = text;
+  document.body.append(t);
+  setTimeout(() => t.classList.add('out'), 6000);
+  setTimeout(() => t.remove(), 6600);
+  t.addEventListener('click', () => t.remove());
 }
 
 // ---------- Pause et reprise par fichier ----------
@@ -801,6 +828,7 @@ function onRoute() {
   document.querySelectorAll('dialog[open]').forEach((d) => d.close()); // une fenêtre ne suit pas d'une page à l'autre
   route();
   render();
+  saveLieu();
   // Lien direct vers une sous-partie : #comprendre/<chapitre>/<ancre>, #lire/<doc>/<ancre>
   const target = state.view === 'comprendre' && state.sub[1] ? `ch-${state.sub[0]}-${state.sub[1]}` : state.view === 'lire' && state.sub[1] ? `doc-${state.sub[1]}` : '';
   const el = target && document.getElementById(target);
@@ -821,8 +849,19 @@ try {
   parcoursLoad();
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('hashchange', onRoute);
+  // Retour sur le site sans adresse précise : on reprend là où l'on s'était arrêté, sans fenêtre d'accueil.
+  // Une fois par onglet : recharger la page laisse où l'on est, sans rouvrir la fenêtre d'accueil.
+  let vu = false;
+  try { vu = !!sessionStorage.getItem('bonheur-vu'); sessionStorage.setItem('bonheur-vu', '1'); } catch { /* rien */ }
+  const lieu = !vu && !location.hash && loadLieu();
+  const reprise = lieu && (lieu.h.startsWith('#comprendre') || qOpen());
+  if (reprise) {
+    if (lieu.p !== null) state.landing = lieu.p;
+    history.replaceState(null, '', lieu.h);
+  }
   onRoute();
-  if (!document.querySelector('dialog[open]')) openBienvenue();
+  if (reprise) toast('Tu reprends là où tu t’étais arrêté. Ta progression est gardée dans ce navigateur.');
+  else if (!vu && !document.querySelector('dialog[open]')) openBienvenue();
 } catch (e) {
   $('#app').innerHTML = `<p class="note alert" style="margin-top:32px">Le site n’a pas pu se charger (${esc(e.message)}). Recharge la page.</p>`;
 }
