@@ -288,7 +288,7 @@ function openingView(d) {
   const whens = [...new Set(d.questions.map((_, i) => questionParts(d, i).when))];
   let body;
   if (st.skipped) {
-    body = `<div class="note gate"><p>Vous avez indiqué que ce domaine ne vous concerne pas en ce moment : il n’entre pas dans le plan.</p><div class="actions"><button class="btn primary" id="next">${state.screen === n - 1 ? 'Voir ma fleur' : 'Partie suivante'}${icon('right')}</button><button class="btn small" id="unskip">Y répondre finalement</button></div></div>`;
+    body = `<div class="note gate"><p>Tu as indiqué que ce domaine ne te concerne pas en ce moment : il n’entre pas dans le plan.</p><div class="actions"><button class="btn primary" id="next">${state.screen === n - 1 ? 'Voir ma fleur' : 'Partie suivante'}${icon('right')}</button><button class="btn small" id="unskip">Y répondre finalement</button></div></div>`;
   } else {
     body = `<div class="actions"><button class="btn primary big" id="begin">${st.answered && !st.complete ? 'Reprendre' : st.complete ? 'Revoir mes réponses' : 'Commencer'}${icon('right')}</button>${d.optional ? '<button class="btn" id="skip-domain">Ce domaine ne me concerne pas</button>' : ''}</div>`;
   }
@@ -297,11 +297,11 @@ function openingView(d) {
     <h2 tabindex="-1" id="q-label">${esc(d.title)}</h2>
     <p class="opening-focus">${esc(d.focus)}</p>
     <p class="when-big">${icon('clock')}<span>${esc(WHEN_DEFAULT)}</span></p>
-    <p class="muted">${d.questions.length} questions${st.answered ? `, dont ${st.answered} déjà répondue${st.answered > 1 ? 's' : ''}` : ''}. ${whens.length > 1 ? 'Elles portent sur votre situation de ces dernières semaines, sauf quand une autre période est indiquée au-dessus de la question.' : 'Répondez selon votre situation réelle, pas selon celle que vous voudriez.'}</p>
+    <p class="muted">${d.questions.length} questions${st.answered ? `, dont ${st.answered} déjà répondue${st.answered > 1 ? 's' : ''}` : ''}. ${whens.length > 1 ? 'Elles portent sur ta situation de ces dernières semaines, sauf quand une autre période est indiquée au-dessus de la question.' : 'Réponds selon ta situation réelle, pas selon celle que tu voudrais.'}</p>
     ${RAPPELS[d.id] ? `<p class="step-chrys"><b>Rappel des racines, <a href="#comprendre/${RAPPELS[d.id][0]}">chapitre ${CHAPTERS.findIndex((c) => c.id === RAPPELS[d.id][0]) + 1}</a>.</b> ${esc(RAPPELS[d.id][1])}</p>` : ''}
-    ${d.optional ? '<p class="muted small">Cette partie est facultative : si elle ne vous concerne pas en ce moment, elle n’entre pas dans le calcul.</p>' : ''}
-    ${state.screen === Math.floor(n / 2) ? `<p class="bh-midway"><b>Point d’étape · la moitié du chemin.</b> ${state.screen} parties sur ${n} : la fleur a déjà ${summaries(cfg, state.q).filter((x) => x.score !== null).length} pétales. C’est un bon moment pour une pause : « Pause et sauvegarde » garde vos réponses.</p>` : ''}
-    ${first ? `<p class="kbd-tip"><b>Pour aller vite.</b> Touchez une réponse : la question suivante arrive d’elle-même, au même endroit. « Précédente » permet toujours de revenir.<span class="only-fine"> Sur ordinateur, les touches <kbd>1</kbd> à <kbd>5</kbd> répondent, <kbd>←</kbd> pour revenir, <kbd>→</kbd> pour passer.</span></p>` : ''}
+    ${d.optional ? '<p class="muted small">Cette partie est facultative : si elle ne te concerne pas en ce moment, elle n’entre pas dans le calcul.</p>' : ''}
+    ${state.screen === Math.floor(n / 2) ? `<p class="bh-midway"><b>Point d’étape · la moitié du chemin.</b> ${state.screen} parties sur ${n} : la fleur a déjà ${summaries(cfg, state.q).filter((x) => x.score !== null).length} pétales. C’est un bon moment pour une pause : « Pause et sauvegarde » garde tes réponses.</p>` : ''}
+    ${first ? `<p class="kbd-tip"><b>Pour aller vite.</b> Touche une réponse : la question suivante arrive d’elle-même, au même endroit. « Précédente » permet toujours de revenir.<span class="only-fine"> Sur ordinateur, les touches <kbd>1</kbd> à <kbd>5</kbd> répondent, <kbd>←</kbd> pour revenir, <kbd>→</kbd> pour passer.</span></p>` : ''}
     ${body}
   </section>`;
 }
@@ -320,15 +320,15 @@ function reviewView(d) {
   return `<section class="review">
     <p class="k">Fin de la partie ${state.screen + 1}</p>
     <h2 tabindex="-1" id="q-label">${esc(d.title)}</h2>
-    <p class="muted">${missing ? `${missing} question${missing > 1 ? 's' : ''} sans réponse. Vous pouvez y revenir, ou continuer : rien n’est bloquant.` : 'Toutes les questions ont une réponse.'} Touchez une ligne pour changer la réponse.</p>
+    <p class="muted">${missing ? `${missing} question${missing > 1 ? 's' : ''} sans réponse. Tu peux y revenir, ou continuer : rien n’est bloquant.` : 'Toutes les questions ont une réponse.'} Touche une ligne pour changer la réponse.</p>
     <ol class="rv-list">${d.questions.map(row).join('')}</ol>
     ${enough ? `<div class="rv-result lvl-${cls.lvl}"><p class="pre-label">Ce que donne ce domaine</p><p><b>${esc(capFirst(cls.label))}</b> · ${st.score.toFixed(1).replace('.', ',')} sur 4</p></div>` : ''}
-    <figure class="rv-fleur">${fleurSVG(petalsOf(summaries(cfg, state.q)), { center: 'Vous', title: 'Votre fleur en train de se dessiner', cls: 'fl-mini' })}<figcaption><b>Votre fleur se dessine.</b> ${summaries(cfg, state.q).filter((x) => x.score !== null).length} pétale${summaries(cfg, state.q).filter((x) => x.score !== null).length > 1 ? 's' : ''} sur ${cfg.domains.length}. Elle sera complète à la fin du test.</figcaption></figure>
+    <figure class="rv-fleur">${fleurSVG(petalsOf(summaries(cfg, state.q)), { center: 'Toi', title: 'Ta fleur en train de se dessiner', cls: 'fl-mini' })}<figcaption><b>Ta fleur se dessine.</b> ${summaries(cfg, state.q).filter((x) => x.score !== null).length} pétale${summaries(cfg, state.q).filter((x) => x.score !== null).length > 1 ? 's' : ''} sur ${cfg.domains.length}. Elle sera complète à la fin du test.</figcaption></figure>
     <div class="bh-help">
       <div><b>Si ce domaine ressort bas</b><p>${esc(d.primaryActions?.[0] || d.actions)}</p></div>
       <div><b>Si ce domaine est solide</b><p>${esc(d.maintain)}</p></div>
     </div>
-    ${last ? `<div class="bh-before"><p class="pre-label">Avant de voir votre fleur</p><ol>
+    ${last ? `<div class="bh-before"><p class="pre-label">Avant de voir ta fleur</p><ol>
       <li><b>Ce n’est pas une note</b> : douze pétales, qui peuvent aller dans des sens différents.</li>
       <li><b>Le rouge d’abord</b> : trois pétales au plus à travailler, le reste est à protéger.</li>
       <li><b>Une à trois actions</b>, sept jours, puis on regarde ce qui a bougé.</li></ol></div>` : ''}
@@ -377,15 +377,15 @@ const reportFil = (id) => `<ol class="fil" id="${id}">${REPORT_SECTIONS.map(([si
 function endView() {
   const pr = progress(cfg, state.q);
   const complete = pr.done === pr.total;
-  return `${header('Votre fleur et votre plan', `${pr.answered} réponses sur ${pr.total}`)}
+  return `${header('Ta fleur et ton plan', `${pr.answered} réponses sur ${pr.total}`)}
   <div class="layout">
     <aside class="rail rail-left" aria-label="Sommaire du rapport"><p class="rail-title">Sommaire</p>${reportFil('rep-fil')}</aside>
     <div class="content">
       <section class="toolbar">
         <div style="display:grid;gap:8px">
-          <p class="eyebrow">Étape 3 sur 3 · Votre fleur</p>
-          <h2>${complete ? 'Votre fleur est prête' : 'Votre fleur, à compléter'}</h2>
-          <p class="sub">${pr.answered} réponses sur ${pr.total}. ${complete ? 'Gardez-le, testez une à trois actions pendant 7 jours, puis réévaluez dans 2 à 4 semaines.' : 'Les résultats sont provisoires : vous pouvez revenir compléter les domaines à tout moment, le plan se met à jour.'}</p>
+          <p class="eyebrow">Étape 3 sur 3 · Ta fleur</p>
+          <h2>${complete ? 'Ta fleur est prête' : 'Ta fleur, à compléter'}</h2>
+          <p class="sub">${pr.answered} réponses sur ${pr.total}. ${complete ? 'Garde-le, teste une à trois actions pendant 7 jours, puis réévalue dans 2 à 4 semaines.' : 'Les résultats sont provisoires : tu peux revenir compléter les domaines à tout moment, le plan se met à jour.'}</p>
         </div>
         <div class="meta-form">
           <label for="meta-who">Prénom ou initiales (facultatif)<input id="meta-who" value="${esc(state.meta.who)}" autocomplete="off"></label>
@@ -397,7 +397,7 @@ function endView() {
           <button class="btn" id="pause2">${icon('download')}Mes réponses (fichier de reprise)</button>
           <button class="btn ghost" id="back">${icon('left')}Revenir aux questions</button>
         </div>
-        <p class="privacy" id="sum-status" aria-live="polite">${icon('lock')}<span>Rien ne quitte votre navigateur. Pour le PDF : dans la fenêtre d’impression, choisissez « Enregistrer au format PDF ».</span></p>
+        <p class="privacy" id="sum-status" aria-live="polite">${icon('lock')}<span>Rien ne quitte ton navigateur. Pour le PDF : dans la fenêtre d’impression, choisis « Enregistrer au format PDF ».</span></p>
         <p class="bh-reset"><button class="hv-linkbtn" id="reset" type="button">Effacer mes réponses de ce navigateur</button></p>
       </section>
       <details class="runhead only-narrow" id="runhead"><summary><span class="rh-k" id="rh-k">Résumé</span><span class="rh-s" id="rh-s"></span></summary>${reportFil('rep-fil-2')}</details>
@@ -416,7 +416,7 @@ function exempleView() {
       <section class="bh-exbanner">
         <p class="pill-k">Exemple fictif</p>
         <h2>Le rapport de Camille</h2>
-        <p>Camille, 41 ans, n’existe pas : ses réponses ont été inventées. Le rapport ci-dessous est celui que le test calcule pour elle, de la même façon qu’il le fera pour vous.</p>
+        <p>Camille, 41 ans, n’existe pas : ses réponses ont été inventées. Le rapport ci-dessous est celui que le test calcule pour elle, de la même façon qu’il le fera pour toi.</p>
         <div class="actions"><a class="btn primary" href="#comprendre">Entrer dans les racines</a><a class="btn" href="#questionnaire">Faire le test</a><a class="btn ghost" href="#">${icon('left')}Retour à l’accueil</a></div>
       </section>
       <details class="runhead only-narrow" id="runhead"><summary><span class="rh-k" id="rh-k">Synthèse</span><span class="rh-s" id="rh-s"></span></summary>${reportFil('rep-fil-2')}</details>
@@ -434,7 +434,7 @@ function render() {
   resetComprendreSpy();
   const views = { home: homeView, comprendre: comprendreView, questionnaire: questionnaireView, methode: methodeView, art: artView, lire: lireView, screen: screenView, end: endView, exemple: exempleView };
   app.innerHTML = (views[state.view] || homeView)();
-  document.title = { home: 'Bonheur · La méthode Fleur', comprendre: `${{ intro: 'Les racines', garder: 'Pour finir' }[comprendrePageOf(state.sub[0])] || CHAPTERS.find((c) => c.id === state.sub[0])?.short || 'Les racines'} · Bonheur`, questionnaire: 'Le test · Bonheur', methode: 'Méthode et sources · Bonheur', art: 'L’Art d’être heureux · Bonheur', lire: `${ANNEXES.find((a) => a.id === state.sub[0])?.title || 'Lire'} · Bonheur`, screen: `${cfg.domains[state.screen].title} · Le test`, end: 'Votre fleur · Bonheur', exemple: 'Le rapport de Camille · Bonheur' }[state.view];
+  document.title = { home: 'Bonheur · La méthode Fleur', comprendre: `${{ intro: 'Les racines', garder: 'Pour finir' }[comprendrePageOf(state.sub[0])] || CHAPTERS.find((c) => c.id === state.sub[0])?.short || 'Les racines'} · Bonheur`, questionnaire: 'Le test · Bonheur', methode: 'Méthode et sources · Bonheur', art: 'L’Art d’être heureux · Bonheur', lire: `${ANNEXES.find((a) => a.id === state.sub[0])?.title || 'Lire'} · Bonheur`, screen: `${cfg.domains[state.screen].title} · Le test`, end: 'Ta fleur · Bonheur', exemple: 'Le rapport de Camille · Bonheur' }[state.view];
   bind();
   // Menu défilant sur téléphone : la page en cours reste visible.
   const nav = document.querySelector('.site-nav'), curLink = nav?.querySelector('[aria-current]');
@@ -585,17 +585,17 @@ document.addEventListener('keydown', (e) => {
 /** Conseils avant la première question (une fois par visite, tant qu'aucune réponse n'est donnée). */
 let tipsSeen = false;
 const START_TIPS = [
-  ['Pensez à une semaine ordinaire.', 'Ni votre pire semaine, ni la meilleure : votre situation réelle de ces dernières semaines, sauf quand une autre période est indiquée au-dessus de la question.'],
-  ['Répondez à la première impression.', 'Celle qui vous vient en premier est souvent la plus juste. Les mots soulignés disent ce qui compte dans la question.'],
-  ['Dans le doute, passez.', '« Passer » laisse la question sans réponse : elle ne compte pas dans le calcul. Mieux vaut cela que deviner.'],
-  ['Décrivez, ne vous jugez pas.', 'Une réponse basse n’est pas une faute : c’est elle qui permet au plan de choisir où agir d’abord.'],
+  ['Pense à une semaine ordinaire.', 'Ni ta pire semaine, ni la meilleure : ta situation réelle de ces dernières semaines, sauf quand une autre période est indiquée au-dessus de la question.'],
+  ['Réponds à la première impression.', 'Celle qui te vient en premier est souvent la plus juste. Les mots soulignés disent ce qui compte dans la question.'],
+  ['Dans le doute, passe.', '« Passer » laisse la question sans réponse : elle ne compte pas dans le calcul. Mieux vaut cela que deviner.'],
+  ['Décris, ne te juge pas.', 'Une réponse basse n’est pas une faute : c’est elle qui permet au plan de choisir où agir d’abord.'],
 ];
 function openTips() {
   tipsSeen = true;
   const d = dialog(`<p class="eyebrow">Avant de commencer · 10 à 15 minutes, en une ou plusieurs fois</p>
     <h2 id="tips-title">Quatre conseils pour bien répondre</h2>
     <ol class="start-tips">${START_TIPS.map(([h, p]) => `<li><b>${h}</b> <span>${p}</span></li>`).join('')}</ol>
-    <p class="privacy">${icon('lock')}<span>Vos réponses restent <b>dans ce navigateur</b>, rien n’est envoyé. Pour changer d’appareil, « Pause et sauvegarde » télécharge un fichier.</span></p>
+    <p class="privacy">${icon('lock')}<span>Tes réponses restent <b>dans ce navigateur</b>, rien n’est envoyé. Pour changer d’appareil, « Pause et sauvegarde » télécharge un fichier.</span></p>
     <div class="actions"><button class="btn primary" data-close>J’ai compris, je commence</button><button class="btn" id="tips-resume">Reprendre grâce à mon fichier</button></div>`);
   d.classList.add('start-dialog');
   d.setAttribute('aria-labelledby', 'tips-title');
@@ -624,10 +624,10 @@ function bind() {
   $('#back')?.addEventListener('click', () => goScreen(firstOpen()));
   $('#print')?.addEventListener('click', () => window.print());
   $('#meta-who')?.addEventListener('input', (e) => { state.meta.who = e.target.value; $('#report').innerHTML = reportHTML(cfg, state.q, state.meta); lastSec = ''; document.querySelectorAll('#report [data-anchor]').forEach(bindAnchor); spy(); });
-  $('#copy-sum')?.addEventListener('click', async () => setStatus(await copyText(textSummary(cfg, state.q)) ? 'Synthèse copiée.' : 'Copie indisponible : utilisez le téléchargement.'));
+  $('#copy-sum')?.addEventListener('click', async () => setStatus(await copyText(textSummary(cfg, state.q)) ? 'Synthèse copiée.' : 'Copie indisponible : utilise le téléchargement.'));
   $('#dl-sum')?.addEventListener('click', () => { download(textSummary(cfg, state.q), `synthese-bonheur-${stamp()}.txt`); setStatus('Synthèse téléchargée.'); });
   $('#reset')?.addEventListener('click', () => {
-    if (!confirm('Effacer toutes vos réponses de ce navigateur ?')) return;
+    if (!confirm('Effacer toutes tes réponses de ce navigateur ?')) return;
     state.q = emptyState(cfg); saveAnswers(); goHash('#questionnaire');
   });
   document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => goScreen(Number(b.dataset.go))));
@@ -704,10 +704,10 @@ function wireDiplome() {
 // Comme dans Papillon (app/main.js, BIENVENUE) : à l'ouverture du site, quelle que soit la page d'arrivée, une fois par
 // chargement. Rien n'est mémorisé pour elle. Le texte dit où restent les données : ici, dans ce navigateur.
 const BIENVENUE = {
-  titre: 'La méthode Fleur est faite pour vous aider',
-  texte: 'Elle se fait en deux temps. <b>D’abord les racines</b> : huit chapitres courts pour comprendre, qui expliquent puis font appliquer, puis un test final qui vous délivre un diplôme. <b>Ensuite le test</b> : une centaine de questions sur douze domaines de votre vie, et un rapport qui vous dit par quoi commencer.',
+  titre: 'La méthode Fleur est faite pour t’aider',
+  texte: 'Elle se fait en deux temps. <b>D’abord les racines</b> : huit chapitres courts pour comprendre, qui expliquent puis font appliquer, puis un test final qui te délivre un diplôme. <b>Ensuite le test</b> : une centaine de questions sur douze domaines de ta vie, et un rapport qui te dit par quoi commencer.',
   points: ['Aucun cookie', 'Aucun compte', 'Aucune donnée envoyée', 'Gratuit'],
-  vie: 'Vos réponses et votre progression restent dans ce navigateur, sur votre appareil. Rien n’est envoyé. Pour changer d’appareil ou garder une trace, enregistrez votre progression : vous téléchargez un fichier que vous seul gardez. C’est une aide pour s’orienter, pas un diagnostic.',
+  vie: 'Tes réponses et ta progression restent dans ce navigateur, sur ton appareil. Rien n’est envoyé. Pour changer d’appareil ou garder une trace, enregistre ta progression : tu télécharges un fichier que tu es seul à garder. C’est une aide pour s’orienter, pas un diagnostic.',
   bouton: 'C’est parti',
   reprendre: 'Reprendre grâce à mon fichier',
 };
@@ -740,25 +740,25 @@ function openPause() {
   const inC = state.view === 'comprendre';
   const faits = CHAPTERS.length - chapitresRestants().length;
   const d = dialog(`<p class="eyebrow">${inC ? (comprendreFini() ? 'Les racines sont terminées' : `Les racines · ${faits} chapitre${faits > 1 ? 's' : ''} terminé${faits > 1 ? 's' : ''} sur ${CHAPTERS.length}`) : `${pr.answered} réponses sur ${pr.total}`}</p><h2>${inC ? 'Enregistrer ma progression' : 'Faire une pause'}</h2>
-    <p>${inC ? 'Votre progression' : 'Vos réponses'} reste${inC ? '' : 'nt'} gardée${inC ? '' : 's'} <b>dans ce navigateur</b> : vous pouvez fermer l’onglet et revenir plus tard. Pour reprendre sur un autre appareil ou garder une trace, <b>téléchargez le fichier</b> : il contient où vous en êtes dans les racines et vos réponses.</p>
+    <p>${inC ? 'Ta progression' : 'Tes réponses'} reste${inC ? '' : 'nt'} gardée${inC ? '' : 's'} <b>dans ce navigateur</b> : tu peux fermer l’onglet et revenir plus tard. Pour reprendre sur un autre appareil ou garder une trace, <b>télécharge le fichier</b> : il contient où tu en es dans les racines et tes réponses.</p>
     <div class="actions"><button class="btn primary" id="dl">${icon('download')}Télécharger ${inC ? 'ma progression' : 'mes réponses'}</button><button class="btn ghost" data-close>${inC ? 'Continuer la lecture' : 'Continuer à répondre'}</button></div>
     <p id="dl-done" class="privacy" hidden>${icon('check')}<span>Fichier téléchargé.</span></p>
-    <details><summary>Le téléchargement ne marche pas ?</summary><p style="margin-block:8px">Copiez ce texte et collez-le dans un fichier ou une note :</p>
+    <details><summary>Le téléchargement ne marche pas ?</summary><p style="margin-block:8px">Copie ce texte et colle-le dans un fichier ou une note :</p>
       <textarea id="pause-text" readonly>${esc(text)}</textarea><div class="actions"><button class="btn small" id="copy">Copier le texte</button><span id="copied" class="muted small"></span></div></details>`);
   $('#dl', d).addEventListener('click', () => { download(text, `bonheur-reponses-${stamp()}.txt`); $('#dl-done', d).hidden = false; });
   $('#copy', d).addEventListener('click', async () => {
     const ta = $('#pause-text', d);
     if (await copyText(ta.value)) $('#copied', d).textContent = 'Copié.';
-    else { ta.focus(); ta.select(); $('#copied', d).textContent = 'Texte sélectionné : copiez-le avec Ctrl+C ou un appui long.'; }
+    else { ta.focus(); ta.select(); $('#copied', d).textContent = 'Texte sélectionné : copie-le avec Ctrl+C ou un appui long.'; }
   });
 }
 
 function openResume() {
   const d = dialog(`<h2>Reprendre avec mon diplôme ou mon fichier</h2>
-    <p>Votre diplôme des racines du bonheur (une image) ouvre le test. Votre fichier de pause reprend où vous en étiez, dans les racines et dans vos réponses. Ils sont lus dans cet onglet, sans être envoyés nulle part.</p>
+    <p>Ton diplôme des racines du bonheur (une image) ouvre le test. Ton fichier de pause reprend où tu en étais, dans les racines et dans tes réponses. Ils sont lus dans cet onglet, sans être envoyés nulle part.</p>
     <label class="dropzone" id="drop">${icon('upload')}<b>Choisir mon diplôme ou mon fichier</b><span class="muted small">ou le glisser ici (diplome-comprendre-bonheur-….png, ou bonheur-reponses-….txt)</span><input type="file" id="resume-file" accept=".txt,.png,text/plain,image/png"></label>
     <p id="resume-error" class="error" role="alert"></p>
-    <details><summary>Ou coller le texte du fichier</summary><textarea id="resume-text" placeholder="Collez ici le contenu du fichier"></textarea>
+    <details><summary>Ou coller le texte du fichier</summary><textarea id="resume-text" placeholder="Colle ici le contenu du fichier"></textarea>
       <div class="actions"><button class="btn small" id="resume-paste">Reprendre avec ce texte</button></div></details>
     <div class="actions"><button class="btn ghost" data-close>Annuler</button></div>`);
   const load = (text) => {
@@ -778,8 +778,8 @@ function openResume() {
   const loadFile = async (f) => {
     if (/\.png$/i.test(f.name) || f.type === 'image/png') {
       const cle = lireCle(await f.arrayBuffer());
-      if (!cle) { $('#resume-error', d).textContent = 'Cette image ne contient pas de clé de diplôme. Choisissez le fichier « diplome-comprendre-bonheur-….png » téléchargé à la fin des racines.'; return; }
-      if (!cleValide(cle) || !diplomeCharge(cle)) { $('#resume-error', d).textContent = 'La clé de ce diplôme ne correspond pas : l’image a peut-être été abîmée ou modifiée. Essayez votre fichier de pause, ou refaites le test final.'; return; }
+      if (!cle) { $('#resume-error', d).textContent = 'Cette image ne contient pas de clé de diplôme. Choisis le fichier « diplome-comprendre-bonheur-….png » téléchargé à la fin des racines.'; return; }
+      if (!cleValide(cle) || !diplomeCharge(cle)) { $('#resume-error', d).textContent = 'La clé de ce diplôme ne correspond pas : l’image a peut-être été abîmée ou modifiée. Essaie ton fichier de pause, ou refaites le test final.'; return; }
       state.notice = 'Diplôme chargé : le test est ouvert.';
       d.close();
       goHash('#questionnaire');
@@ -823,5 +823,5 @@ try {
   onRoute();
   if (!document.querySelector('dialog[open]')) openBienvenue();
 } catch (e) {
-  $('#app').innerHTML = `<p class="note alert" style="margin-top:32px">Le site n’a pas pu se charger (${esc(e.message)}). Rechargez la page.</p>`;
+  $('#app').innerHTML = `<p class="note alert" style="margin-top:32px">Le site n’a pas pu se charger (${esc(e.message)}). Recharge la page.</p>`;
 }

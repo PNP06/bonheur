@@ -28,7 +28,7 @@ export function serialize(cfg, state, screen = 0, now = new Date(), parcours = '
     `Enregistré le : ${now.toLocaleString('fr-FR')}`,
     `Version du test : ${cfg.version}`,
     '',
-    'Pour reprendre : ouvrez bonheur.ddlab.fr, page « Le test », puis « Reprendre grâce à mon fichier ».',
+    'Pour reprendre : ouvre bonheur.ddlab.fr, page « Le test », puis « Reprendre grâce à mon fichier ».',
     '',
   ];
   if (parcours) {
@@ -67,7 +67,7 @@ export function parse(cfg, text) {
   const parts = r.split('-');
   const warnings = [];
   if (meta.fp !== fingerprint(cfg) || parts.length !== cfg.domains.length) {
-    warnings.push(`Les questions ont changé depuis votre pause (version ${meta.cfg} → ${cfg.version}). Vos réponses ont été reprises domaine par domaine : vérifiez-les.`);
+    warnings.push(`Les questions ont changé depuis ta pause (version ${meta.cfg} → ${cfg.version}). Tes réponses ont été reprises domaine par domaine : vérifie-les.`);
   }
   const raw = { answers: {}, skipped: {} };
   cfg.domains.forEach((d, i) => {

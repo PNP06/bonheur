@@ -94,7 +94,7 @@ function sxVouloir() {
     ${sxTxt(SX_R - 4, V[n - 1][1] - 10, 'Vouloir (l’envie d’y retourner)', 'sx-k sx-kb', 'end')}
     ${sxTxt(SX_R - 4, A[n - 1][1] + 20, 'Aimer (le plaisir ressenti)', 'sx-k sx-ka', 'end')}
     ${sxTxt(sxX(.62), sxY(.58), '« encore une minute »', 'sx-note', 'middle')}`),
-  'Ce que décrit la théorie de Robinson et Berridge (1993) : la répétition peut renforcer l’envie sans renforcer le plaisir. L’écart coloré est ce que vous sentez quand vous rouvrez l’application sans en avoir vraiment envie… mais en en ayant besoin.');
+  'Ce que décrit la théorie de Robinson et Berridge (1993) : la répétition peut renforcer l’envie sans renforcer le plaisir. L’écart coloré est ce que tu sens quand tu rouvres l’application sans en avoir vraiment envie… mais en en ayant besoin.');
 }
 
 function sxSerotonine() {
@@ -169,7 +169,7 @@ function sxAdaptation() {
   const [, reel, imagine] = SX_ADAPT[0];
   return sxFig('adaptation', sxSvg('La courbe du bonheur dans le temps : un niveau de base, un pic ou une chute après un événement, puis un retour vers la base. Ce qu’on imaginait reste en haut.',
     `${sxAxes('le temps (années)', 'bien-être')}
-    <line class="sx-base" x1="${SX_L}" y1="${sxY(.5)}" x2="${SX_R}" y2="${sxY(.5)}"/>${sxTxt(SX_L + 6, sxY(.5) + 18, 'votre niveau de base', 'sx-note')}
+    <line class="sx-base" x1="${SX_L}" y1="${sxY(.5)}" x2="${SX_R}" y2="${sxY(.5)}"/>${sxTxt(SX_L + 6, sxY(.5) + 18, 'ton niveau de base', 'sx-note')}
     <line class="sx-guide" x1="${sxX(.3)}" y1="${SX_T - 8}" x2="${sxX(.3)}" y2="${SX_B}"/>${sxTxt(sxX(.3), SX_T - 12, 'l’événement', 'sx-note', 'middle')}
     <path class="sx-l sx-b sx-tir" data-sx-imagine d="${sxLisse(sxPts(imagine))}"/><path class="sx-l sx-a" data-sx-reel d="${sxLisse(sxPts(reel))}"/>
 `),
@@ -182,12 +182,12 @@ function sxComparaison() {
   return sxFig('comparaison', sxSvg('Trois amis, sept jours chacun. On ne voit en ligne que le meilleur jour de chacun ; les dix-huit autres jours, ordinaires, restent invisibles.',
     `${sxTxt(20, 20, 'Leur semaine', 'sx-k')}
     ${amis.map((a, i) => `${sxTxt(80, 54 + i * 40, a, 'sx-lab', 'end')}${Array.from({ length: 7 }, (_, j) => `<rect class="${j === best[i] ? 'sx-jour sx-top' : 'sx-jour'}" x="${92 + j * 40}" y="${36 + i * 40}" width="32" height="28" rx="6"/>${j === best[i] ? sxTxt(108 + j * 40, 55 + i * 40, '★', 'sx-k sx-on', 'middle') : ''}`).join('')}`).join('')}
-    ${sxTxt(372, 20, 'Ce que vous voyez', 'sx-k')}
+    ${sxTxt(372, 20, 'Ce que tu vois', 'sx-k')}
     ${best.map((_, i) => `<rect class="sx-jour sx-top" x="${380 + i * 40}" y="76" width="32" height="28" rx="6"/>${sxTxt(396 + i * 40, 95, '★', 'sx-k sx-on', 'middle')}`).join('')}
-    ${sxTxt(372, 130, '3 « meilleurs jours »', 'sx-note')}${sxTxt(372, 148, 'contre vos 7 jours entiers', 'sx-note')}
-    <g class="sx-vue sx-vue1">${sxTxt(20, 186, 'Vous comparez vos 7 jours (bons et ordinaires) à 3 jours choisis.', 'sx-k')}${sxTxt(20, 206, 'La comparaison est truquée d’avance, sans que personne ne mente.', 'sx-note')}</g>`, 220),
+    ${sxTxt(372, 130, '3 « meilleurs jours »', 'sx-note')}${sxTxt(372, 148, 'contre tes 7 jours entiers', 'sx-note')}
+    <g class="sx-vue sx-vue1">${sxTxt(20, 186, 'Tu compares tes 7 jours (bons et ordinaires) à 3 jours choisis.', 'sx-k')}${sxTxt(20, 206, 'La comparaison est truquée d’avance, sans que personne ne mente.', 'sx-note')}</g>`, 220),
   'Comparer son quotidien aux meilleurs moments des autres, c’est la comparaison sociale « vers le haut » (Festinger, 1954). Dans une expérience, faire défiler Facebook sans interagir baissait l’humeur dans la journée (Verduyn et ses collègues, 2015).',
-  { opts: ['Ce que vous voyez', 'Pourquoi c’est truqué'] });
+  { opts: ['Ce que tu vois', 'Pourquoi c’est truqué'] });
 }
 
 function sxControle() {
@@ -227,7 +227,7 @@ function sxSens() {
     `<g class="sx-toit"><path class="sx-fa" d="M110 70 L280 18 L450 70 Z"/>${sxTxt(280, 58, 'Le sens', 'sx-k sx-on', 'middle')}</g>
     ${piliers.map((p, i) => `<g class="sx-pilier${i === 0 ? ' sx-p0' : ''}"><rect class="sx-track" x="${130 + i * 86}" y="78" width="58" height="120" rx="6"/>${sxTxt(159 + i * 86, 144, p, 'sx-note', 'middle')}</g>`).join('')}
     <rect class="sx-fn" x="100" y="198" width="360" height="12" rx="4"/>`, 226),
-  'Viktor Frankl (Découvrir un sens à sa vie, 1946) : le sens aide à traverser l’épreuve. Mais il repose sur des conditions de base. Retirez un pilier pour voir.',
+  'Viktor Frankl (Découvrir un sens à sa vie, 1946) : le sens aide à traverser l’épreuve. Mais il repose sur des conditions de base. Retire un pilier pour voir.',
   { opts: ['Tous les piliers', 'Sans sommeil'], note: 'Les quatre piliers tiennent : le sens peut porter l’effort.' });
 }
 
@@ -243,7 +243,7 @@ function sxExposition() {
     ${sxTxt(sxX(.16), sxY(.86), 'Une grosse dispute, réglée le lendemain', 'sx-k sx-kb')}
     ${sxTxt(SX_R - 4, sxY(.3), 'Une tension sourde, chaque jour', 'sx-k sx-ka', 'end')}`),
   'Risque = exposition × vulnérabilité × durée. Le corps paie l’addition de tout ce qui dure : c’est la « charge allostatique » décrite par Bruce McEwen (1998).',
-  { opts: ['L’intensité', 'La charge cumulée'], note: 'Regardez la hauteur : la dispute semble bien plus grave.' });
+  { opts: ['L’intensité', 'La charge cumulée'], note: 'Regarde la hauteur : la dispute semble bien plus grave.' });
 }
 
 const SX_BOUCLE = [
@@ -304,7 +304,7 @@ function sxArret() {
 function sxDix() {
   const v = [['Relations proches fiables', 'le plus transversal'], ['Sommeil', 'effet rapide'], ['Santé suivie', 'condition des autres'], ['Activité physique', 'rendement multiple'], ['Autonomie', 'moins de contrainte'], ['Compétence', 'progresser'], ['Sens', 'tolérance à l’effort'], ['Sécurité financière', 'marge de choix'], ['Régulation émotionnelle', 'moins de rumination'], ['Environnement attentionnel', 'moins de comparaison']];
   return `<figure class="sx sx-html" data-sx="dix"><ol class="sx-dix">${v.map(([a, b], i) => `<li style="--r:${1 - i * .07}"><b>${i + 1}</b><span>${sxEsc(a)}</span><small>${sxEsc(b)}</small></li>`).join('')}</ol>
-  <figcaption>Le classement du chapitre 8, du plus transversal au plus ciblé. Un rang moyen : votre premier levier dépend de votre situation.</figcaption></figure>`;
+  <figcaption>Le classement du chapitre 8, du plus transversal au plus ciblé. Un rang moyen : ton premier levier dépend de ta situation.</figcaption></figure>`;
 }
 
 const SX_RESEAU = {
@@ -321,7 +321,7 @@ function sxInteractions() {
       const k1 = bord(ta), k2 = bord(tb);
       return `<line class="sx-arc" data-sx-de="${a}" marker-end="url(#sx-pointe)" x1="${(x1 + dx * k1).toFixed(1)}" y1="${(y1 + dy * k1).toFixed(1)}" x2="${(x2 - dx * k2).toFixed(1)}" y2="${(y2 - dy * k2).toFixed(1)}"/>`; }).join('')}
     ${noeuds.map(([t, x, y], i) => `<g class="sx-noeud" data-sx-n="${i}"><rect x="${x - t.length * 3.6 - 12}" y="${y - 14}" width="${t.length * 7.2 + 24}" height="28" rx="14"/>${sxTxt(x, y + 5, t, 'sx-note', 'middle')}</g>`).join('')}`, 256),
-  'Les flèches viennent du chapitre 8. Choisissez une variable : ses flèches s’allument. Le sommeil en a le plus ; c’est pour cela qu’il revient si souvent comme premier levier.',
+  'Les flèches viennent du chapitre 8. Choisis une variable : ses flèches s’allument. Le sommeil en a le plus ; c’est pour cela qu’il revient si souvent comme premier levier.',
   { opts: ['Sommeil', 'Activité physique', 'Argent'], note: '<b>Sommeil</b> → régulation émotionnelle, humeur, relations : trois domaines d’un coup.' });
 }
 
@@ -329,7 +329,7 @@ const SX_PROFILS = [['Isolement', 'Des relations fiables'], ['Sédentarité, hum
 function sxProfil() {
   return `<figure class="sx sx-html" data-sx="profil"><div class="sx-opts" role="group" aria-label="Choisir un profil">${SX_PROFILS.map(([p], i) => `<button type="button" class="sx-opt" data-sx-opt="${i}" aria-pressed="${i ? 'false' : 'true'}">${sxEsc(p)}</button>`).join('')}</div>
     <p class="sx-verdict" role="status"><span class="pre-label">La variable à améliorer d’abord</span><b>${sxEsc(SX_PROFILS[0][1])}</b></p>
-    <figcaption>La table du chapitre 8 : un profil, une variable. Choisissez un profil.</figcaption></figure>`;
+    <figcaption>La table du chapitre 8 : un profil, une variable. Choisis un profil.</figcaption></figure>`;
 }
 
 const SX_FIGS = { plaisir: sxPlaisir, curseurs: sxCurseurs, tableau: sxTableau, vouloir: sxVouloir, serotonine: sxSerotonine, plasticite: sxPlasticite,
@@ -350,7 +350,7 @@ const SX_ACTIONS = {
   adaptation: (f, i) => { const [, reel, imagine, note] = SX_ADAPT[i]; f.querySelector('[data-sx-reel]').setAttribute('d', sxLisse(sxPts(reel))); f.querySelector('[data-sx-imagine]').setAttribute('d', sxLisse(sxPts(imagine))); return note; },
   comparaison: () => '',
   sens: (f, i) => ['Les quatre piliers tiennent : le sens peut porter l’effort.', 'Sans sommeil, le toit penche : le même projet, porteur hier, devient écrasant. Le sens ne remplace pas les conditions de base.'][i],
-  exposition: (f, i) => ['Regardez la hauteur : la dispute semble bien plus grave.', 'Regardez maintenant la surface : la tension de chaque jour pèse <b>bien plus lourd</b> au total. C’est ce qui use le sommeil et l’humeur.'][i],
+  exposition: (f, i) => ['Regarde la hauteur : la dispute semble bien plus grave.', 'Regarde maintenant la surface : la tension de chaque jour pèse <b>bien plus lourd</b> au total. C’est ce qui use le sommeil et l’humeur.'][i],
   boucles: (f, i) => { f.querySelectorAll('[data-sx-m]').forEach((t) => { t.textContent = SX_BOUCLE[i][Number(t.dataset.sxM)]; }); return ['Le maillon le plus facile à casser ici : <b>le sommeil</b>. On ne change pas de travail en une semaine ; on peut fixer son heure de lever.', 'La même boucle, dans l’autre sens. Elle démarre souvent par un geste minuscule : <b>se lever à la même heure</b>.'][i]; },
   interactions: (f, i) => { const n = [0, 3, 5][i]; f.querySelectorAll('[data-sx-de]').forEach((a) => a.classList.toggle('on', Number(a.dataset.sxDe) === n)); f.querySelectorAll('[data-sx-n]').forEach((g) => g.classList.toggle('on', Number(g.dataset.sxN) === n));
     return ['<b>Sommeil</b> → régulation émotionnelle, humeur, relations : trois domaines d’un coup.', '<b>Activité physique</b> → sommeil et humeur : deux domaines, et le sommeil entraîne les autres.', '<b>Argent</b> → autonomie, qui allège le stress : surtout quand l’argent manque.'][i]; },

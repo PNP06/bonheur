@@ -1,6 +1,6 @@
 // La fleur : le visuel signature de Bonheur, comme le papillon l'est pour Papillon (PNP06/Psytest).
-// Au centre, vous. Autour, un pétale par domaine du test, dans l'ordre du test (le sommeil en haut,
-// puis dans le sens des aiguilles d'une montre). Plus le pétale est long, plus le domaine vous porte ; sa couleur dit
+// Au centre, toi. Autour, un pétale par domaine du test, dans l'ordre du test (le sommeil en haut,
+// puis dans le sens des aiguilles d'une montre). Plus le pétale est long, plus le domaine te porte ; sa couleur dit
 // sa zone (protecteur, acceptable, zone orange, priorité rouge). Le contour pâle montre la taille complète du pétale.
 // Pur : renvoie du SVG en texte (pas de document), réutilisé par l'accueil, Comprendre et le rapport.
 
@@ -74,4 +74,4 @@ export function lvlOf(t, s) {
 }
 
 /** Légende courte, sous chaque fleur. */
-export const FLEUR_LEGENDE = '<ul class="fl-legend"><li><i class="lv-0"></i>vous porte</li><li><i class="lv-1"></i>acceptable</li><li><i class="lv-2"></i>zone orange</li><li><i class="lv-3"></i>priorité rouge</li></ul>';
+export const FLEUR_LEGENDE = '<ul class="fl-legend"><li><i class="lv-0"></i>te porte</li><li><i class="lv-1"></i>acceptable</li><li><i class="lv-2"></i>zone orange</li><li><i class="lv-3"></i>priorité rouge</li></ul>';

@@ -1,7 +1,7 @@
 {
   "version": "2026.11.19",
   "title": "Questionnaire d’auto-orientation",
-  "period": "Répondez selon votre situation réelle des derniers jours ou semaines.",
+  "period": "Réponds selon ta situation réelle des derniers jours ou semaines.",
   "scale": [
     {
       "code": 0,
@@ -47,11 +47,11 @@
       "maintain": "Conserver les mêmes repères de réveil, lumière du matin et routine du soir pendant les semaines chargées.",
       "ask": "Qu’est-ce qui, le soir, repousse mon coucher : un écran, une tâche, une rumination ?",
       "questions": [
-        "Sur les 7 derniers jours, vos nuits vous ont-elles réellement permis de récupérer ?",
-        "Votre heure de réveil est-elle restée stable, même les jours sans contrainte ?",
-        "Avez-vous reçu de la lumière naturelle le matin ou en début de journée ?",
-        "Votre fin de journée limite-t-elle ce qui retarde l’endormissement : écrans, notifications, caféine, alcool, ruminations ?",
-        "Au réveil, avez-vous assez d’énergie pour démarrer sans lutter pendant une heure ?"
+        "Sur les 7 derniers jours, tes nuits t’ont-elles réellement permis de récupérer ?",
+        "Ton heure de réveil est-elle restée stable, même les jours sans contrainte ?",
+        "As-tu reçu de la lumière naturelle le matin ou en début de journée ?",
+        "Ta fin de journée limite-t-elle ce qui retarde l’endormissement : écrans, notifications, caféine, alcool, ruminations ?",
+        "Au réveil, as-tu assez d’énergie pour démarrer sans lutter pendant une heure ?"
       ],
       "keys": [
         [
@@ -82,17 +82,17 @@
       "actions": "Programmer un contact précis, reprendre un lien fiable, proposer une activité simple, privilégier qualité plutôt que quantité.",
       "primaryActions": [
         "Programmer cette semaine un appel, repas ou marche avec une personne fiable.",
-        "Envoyer un message concret à une personne que vous voulez garder proche.",
+        "Envoyer un message concret à une personne que tu veux garder proche.",
         "Demander ou proposer une aide simple plutôt que rester dans un échange superficiel."
       ],
       "maintain": "Préserver la régularité des contacts et éviter de sacrifier les liens fiables lors des périodes de charge.",
       "ask": "Avec qui ai-je eu un vrai échange cette semaine, et avec qui aimerais-je en avoir un ?",
       "questions": [
-        "Avez-vous au moins deux personnes avec qui parler franchement sans devoir jouer un rôle ?",
-        "Cette semaine, avez-vous eu au moins deux échanges qui vous ont réellement relié à quelqu’un ?",
-        "Une personne fiable sait-elle concrètement ce qui est important ou difficile pour vous en ce moment ?",
-        "Vos liens principaux vous soutiennent-ils davantage qu’ils ne vous épuisent ou vous mettent en alerte ?",
-        "Faites-vous activement vivre vos relations : message, appel, invitation, écoute, aide donnée ou reçue ?"
+        "As-tu au moins deux personnes avec qui parler franchement sans devoir jouer un rôle ?",
+        "Cette semaine, as-tu eu au moins deux échanges qui t’ont réellement relié à quelqu’un ?",
+        "Une personne fiable sait-elle concrètement ce qui est important ou difficile pour toi en ce moment ?",
+        "Tes liens principaux te soutiennent-ils davantage qu’ils ne t’épuisent ou te mettent en alerte ?",
+        "Fais-tu activement vivre tes relations : message, appel, invitation, écoute, aide donnée ou reçue ?"
       ],
       "keys": [
         [
@@ -124,16 +124,16 @@
       "primaryActions": [
         "Marcher 10 à 20 minutes dehors sur 4 jours cette semaine.",
         "Choisir une activité suffisamment facile pour être répétée, pas une séance héroïque.",
-        "Ajouter une courte séance de renforcement ou mobilité, adaptée à votre état physique."
+        "Ajouter une courte séance de renforcement ou mobilité, adaptée à ton état physique."
       ],
       "maintain": "Garder une dose minimale de mouvement même quand la motivation baisse : marche courte, mobilité ou trajet actif.",
       "ask": "Quel mouvement facile pourrais-je répéter quatre jours cette semaine ?",
       "questions": [
-        "Sur les 7 derniers jours, avez-vous bougé au moins 20 minutes lors de 4 journées ou plus ?",
-        "Votre volume d’activité se rapproche-t-il de 150 minutes modérées par semaine ?",
-        "Avez-vous fait au moins une séance de renforcement, mobilité ou activité structurée ?",
-        "Votre manière de bouger est-elle réaliste, agréable ou au moins soutenable pour votre corps actuel ?",
-        "Votre corps vous donne-t-il un minimum d’énergie, de mobilité ou de maîtrise dans la journée ?"
+        "Sur les 7 derniers jours, as-tu bougé au moins 20 minutes lors de 4 journées ou plus ?",
+        "Ton volume d’activité se rapproche-t-il de 150 minutes modérées par semaine ?",
+        "As-tu fait au moins une séance de renforcement, mobilité ou activité structurée ?",
+        "Ta manière de bouger est-elle réaliste, agréable ou au moins soutenable pour ton corps actuel ?",
+        "Ton corps te donne-t-il un minimum d’énergie, de mobilité ou de maîtrise dans la journée ?"
       ],
       "keys": [
         [
@@ -148,7 +148,7 @@
           "mobilité"
         ],
         [
-          "soutenable pour votre corps"
+          "soutenable pour ton corps"
         ],
         [
           "énergie",
@@ -170,10 +170,10 @@
       "ask": "Quelle fatigue ou quel symptôme je laisse traîner sans en parler à un médecin ?",
       "questions": [
         "Les douleurs, symptômes ou difficultés persistantes sont-ils pris au sérieux et suivis de manière adaptée ?",
-        "Votre fatigue vous laisse-t-elle assez de marge pour vos obligations ordinaires ?",
-        "Votre stress reste-t-il le plus souvent dans une zone gérable, sans débordement durable ?",
-        "Vos compensations restent-elles compatibles avec votre sommeil, votre santé et vos relations ?",
-        "Après une période chargée, prévoyez-vous une vraie récupération plutôt que de simplement tenir ?"
+        "Ta fatigue te laisse-t-elle assez de marge pour tes obligations ordinaires ?",
+        "Ton stress reste-t-il le plus souvent dans une zone gérable, sans débordement durable ?",
+        "Tes compensations restent-elles compatibles avec ton sommeil, ta santé et tes relations ?",
+        "Après une période chargée, prévois-tu une vraie récupération plutôt que de simplement tenir ?"
       ],
       "keys": [
         [
@@ -205,16 +205,16 @@
       "primaryActions": [
         "Choisir une contrainte modifiable et décider d’un petit ajustement concret.",
         "Négocier une marge de décision sur une tâche, un horaire ou une obligation.",
-        "Bloquer un créneau hebdomadaire qui dépend vraiment de votre choix."
+        "Bloquer un créneau hebdomadaire qui dépend vraiment de ton choix."
       ],
       "maintain": "Protéger les marges de choix déjà acquises et éviter de les remplir automatiquement par de nouvelles obligations.",
       "ask": "Sur quoi ai-je réellement le choix cette semaine, même en petit ?",
       "questions": [
-        "Dans une semaine ordinaire, avez-vous une vraie marge de décision sur votre temps ou vos priorités ?",
-        "Votre agenda contient-il des choix volontaires, pas seulement des réponses aux demandes des autres ?",
-        "Pouvez-vous refuser ou renégocier certaines demandes sans coût disproportionné ?",
-        "Vos limites sont-elles suffisamment respectées dans votre environnement professionnel, familial ou social ?",
-        "Avez-vous au moins un domaine où vous pouvez essayer, ajuster et décider librement ?"
+        "Dans une semaine ordinaire, as-tu une vraie marge de décision sur ton temps ou tes priorités ?",
+        "Ton agenda contient-il des choix volontaires, pas seulement des réponses aux demandes des autres ?",
+        "Peux-tu refuser ou renégocier certaines demandes sans coût disproportionné ?",
+        "Tes limites sont-elles suffisamment respectées dans ton environnement professionnel, familial ou social ?",
+        "As-tu au moins un domaine où tu peux essayer, ajuster et décider librement ?"
       ],
       "keys": [
         [
@@ -248,11 +248,11 @@
       "maintain": "Garder des objectifs mesurables et éviter que l’exigence de progrès ne devienne perfectionnisme.",
       "ask": "Dans quoi ai-je progressé récemment, et qu’est-ce que j’aimerais apprendre ?",
       "questions": [
-        "Cette semaine, avez-vous amélioré quelque chose de concret, même petit ?",
-        "Vos objectifs de progression sont-ils assez précis pour savoir si vous avancez ?",
-        "Recevez-vous un feedback qui vous aide réellement à progresser ?",
-        "Vos efforts vous donnent-ils parfois un sentiment de maîtrise, d’efficacité ou d’absorption ?",
-        "Votre recherche de compétence reste-t-elle compatible avec repos, santé et relations ?"
+        "Cette semaine, as-tu amélioré quelque chose de concret, même petit ?",
+        "Tes objectifs de progression sont-ils assez précis pour savoir si tu avances ?",
+        "Reçois-tu un feedback qui t’aide réellement à progresser ?",
+        "Tes efforts te donnent-ils parfois un sentiment de maîtrise, d’efficacité ou d’absorption ?",
+        "Ta recherche de compétence reste-t-elle compatible avec repos, santé et relations ?"
       ],
       "keys": [
         [
@@ -281,23 +281,23 @@
       "primaryActions": [
         "Écrire une phrase claire : “Cette semaine vaut la peine si je contribue à…”.",
         "Planifier une action alignée avec une valeur importante, même petite.",
-        "Supprimer ou réduire un engagement qui consomme de l’énergie sans cohérence avec vos priorités."
+        "Supprimer ou réduire un engagement qui consomme de l’énergie sans cohérence avec tes priorités."
       ],
       "maintain": "Garder le sens relié à des actions concrètes, sans transformer la contribution en sacrifice chronique.",
       "ask": "Qu’ai-je fait cette semaine qui comptait vraiment, pour moi ou pour quelqu’un ?",
       "questions": [
-        "Pouvez-vous expliquer simplement pourquoi vos efforts actuels valent quelque chose pour vous ?",
-        "Votre semaine contient-elle au moins une action alignée avec vos valeurs plutôt qu’avec l’inertie ?",
-        "Avez-vous une contribution, un rôle ou une responsabilité qui dépasse le plaisir immédiat ?",
-        "Vos objectifs actuels restent-ils cohérents avec la vie que vous voulez construire ?",
-        "Votre recherche de sens protège-t-elle aussi votre santé, votre sommeil et vos relations ?"
+        "Peux-tu expliquer simplement pourquoi tes efforts actuels valent quelque chose pour toi ?",
+        "Ta semaine contient-elle au moins une action alignée avec tes valeurs plutôt qu’avec l’inertie ?",
+        "As-tu une contribution, un rôle ou une responsabilité qui dépasse le plaisir immédiat ?",
+        "Tes objectifs actuels restent-ils cohérents avec la vie que tu veux construire ?",
+        "Ta recherche de sens protège-t-elle aussi ta santé, ton sommeil et tes relations ?"
       ],
       "keys": [
         [
-          "pourquoi vos efforts"
+          "pourquoi tes efforts"
         ],
         [
-          "alignée avec vos valeurs"
+          "alignée avec tes valeurs"
         ],
         [
           "contribution",
@@ -305,7 +305,7 @@
         ],
         [
           "cohérents",
-          "la vie que vous voulez"
+          "la vie que tu veux"
         ],
         [
           "protège-t-elle aussi"
@@ -325,11 +325,11 @@
       "maintain": "Conserver la clarté budgétaire et éviter que les achats de compensation ne grignotent la sécurité acquise.",
       "ask": "Quelle dépense ou quelle dette me pèse le plus, et quelle première étape est possible ?",
       "questions": [
-        "Connaissez-vous clairement vos charges fixes, dettes, revenus et marge mensuelle ?",
-        "Votre logement, votre alimentation et vos soins de base sont-ils suffisamment sécurisés ?",
-        "Avez-vous une marge minimale pour absorber un imprévu sans panique immédiate ?",
-        "Vos dépenses servent-elles surtout sécurité, santé, temps, relations ou compétence plutôt que statut et comparaison ?",
-        "Votre situation financière vous donne-t-elle une marge de choix acceptable ?"
+        "Connais-tu clairement tes charges fixes, dettes, revenus et marge mensuelle ?",
+        "Ton logement, ton alimentation et tes soins de base sont-ils suffisamment sécurisés ?",
+        "As-tu une marge minimale pour absorber un imprévu sans panique immédiate ?",
+        "Tes dépenses servent-elles surtout sécurité, santé, temps, relations ou compétence plutôt que statut et comparaison ?",
+        "Ta situation financière te donne-t-elle une marge de choix acceptable ?"
       ],
       "keys": [
         [
@@ -366,11 +366,11 @@
       "maintain": "Maintenir des plages sans interruption et réauditer régulièrement les sources de comparaison.",
       "ask": "Quelle application me prend le plus d’attention sans rien m’apporter ?",
       "questions": [
-        "Vos notifications sont-elles limitées aux personnes et obligations réellement utiles ?",
-        "Votre usage des réseaux sociaux vous relie-t-il plus qu’il ne vous compare ?",
-        "Avez-vous chaque jour une plage sans téléphone ni interruption choisie ?",
-        "Votre attention reste-t-elle disponible pour lire, travailler profondément, discuter ou vous reposer ?",
-        "Les informations que vous consommez débouchent-elles sur des actions possibles plutôt que sur une inquiétude passive ?"
+        "Tes notifications sont-elles limitées aux personnes et obligations réellement utiles ?",
+        "Ton usage des réseaux sociaux te relie-t-il plus qu’il ne te compare ?",
+        "As-tu chaque jour une plage sans téléphone ni interruption choisie ?",
+        "Ton attention reste-t-elle disponible pour lire, travailler profondément, discuter ou te reposer ?",
+        "Les informations que tu consommes débouchent-elles sur des actions possibles plutôt que sur une inquiétude passive ?"
       ],
       "keys": [
         [
@@ -408,11 +408,11 @@
       "maintain": "Préserver les marges d’autonomie, les temps de récupération et les limites qui rendent le travail soutenable.",
       "ask": "Quand ai-je vraiment récupéré après le travail cette semaine ?",
       "questions": [
-        "Votre charge de travail reste-t-elle compatible avec votre sommeil et votre santé ?",
-        "Avez-vous une marge d’autonomie suffisante sur vos priorités, méthodes ou horaires ?",
-        "Votre travail nourrit-il au moins partiellement compétence, utilité ou reconnaissance réaliste ?",
-        "Vos temps de récupération sont-ils planifiés plutôt que laissés aux restes de la semaine ?",
-        "Si votre travail vous abîme, avez-vous une stratégie réaliste de modification, négociation ou transition ?"
+        "Ta charge de travail reste-t-elle compatible avec ton sommeil et ta santé ?",
+        "As-tu une marge d’autonomie suffisante sur tes priorités, méthodes ou horaires ?",
+        "Ton travail nourrit-il au moins partiellement compétence, utilité ou reconnaissance réaliste ?",
+        "Tes temps de récupération sont-ils planifiés plutôt que laissés aux restes de la semaine ?",
+        "Si ton travail t’abîme, as-tu une stratégie réaliste de modification, négociation ou transition ?"
       ],
       "keys": [
         [
@@ -430,7 +430,7 @@
           "planifiés"
         ],
         [
-          "vous abîme",
+          "t’abîme",
           "stratégie réaliste"
         ]
       ]
@@ -450,7 +450,7 @@
       "ask": "Quand avons-nous passé un moment à deux qui n’était pas de l’organisation ?",
       "questions": [
         "La relation est-elle globalement sûre, respectueuse et coopérative ?",
-        "Après un conflit, arrivez-vous à réparer plutôt qu’à accumuler rancœur ou évitement ?",
+        "Après un conflit, arrives-tu à réparer plutôt qu’à accumuler rancœur ou évitement ?",
         "L’intimité ou la sexualité est-elle plutôt une source de connexion qu’une pression ?",
         "La relation protège-t-elle sommeil, santé, autonomie et liens sociaux plutôt qu’elle ne les dégrade ?",
         "Les responsabilités pratiques sont-elles suffisamment visibles, discutées et équilibrées ?"
@@ -489,11 +489,11 @@
       "maintain": "Conserver les aménagements qui rendent les bons comportements faciles sans demander de motivation.",
       "ask": "Où et quand ai-je passé du temps dehors, ou dans un lieu qui me repose ?",
       "questions": [
-        "Votre environnement quotidien facilite-t-il sommeil, concentration et récupération ?",
-        "Avez-vous accès à la lumière, à la nature ou à un espace de marche plusieurs fois par semaine ?",
-        "Vos loisirs sont-ils assez souvent actifs, sociaux, créatifs ou absorbants ?",
-        "Votre temps libre vous récupère-t-il réellement plutôt que vous anesthésier ?",
-        "Votre logement ou votre organisation réduit-il la friction pour dormir, bouger, cuisiner, lire ou appeler quelqu’un ?"
+        "Ton environnement quotidien facilite-t-il sommeil, concentration et récupération ?",
+        "As-tu accès à la lumière, à la nature ou à un espace de marche plusieurs fois par semaine ?",
+        "Tes loisirs sont-ils assez souvent actifs, sociaux, créatifs ou absorbants ?",
+        "Ton temps libre te récupère-t-il réellement plutôt que t’anesthésier ?",
+        "Ton logement ou ton organisation réduit-il la friction pour dormir, bouger, cuisiner, lire ou appeler quelqu’un ?"
       ],
       "keys": [
         [

@@ -1,7 +1,7 @@
 // Page « Comprendre » : le guide scientifique, conduit comme une formation (sur le modèle de la chrysalide de Papillon).
 // Une page à la fois : l'entrée (#comprendre), un chapitre par page (#comprendre/<chapitre>, docs/01 à docs/08 rendus
 // tels quels), puis « Pour finir » (#comprendre/garder : dix actions, six erreurs, test final).
-// Chaque chapitre : objectifs, idée de départ, « À retenir », le texte, l'exercice « À vous de jouer », ce que ça ne change
+// Chaque chapitre : objectifs, idée de départ, « À retenir », le texte, l'exercice « À toi de jouer », ce que ça ne change
 // pas, le lien vers le test, puis « précédent / suivant ». Les accompagnements sont dans app/formation.js.
 // Fils d'Ariane latéraux : les pages à gauche, les sous-parties de la page à droite. Classes .pre-* (home.css, bonheur.css).
 
@@ -40,7 +40,7 @@ function pager(cur) {
   return `<nav class="pre-pager" aria-label="Changer de page">
     ${prev ? `<a class="pre-pager-prev" href="${prev[1]}"><span>← ${prevK}</span><b>${lab(prev)}</b></a>` : '<span></span>'}
     ${next ? `<a class="pre-pager-next" href="${next[1]}"${locked ? ' hidden' : ''}><span>${nextK} →</span><b>${lab(next)}</b></a>` : ''}
-    ${locked ? '<p class="pre-pager-lock">Appliquez les trois notions pour passer au chapitre suivant.</p>' : ''}
+    ${locked ? '<p class="pre-pager-lock">Applique les trois notions pour passer au chapitre suivant.</p>' : ''}
   </nav>`;
 }
 
@@ -80,7 +80,7 @@ function introHTML(docs) {
     <header class="pre-head">
       <p class="eyebrow">Étape 1 sur 3 · Les racines</p>
       <h1 id="ch-intro-t">Ce que la science sait du bonheur, et ce qu’elle ne sait pas</h1>
-      <p class="pre-racines">Une fleur tient par ses racines. Avant de voir la vôtre, vous apprenez ce qui la nourrit : huit chapitres, un test final, et un diplôme qui ouvre le test.</p>
+      <p class="pre-racines">Une fleur tient par ses racines. Avant de voir la tienne, tu apprends ce qui la nourrit : huit chapitres, un test final, et un diplôme qui ouvre le test.</p>
       <p class="pre-central">Le bonheur durable n’est pas une émotion isolée. C’est une <b>organisation de vie</b> qui protège le corps, les relations, l’autonomie, la compétence et le sens. Ce guide rassemble les données <b>les plus solides</b> (méta-analyses, essais randomisés, cohortes longitudinales) et sépare ce qui est <b>établi</b> de ce qui est plausible, discuté ou simplement populaire.</p>
     </header>
     <p class="pre-objectif"><span class="pre-label">L’objectif</span>${escapeHtml(OBJECTIF_GENERAL)}</p>
@@ -88,18 +88,18 @@ function introHTML(docs) {
     <ol class="bh-temps">${groups.map((g) => `<li><p class="bh-temps-k">${escapeHtml(g.temps)}</p><ul>${g.items.map(([c, i]) => `<li><a href="#comprendre/${c.id}"><span class="num">${String(i + 1).padStart(2, '0')}</span><span>${escapeHtml(c.short)}</span><span class="muted">${mins[i]} min</span></a></li>`).join('')}</ul></li>`).join('')}</ol>
     <h2 id="ch-intro-chap" data-sub="Comment se passe un chapitre">Comment se passe un chapitre</h2>
     <ol class="cx-how">
-      <li><b>Point de départ</b><span>L’idée avec laquelle on arrive souvent, et ce que vous saurez faire à la fin.</span></li>
-      <li><b>Trois notions, enseignées puis appliquées</b><span>Pour chacune : l’idée reçue de départ, ce qu’il faut savoir, un exemple concret, puis une situation où l’appliquer. En cas d’erreur, l’explication s’affiche et un autre exemple vous permet de vous entraîner.</span></li>
-      <li><b>La synthèse</b><span>Ce qu’il faut retenir, et la pièce que le chapitre ajoute à votre fleur.</span></li>
-      <li><b>La version longue</b><span>Le texte complet, ses tableaux et ses sources, replié : à ouvrir si vous voulez aller plus loin.</span></li>
+      <li><b>Point de départ</b><span>L’idée avec laquelle on arrive souvent, et ce que tu sauras faire à la fin.</span></li>
+      <li><b>Trois notions, enseignées puis appliquées</b><span>Pour chacune : l’idée reçue de départ, ce qu’il faut savoir, un exemple concret, puis une situation où l’appliquer. En cas d’erreur, l’explication s’affiche et un autre exemple te permet de t’entraîner.</span></li>
+      <li><b>La synthèse</b><span>Ce qu’il faut retenir, et la pièce que le chapitre ajoute à ta fleur.</span></li>
+      <li><b>La version longue</b><span>Le texte complet, ses tableaux et ses sources, replié : à ouvrir si tu veux aller plus loin.</span></li>
     </ol>
-    <p class="pre-entree-fil">Vous entrez avec une idée du bonheur. <b>Vous sortez avec de quoi lire une fleur.</b> À chaque chapitre, une pièce de votre fleur se met en place : les pétales, le cœur, leur longueur, leur contour, ce qui vous porte, les couleurs, le plan, les liens.</p>
-    <figure class="cx-intro-fleur">${fleurEtape(PIECES.length, cfgOf())}<figcaption>La fleur complète, telle que vous saurez la lire à la fin (ici, celle de Camille, un exemple fictif).</figcaption></figure>
+    <p class="pre-entree-fil">Tu entres avec une idée du bonheur. <b>Tu sors avec de quoi lire une fleur.</b> À chaque chapitre, une pièce de ta fleur se met en place : les pétales, le cœur, leur longueur, leur contour, ce qui te porte, les couleurs, le plan, les liens.</p>
+    <figure class="cx-intro-fleur">${fleurEtape(PIECES.length, cfgOf())}<figcaption>La fleur complète, telle que tu sauras la lire à la fin (ici, celle de Camille, un exemple fictif).</figcaption></figure>
     <ul class="pre-contrat">
       <li><b>Huit chapitres</b> d’environ dix minutes en pas à pas. Les versions longues font de ${Math.min(...mins)} à ${Math.max(...mins)} minutes (environ ${Math.round(total / 5) * 5} minutes en tout).</li>
       <li><b>Un chapitre est terminé</b> quand ses trois notions sont appliquées. On peut se tromper : l’explication s’affiche, et un autre exemple permet de réessayer.</li>
-      <li>À la fin, <b>dix actions à garder</b> et un <b>test final</b>, qui vous donne <b>votre diplôme</b> : c’est lui qui <b>ouvre le test</b>. On répond mieux, et surtout on lit mieux sa fleur, après avoir compris ce qu’elle montre.</li>
-      <li><b>À votre rythme.</b> Votre progression reste dans ce navigateur, rien n’est envoyé. « Enregistrer ma progression » télécharge un petit fichier pour reprendre ailleurs.</li>
+      <li>À la fin, <b>dix actions à garder</b> et un <b>test final</b>, qui te donne <b>ton diplôme</b> : c’est lui qui <b>ouvre le test</b>. On répond mieux, et surtout on lit mieux sa fleur, après avoir compris ce qu’elle montre.</li>
+      <li><b>À ton rythme.</b> Ta progression reste dans ce navigateur, rien n’est envoyé. « Enregistrer ma progression » télécharge un petit fichier pour reprendre ailleurs.</li>
       <li><b>Un niveau de preuve</b> (A à D) dans chaque version longue, pour distinguer le solide du discuté.</li>
     </ul>
     ${etatHTML()}
@@ -113,14 +113,14 @@ function introHTML(docs) {
 let cfgCur = null;
 const cfgOf = () => cfgCur || { domains: [], thresholds: { red: 1.5, orange: 2.2, ok: 3.0 } };
 
-/** Où vous en êtes (page d'entrée), dès qu'un chapitre est terminé. */
+/** Où tu en es (page d'entrée), dès qu'un chapitre est terminé. */
 function etatHTML() {
   const reste = chapitresRestants(), faits = CHAPTERS.length - reste.length;
   if (!faits) return '';
   const nextId = reste[0];
   const i = CHAPTERS.findIndex((c) => c.id === nextId);
-  return `<aside class="pre-verrou cx-etat" aria-label="Où vous en êtes"><p class="pre-label">Où vous en êtes</p>
-    <p class="pre-verrou-t">${diplomeOuvert() ? '<b>Les racines sont terminées, diplôme en poche.</b> Le test est ouvert.' : comprendreFini() ? '<b>Les racines sont terminées.</b> Téléchargez votre diplôme : il ouvre le test.' : reste.length ? `<b>${faits} chapitre${faits > 1 ? 's' : ''} terminé${faits > 1 ? 's' : ''} sur ${CHAPTERS.length}.</b>` : '<b>Les huit chapitres sont terminés.</b> Il reste le test final.'}</p>
+  return `<aside class="pre-verrou cx-etat" aria-label="Où tu en es"><p class="pre-label">Où tu en es</p>
+    <p class="pre-verrou-t">${diplomeOuvert() ? '<b>Les racines sont terminées, diplôme en poche.</b> Le test est ouvert.' : comprendreFini() ? '<b>Les racines sont terminées.</b> Télécharge ton diplôme : il ouvre le test.' : reste.length ? `<b>${faits} chapitre${faits > 1 ? 's' : ''} terminé${faits > 1 ? 's' : ''} sur ${CHAPTERS.length}.</b>` : '<b>Les huit chapitres sont terminés.</b> Il reste le test final.'}</p>
     <div class="actions">${diplomeOuvert() ? '<a class="btn primary" href="#questionnaire">Aller au test</a>' : comprendreFini() ? '<a class="btn primary" href="#comprendre/garder">Aller à mon diplôme</a>' : reste.length ? `<a class="btn primary" href="#comprendre/${nextId}">Reprendre : chapitre ${i + 1} · ${escapeHtml(CHAPTERS[i].short)}</a>` : '<a class="btn primary" href="#comprendre/garder">Aller au test final</a>'}</div></aside>`;
 }
 
@@ -153,7 +153,7 @@ function chapterHTML(docs, resolveDoc, domains, id) {
 export function verrouHTML() {
   const reste = chapitresRestants();
   return `<p class="pre-label">Pour ouvrir le test final</p>
-    <p class="pre-verrou-t">${reste.length ? `<b>Il vous reste ${reste.length === 1 ? 'un chapitre' : `${reste.length} chapitres`} à terminer.</b> Le test final s’ouvre quand les huit le sont : trois notions appliquées dans chacun.` : '<b>Les huit chapitres sont terminés.</b> Le test final vous attend.'}</p>
+    <p class="pre-verrou-t">${reste.length ? `<b>Il te reste ${reste.length === 1 ? 'un chapitre' : `${reste.length} chapitres`} à terminer.</b> Le test final s’ouvre quand les huit le sont : trois notions appliquées dans chacun.` : '<b>Les huit chapitres sont terminés.</b> Le test final t’attend.'}</p>
     <ul class="pre-ticks">${CHAPTERS.map((c, i) => {
       const ok = chapitreFini(c.id);
       return `<li class="${ok ? 'ok' : 'no'}"><span aria-hidden="true">${ok ? '✓' : '○'}</span>${ok ? `${i + 1} · ${escapeHtml(c.short)}` : `<a href="#comprendre/${c.id}">${i + 1} · ${escapeHtml(c.short)}</a>`}<span class="sr-only">${ok ? ' (terminé)' : ' (à terminer)'}</span></li>`;
@@ -164,17 +164,17 @@ export function verrouHTML() {
 function diplomeHTML() {
   return `<section id="ch-diplome" class="pre-diplome" aria-labelledby="ch-dip-t"${diplomeActuel() ? '' : ' hidden'}>
     <p class="pre-label">Les racines sont terminées</p>
-    <h2 id="ch-dip-t" data-sub="Votre diplôme">Diplôme : les racines du bonheur</h2>
-    <p>Téléchargez votre diplôme : c’est une image à garder, et c’est aussi <b>la clé du test</b>. Il s’ouvre dès le téléchargement, et reste ouvert dans ce navigateur. Sur un autre appareil, il suffira de charger le diplôme.</p>
+    <h2 id="ch-dip-t" data-sub="Ton diplôme">Diplôme : les racines du bonheur</h2>
+    <p>Télécharge ton diplôme : c’est une image à garder, et c’est aussi <b>la clé du test</b>. Il s’ouvre dès le téléchargement, et reste ouvert dans ce navigateur. Sur un autre appareil, il suffira de charger le diplôme.</p>
     <div class="pre-dip-form">
-      <label for="dip-prenom">Votre prénom sur le diplôme <span class="muted">(facultatif, écrit seulement dans l’image)</span></label>
+      <label for="dip-prenom">Ton prénom sur le diplôme <span class="muted">(facultatif, écrit seulement dans l’image)</span></label>
       <input id="dip-prenom" maxlength="30" autocomplete="off">
       <label class="pre-dip-check" for="dip-score"><input type="checkbox" id="dip-score"> Afficher mon score du test final</label>
     </div>
-    <div class="pre-dip-view"><canvas id="dip-canvas" width="2000" height="1414" role="img" aria-label="Aperçu de votre diplôme : les racines du bonheur"></canvas></div>
+    <div class="pre-dip-view"><canvas id="dip-canvas" width="2000" height="1414" role="img" aria-label="Aperçu de ton diplôme : les racines du bonheur"></canvas></div>
     <div class="actions"><button type="button" class="btn primary" id="dip-dl">Télécharger mon diplôme</button></div>
-    <p class="privacy" id="dip-done"${diplomeOuvert() ? '' : ' hidden'}>Diplôme téléchargé. Gardez-le : il ouvre le test.</p>
-    <p class="muted small">Le diplôme ne contient aucune réponse. Il atteste un parcours de lecture, pas une compétence. Comme tout se passe sur votre appareil, rien n’empêche d’en fabriquer un : il sert de repère et de clé, pas de preuve.</p>
+    <p class="privacy" id="dip-done"${diplomeOuvert() ? '' : ' hidden'}>Diplôme téléchargé. Garde-le : il ouvre le test.</p>
+    <p class="muted small">Le diplôme ne contient aucune réponse. Il atteste un parcours de lecture, pas une compétence. Comme tout se passe sur ton appareil, rien n’empêche d’en fabriquer un : il sert de repère et de clé, pas de preuve.</p>
   </section>`;
 }
 
@@ -182,15 +182,15 @@ function diplomeHTML() {
 function sortieHTML() {
   return `<section id="ch-sortie" class="pre-sortie" aria-labelledby="ch-sortie-t"${diplomeOuvert() ? '' : ' hidden'}>
     <p class="pre-label">Diplôme en poche · le test est ouvert</p>
-    <h2 id="ch-sortie-t" data-sub="Avant le test">La fleur est prête. Il lui manque vos réponses.</h2>
-    <p>Ce que vous venez de lire sert deux fois : pour répondre aux questions, et pour lire votre fleur. Quatre conseils avant de commencer.</p>
+    <h2 id="ch-sortie-t" data-sub="Avant le test">La fleur est prête. Il lui manque tes réponses.</h2>
+    <p>Ce que tu viens de lire sert deux fois : pour répondre aux questions, et pour lire ta fleur. Quatre conseils avant de commencer.</p>
     <ol class="pre-conseils">
-      <li><b>Pensez à une semaine ordinaire</b>, pas à vos meilleurs ni à vos pires jours (chapitre 4).</li>
-      <li><b>Répondez pour ce que vous vivez</b>, pas pour ce que vous voudriez vivre. Une réponse basse n’est pas une faute : c’est elle qui dit où agir.</li>
-      <li><b>Dans le doute, passez.</b> Une question passée ne compte pas dans le calcul.</li>
-      <li><b>Ne cherchez pas à tout corriger.</b> La fleur montrera trois pétales au plus à travailler d’abord (chapitres 6 et 7).</li>
+      <li><b>Pense à une semaine ordinaire</b>, pas à tes meilleurs ni à tes pires jours (chapitre 4).</li>
+      <li><b>Réponds pour ce que tu vis</b>, pas pour ce que tu voudrais vivre. Une réponse basse n’est pas une faute : c’est elle qui dit où agir.</li>
+      <li><b>Dans le doute, passe.</b> Une question passée ne compte pas dans le calcul.</li>
+      <li><b>Ne cherche pas à tout corriger.</b> La fleur montrera trois pétales au plus à travailler d’abord (chapitres 6 et 7).</li>
     </ol>
-    <p class="pre-sortie-lim">Votre fleur n’est ni un diagnostic ni une note. Elle montre ce qui vous porte, ce qui pèse, et par quoi commencer. Si quelque chose pèse lourdement et depuis longtemps, c’est le moment d’en parler à un médecin ou à un psychologue, fleur en main.</p>
+    <p class="pre-sortie-lim">Ta fleur n’est ni un diagnostic ni une note. Elle montre ce qui te porte, ce qui pèse, et par quoi commencer. Si quelque chose pèse lourdement et depuis longtemps, c’est le moment d’en parler à un médecin ou à un psychologue, fleur en main.</p>
     <a class="btn anis" href="#questionnaire">Commencer le test</a>
   </section>`;
 }

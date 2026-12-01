@@ -59,7 +59,7 @@ export function methodeHTML(cfg) {
 
   <section class="home-section" id="m-limites" aria-labelledby="m-limites-t">
     <h2 id="m-limites-t">Limites</h2>
-    <p>Ce contenu relève de l’information scientifique générale et de l’aide à la décision. Il ne remplace pas une évaluation médicale, psychologique ou psychiatrique en cas de trouble mental, douleur chronique, insomnie sévère, idées suicidaires, addiction, traumatisme, violence relationnelle ou isolement majeur. En cas de détresse, appelez le <a class="tel" href="tel:3114">3114</a>, 24 h/24.</p>
+    <p>Ce contenu relève de l’information scientifique générale et de l’aide à la décision. Il ne remplace pas une évaluation médicale, psychologique ou psychiatrique en cas de trouble mental, douleur chronique, insomnie sévère, idées suicidaires, addiction, traumatisme, violence relationnelle ou isolement majeur. En cas de détresse, appelle le <a class="tel" href="tel:3114">3114</a>, 24 h/24.</p>
     <p class="muted small">Version du test ${escapeHtml(cfg.version)}.</p>
   </section>
 </div>`;

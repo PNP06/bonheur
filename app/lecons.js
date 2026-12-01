@@ -36,7 +36,7 @@ export const LECONS = {
     ],
     0
    ],
-   "vecu": "Vous avez sûrement déjà vécu ce décalage : une super soirée, des rires, et pourtant, en rentrant, une petite voix qui dit « ma vie ne va pas là où je voudrais ». Ou l’inverse : une semaine épuisante, et la certitude tranquille d’être à la bonne place. Ce n’est pas contradictoire : vous avez senti deux choses différentes.",
+   "vecu": "Tu as sûrement déjà vécu ce décalage : une super soirée, des rires, et pourtant, en rentrant, une petite voix qui dit « ma vie ne va pas là où je voudrais ». Ou l’inverse : une semaine épuisante, et la certitude tranquille d’être à la bonne place. Ce n’est pas contradictoire : tu as senti deux choses différentes.",
    "fig": "plaisir",
    "detail": [
     [
@@ -45,7 +45,7 @@ export const LECONS = {
     ],
     [
      "Pourquoi c’est utile au quotidien",
-     "Si vous cherchez le plaisir alors que c’est votre jugement sur votre vie qui est bas, vous risquez d’empiler les bons moments sans que rien ne change vraiment. À l’inverse, une période dure n’est pas forcément le signe d’une vie qui va mal. Savoir laquelle des trois mesures est en baisse oriente vers le bon levier."
+     "Si tu cherches le plaisir alors que c’est ton jugement sur ta vie qui est bas, tu risques d’empiler les bons moments sans que rien ne change vraiment. À l’inverse, une période dure n’est pas forcément le signe d’une vie qui va mal. Savoir laquelle des trois mesures est en baisse oriente vers le bon levier."
     ]
    ],
    "etudes": [
@@ -68,7 +68,7 @@ export const LECONS = {
      "A-B"
     ]
    ],
-   "essai": "Notez deux chiffres sur 10. D’abord : « Comment je me sens, là, maintenant ? » Ensuite : « Quand je pense à ma vie dans son ensemble, à quel point est-elle celle que je veux ? » S’ils sont différents, vous venez de mesurer vous-même la distinction."
+   "essai": "Note deux chiffres sur 10. D’abord : « Comment je me sens, là, maintenant ? » Ensuite : « Quand je pense à ma vie dans son ensemble, à quel point est-elle celle que je veux ? » S’ils sont différents, tu viens de mesurer toi-même la distinction."
   },
   {
    "nom": "Deux curseurs",
@@ -92,7 +92,7 @@ export const LECONS = {
     ],
     1
    ],
-   "vecu": "Vous connaissez peut-être cette sensation grise : rien ne va vraiment mal, on dort, on travaille, on n’est pas malade… et pourtant les journées se ressemblent, sans élan ni envie. On ne se sent pas le droit de se plaindre. C’est exactement ce que les chercheurs appellent « languir ».",
+   "vecu": "Tu connais peut-être cette sensation grise : rien ne va vraiment mal, on dort, on travaille, on n’est pas malade… et pourtant les journées se ressemblent, sans élan ni envie. On ne se sent pas le droit de se plaindre. C’est exactement ce que les chercheurs appellent « languir ».",
    "fig": "curseurs",
    "detail": [
     [
@@ -124,7 +124,7 @@ export const LECONS = {
      "B"
     ]
    ],
-   "essai": "Sur la semaine passée, combien de jours avez-vous ressenti au moins un moment d’intérêt réel, ou le sentiment d’être utile à quelqu’un ? Si la réponse est « presque aucun », même sans rien de grave, c’est une information utile."
+   "essai": "Sur la semaine passée, combien de jours as-tu ressenti au moins un moment d’intérêt réel, ou le sentiment d’être utile à quelqu’un ? Si la réponse est « presque aucun », même sans rien de grave, c’est une information utile."
   },
   {
    "nom": "Plusieurs indicateurs",
@@ -140,7 +140,7 @@ export const LECONS = {
     "PERMA (Seligman) : émotions positives, engagement, relations, sens, accomplissement. Ryff : six dimensions, dont l’acceptation de soi. VanderWeele : le « flourishing », qui inclut santé et stabilité matérielle. Ce sont des grilles utiles, pas des lois."
    ],
    "retry": [
-    "Un ami vous dit : « Mon humeur est bonne, donc tout va bien. » Pourtant, il dort mal depuis des semaines. Que lui répondre ?",
+    "Un ami te dit : « Mon humeur est bonne, donc tout va bien. » Pourtant, il dort mal depuis des semaines. Que lui répondre ?",
     [
      "Il a raison : une bonne humeur résume tout le reste.",
      "Le sommeil n’a aucun lien démontré avec le bien-être.",
@@ -148,7 +148,7 @@ export const LECONS = {
     ],
     2
    ],
-   "vecu": "Quand quelqu’un vous demande « ça va ? », vous répondez souvent « oui » sans réfléchir. Mais si on vous demandait « tu dors bien ? », « tu vois tes amis ? », « ton travail a du sens ? », les réponses ne seraient peut-être pas toutes au même niveau. Vous sentez la différence entre une note globale et un vrai bilan.",
+   "vecu": "Quand quelqu’un te demande « ça va ? », tu réponds souvent « oui » sans réfléchir. Mais si on te demandait « tu dors bien ? », « tu vois tes amis ? », « ton travail a du sens ? », les réponses ne seraient peut-être pas toutes au même niveau. Tu sens la différence entre une note globale et un vrai bilan.",
    "fig": "tableau",
    "detail": [
     [
@@ -180,7 +180,7 @@ export const LECONS = {
      "B"
     ]
    ],
-   "essai": "Notez de 0 à 10 : humeur, sommeil, relations, activité, sens. Regardez l’écart entre le plus haut et le plus bas. Plus il est grand, plus une note unique vous aurait trompé."
+   "essai": "Note de 0 à 10 : humeur, sommeil, relations, activité, sens. Regarde l’écart entre le plus haut et le plus bas. Plus il est grand, plus une note unique t’aurait trompé."
   }
  ],
  "neuroscience": [
@@ -192,10 +192,10 @@ export const LECONS = {
     "La dopamine sert à vouloir et à apprendre, plus qu’à aimer.",
     "Elle signale qu’une récompense est attendue, pousse à la chercher, et aide à apprendre ce qui y mène. Les chercheurs distinguent <b>vouloir</b> (wanting) et <b>aimer</b> (liking) : on peut vouloir très fort une chose sans l’apprécier davantage. Le plaisir ressenti passe plutôt par d’autres systèmes, comme les opioïdes produits par le cerveau."
    ],
-   "exemple": "Vous rouvrez une application de vidéos courtes « juste une minute ». L’envie est forte. Vingt minutes plus tard, vous n’êtes ni plus détendu ni plus satisfait. C’est la signature du « vouloir » sans « aimer ».",
+   "exemple": "Tu rouvres une application de vidéos courtes « juste une minute ». L’envie est forte. Vingt minutes plus tard, tu n’es ni plus détendu ni plus satisfait. C’est la signature du « vouloir » sans « aimer ».",
    "plus": [
     "Ce qu’on peut en faire",
-    "Pour une activité, notez séparément le plaisir sur le moment, la satisfaction une heure après, et ce qu’elle coûte en sommeil ou en temps avec les autres. Celles qui donnent plus d’envie que de satisfaction sont les premières à réduire."
+    "Pour une activité, note séparément le plaisir sur le moment, la satisfaction une heure après, et ce qu’elle coûte en sommeil ou en temps avec les autres. Celles qui donnent plus d’envie que de satisfaction sont les premières à réduire."
    ],
    "retry": [
     "Sami a toujours envie de vérifier ses messages, mais dit que cela ne lui fait plus vraiment plaisir. Qu’est-ce qui l’explique ?",
@@ -206,7 +206,7 @@ export const LECONS = {
     ],
     1
    ],
-   "vecu": "Vous avez déjà ouvert votre téléphone sans savoir pourquoi, fait défiler, refermé, puis rouvert deux minutes après. L’envie est là, presque physique, mais le plaisir, lui, est faible, parfois même un peu désagréable. Ce tiraillement, vous le sentez : c’est le « vouloir » qui tourne sans l’« aimer ».",
+   "vecu": "Tu as déjà ouvert ton téléphone sans savoir pourquoi, fait défiler, refermé, puis rouvert deux minutes après. L’envie est là, presque physique, mais le plaisir, lui, est faible, parfois même un peu désagréable. Ce tiraillement, tu le sens : c’est le « vouloir » qui tourne sans l’« aimer ».",
    "fig": "vouloir",
    "detail": [
     [
@@ -238,7 +238,7 @@ export const LECONS = {
      "B"
     ]
    ],
-   "essai": "La prochaine fois que vous avez envie d’ouvrir une application, notez l’envie sur 10. Après dix minutes, notez le plaisir que vous en avez tiré sur 10. Faites-le trois fois : vous verrez votre propre écart entre vouloir et aimer."
+   "essai": "La prochaine fois que tu as envie d’ouvrir une application, note l’envie sur 10. Après dix minutes, note le plaisir que tu en as tiré sur 10. Faites-le trois fois : tu verras ton propre écart entre vouloir et aimer."
   },
   {
    "nom": "Sérotonine",
@@ -262,7 +262,7 @@ export const LECONS = {
     ],
     2
    ],
-   "vecu": "Vous avez peut-être entendu, au détour d’un article ou d’une conversation, « la dépression, c’est un manque de sérotonine ». C’est rassurant, simple, presque mécanique : il suffirait de faire le plein. Puis vous lisez que c’est faux, et vous ne savez plus quoi penser. Ce flottement est normal ; voici de quoi le dissiper.",
+   "vecu": "Tu as peut-être entendu, au détour d’un article ou d’une conversation, « la dépression, c’est un manque de sérotonine ». C’est rassurant, simple, presque mécanique : il suffirait de faire le plein. Puis tu lis que c’est faux, et tu ne sais plus quoi penser. Ce flottement est normal ; voici de quoi le dissiper.",
    "fig": "serotonine",
    "detail": [
     [
@@ -294,7 +294,7 @@ export const LECONS = {
      "B-C"
     ]
    ],
-   "essai": "Si vous prenez un traitement, notez une question à poser à votre médecin plutôt que de décider seul à partir d’un article. C’est le réflexe qui protège : s’informer, puis en parler."
+   "essai": "Si tu prends un traitement, note une question à poser à ton médecin plutôt que de décider seul à partir d’un article. C’est le réflexe qui protège : s’informer, puis en parler."
   },
   {
    "nom": "Changer son cerveau",
@@ -318,7 +318,7 @@ export const LECONS = {
     ],
     0
    ],
-   "vecu": "Vous avez peut-être suivi un stage, une retraite ou un programme « qui change la vie ». En rentrant, vous vous sentiez différent, plein d’énergie. Trois semaines plus tard, les vieilles habitudes étaient revenues. Ce n’était pas un manque de volonté : c’est comme ça que le cerveau apprend.",
+   "vecu": "Tu as peut-être suivi un stage, une retraite ou un programme « qui change la vie ». En rentrant, tu te sentais différent, plein d’énergie. Trois semaines plus tard, les vieilles habitudes étaient revenues. Ce n’était pas un manque de volonté : c’est comme ça que le cerveau apprend.",
    "fig": "plasticite",
    "detail": [
     [
@@ -350,7 +350,7 @@ export const LECONS = {
      "C-D"
     ]
    ],
-   "essai": "Choisissez un geste minuscule (une marche de 5 minutes, trois respirations lentes avant le café) et faites-le chaque jour pendant deux semaines, au même moment. C’est la répétition qui compte, pas la taille."
+   "essai": "Choisis un geste minuscule (une marche de 5 minutes, trois respirations lentes avant le café) et faites-le chaque jour pendant deux semaines, au même moment. C’est la répétition qui compte, pas la taille."
   }
  ],
  "determinants": [
@@ -376,7 +376,7 @@ export const LECONS = {
     ],
     2
    ],
-   "vecu": "Repensez à la dernière fois où vous avez reçu une mauvaise nouvelle. À qui avez-vous pensé en premier ? Ce nom-là, et la sensation de soulagement quand cette personne a répondu, en disent plus sur votre protection que le nombre de vos contacts.",
+   "vecu": "Repense à la dernière fois où tu as reçu une mauvaise nouvelle. À qui as-tu pensé en premier ? Ce nom-là, et la sensation de soulagement quand cette personne a répondu, en disent plus sur ta protection que le nombre de tes contacts.",
    "fig": "liens",
    "detail": [
     [
@@ -408,7 +408,7 @@ export const LECONS = {
      "B"
     ]
    ],
-   "essai": "Écrivez le nom des personnes que vous pourriez appeler à 2 h du matin. S’il y en a moins de deux, ou si vous ne leur avez pas parlé depuis un mois, écrivez-leur un message aujourd’hui, même court."
+   "essai": "Écris le nom des personnes que tu pourrais appeler à 2 h du matin. S’il y en a moins de deux, ou si tu ne leur as pas parlé depuis un mois, écris-leur un message aujourd’hui, même court."
   },
   {
    "nom": "L’argent",
@@ -432,7 +432,7 @@ export const LECONS = {
     ],
     0
    ],
-   "vecu": "Vous avez peut-être connu des fins de mois où chaque dépense imprévue serre le ventre : une facture, un pneu crevé, un dentiste. Ce poids ne se voit pas, mais il occupe l’esprit en permanence. Et vous avez peut-être aussi connu une augmentation dont, six mois plus tard, vous ne sentiez plus rien. Les deux expériences disent la même chose.",
+   "vecu": "Tu as peut-être connu des fins de mois où chaque dépense imprévue serre le ventre : une facture, un pneu crevé, un dentiste. Ce poids ne se voit pas, mais il occupe l’esprit en permanence. Et tu as peut-être aussi connu une augmentation dont, six mois plus tard, tu ne sentais plus rien. Les deux expériences disent la même chose.",
    "fig": "argent",
    "detail": [
     [
@@ -464,7 +464,7 @@ export const LECONS = {
      "B"
     ]
    ],
-   "essai": "Regardez vos trois plus grosses dépenses non obligatoires du mois. Pour chacune : vous a-t-elle acheté du temps, un moment avec quelqu’un, ou un objet auquel vous ne pensez déjà plus ?"
+   "essai": "Regarde tes trois plus grosses dépenses non obligatoires du mois. Pour chacune : t’a-t-elle acheté du temps, un moment avec quelqu’un, ou un objet auquel tu ne penses déjà plus ?"
   },
   {
    "nom": "Le sommeil",
@@ -488,7 +488,7 @@ export const LECONS = {
     ],
     1
    ],
-   "vecu": "Après une mauvaise nuit, vous l’avez sûrement senti : tout agace plus vite, un mail banal paraît agressif, on n’a pas envie de voir du monde, et le moindre problème semble insurmontable. Ce n’est pas votre caractère qui a changé pendant la nuit. C’est votre cerveau, privé de sommeil, qui réagit plus fort.",
+   "vecu": "Après une mauvaise nuit, tu l’as sûrement senti : tout agace plus vite, un mail banal paraît agressif, on n’a pas envie de voir du monde, et le moindre problème semble insurmontable. Ce n’est pas ton caractère qui a changé pendant la nuit. C’est ton cerveau, privé de sommeil, qui réagit plus fort.",
    "fig": "sommeil",
    "detail": [
     [
@@ -520,7 +520,7 @@ export const LECONS = {
      "A"
     ]
    ],
-   "essai": "Pendant une semaine, levez-vous à la même heure tous les jours, week-end compris, à 30 minutes près. Notez chaque matin votre énergie sur 10. C’est le geste le mieux soutenu pour stabiliser le sommeil."
+   "essai": "Pendant une semaine, te lèves-tu à la même heure tous les jours, week-end compris, à 30 minutes près. Note chaque matin ton énergie sur 10. C’est le geste le mieux soutenu pour stabiliser le sommeil."
   }
  ],
  "illusions": [
@@ -546,7 +546,7 @@ export const LECONS = {
     ],
     0
    ],
-   "vecu": "Souvenez-vous d’un achat ou d’un événement que vous avez attendu longtemps : un téléphone, un appartement, un poste. Les premiers jours, vous le sentiez à chaque fois, un petit frisson. Et puis, un matin, vous ne l’avez plus remarqué. Il était devenu le décor. Vous venez de revivre l’adaptation hédonique.",
+   "vecu": "Souviens-toi d’un achat ou d’un événement que tu as attendu longtemps : un téléphone, un appartement, un poste. Les premiers jours, tu le sentais à chaque fois, un petit frisson. Et puis, un matin, tu ne l’as plus remarqué. Il était devenu le décor. Tu viens de revivre l’adaptation hédonique.",
    "fig": "adaptation",
    "detail": [
     [
@@ -588,7 +588,7 @@ export const LECONS = {
      "B-C"
     ]
    ],
-   "essai": "Pensez à un achat récent qui vous avait réjoui. Sur 10, combien de plaisir le premier jour ? Et aujourd’hui ? Puis pensez à une chose qui revient chaque jour (un trajet, un bruit, une tâche) : vous y êtes-vous habitué autant ?"
+   "essai": "Pense à un achat récent qui t’avait réjoui. Sur 10, combien de plaisir le premier jour ? Et aujourd’hui ? Puis pense à une chose qui revient chaque jour (un trajet, un bruit, une tâche) : t’y es-tu habitué autant ?"
   },
   {
    "nom": "Se comparer",
@@ -598,7 +598,7 @@ export const LECONS = {
     "Se comparer vers le haut transforme une situation correcte en insatisfaction.",
     "On juge sa vie par rapport aux autres, surtout à ceux qui semblent mieux lotis. Les réseaux sociaux montrent les meilleurs moments des autres, jamais leurs mardis ordinaires. Ce qui aide : réduire l’exposition, revenir à des repères absolus (sommeil, santé, relations), garder des relations qui ne sont pas une compétition."
    ],
-   "exemple": "Votre semaine a été correcte : du travail, un dîner entre amis, une nuit courte. En dix minutes de défilement, vous voyez trois voyages, une promotion et un mariage. Rien n’a changé dans votre vie, mais votre jugement sur elle a baissé.",
+   "exemple": "Ta semaine a été correcte : du travail, un dîner entre amis, une nuit courte. En dix minutes de défilement, tu vois trois voyages, une promotion et un mariage. Rien n’a changé dans ta vie, mais ton jugement sur elle a baissé.",
    "plus": [
     "La peur de manquer",
     "Cousine de la comparaison, la peur de manquer (FoMO) pousse à vérifier sans cesse. Elle est associée à une satisfaction plus faible. Couper les notifications et prévoir de vraies sorties aident."
@@ -612,7 +612,7 @@ export const LECONS = {
     ],
     1
    ],
-   "vecu": "Vous rentrez d’une journée correcte, vous ouvrez un réseau social, et dix minutes plus tard votre vie vous paraît plus petite. Rien n’a changé chez vous. Vous l’avez sûrement senti, ce léger pincement, cette impression d’être en retard sur les autres. C’est la comparaison qui a travaillé.",
+   "vecu": "Tu rentres d’une journée correcte, tu ouvres un réseau social, et dix minutes plus tard ta vie te paraît plus petite. Rien n’a changé chez toi. Tu l’as sûrement senti, ce léger pincement, cette impression d’être en retard sur les autres. C’est la comparaison qui a travaillé.",
    "fig": "comparaison",
    "detail": [
     [
@@ -644,7 +644,7 @@ export const LECONS = {
      "B-C"
     ]
    ],
-   "essai": "Ce soir, après avoir fait défiler un réseau social, notez votre humeur sur 10, puis comparez avec un soir où vous ne l’avez pas ouvert. Une seule comparaison ne prouve rien ; cinq commencent à vous dire quelque chose."
+   "essai": "Ce soir, après avoir fait défiler un réseau social, note ton humeur sur 10, puis compare avec un soir où tu ne l’as pas ouvert. Une seule comparaison ne prouve rien ; cinq commencent à te dire quelque chose."
   },
   {
    "nom": "Contrôle",
@@ -654,7 +654,7 @@ export const LECONS = {
     "On surestime son influence sur ce qui dépend en partie du hasard.",
     "C’est l’<b>illusion de contrôle</b> (Langer, 1975). Elle pousse à se reprocher ce qu’on ne pouvait pas empêcher, et à se rassurer à tort face à certains risques. L’antidote : séparer ce que je <b>contrôle</b>, ce que j’<b>influence</b> et ce que je <b>subis</b>, puis agir sur le levier réel."
    ],
-   "exemple": "Vous organisez un pique-nique. Vous contrôlez le lieu et l’heure. Vous influencez qui vient. Vous subissez la météo. S’il pleut, ce n’est pas un échec de préparation : c’est la part que personne ne contrôlait.",
+   "exemple": "Tu organises un pique-nique. Tu contrôles le lieu et l’heure. Tu influences qui vient. Tu subis la météo. S’il pleut, ce n’est pas un échec de préparation : c’est la part que personne ne contrôlait.",
    "plus": [
     "Les autres illusions du chapitre",
     "L’illusion du succès (croire que la réussite rendra heureux quel qu’en soit le coût), l’illusion romantique (croire qu’un partenaire résoudra tout), le matérialisme. Toutes surestiment un changement visible et sous-estiment le quotidien."
@@ -668,7 +668,7 @@ export const LECONS = {
     ],
     2
    ],
-   "vecu": "Quand quelque chose rate, vous vous êtes peut-être surpris à le rejouer en boucle : « si j’avais pris la route plus tôt », « si j’avais vérifié ». Cette rumination donne l’impression de reprendre la main. En réalité, elle épuise, parce qu’elle s’acharne sur ce qui ne dépendait pas de vous.",
+   "vecu": "Quand quelque chose rate, tu t’es peut-être surpris à le rejouer en boucle : « si j’avais pris la route plus tôt », « si j’avais vérifié ». Cette rumination donne l’impression de reprendre la main. En réalité, elle épuise, parce qu’elle s’acharne sur ce qui ne dépendait pas de toi.",
    "fig": "controle",
    "detail": [
     [
@@ -700,7 +700,7 @@ export const LECONS = {
      "Philosophie"
     ]
    ],
-   "essai": "Prenez un souci actuel. Écrivez-le au milieu d’une feuille, puis trois colonnes : ce que je contrôle, ce que j’influence, ce que je subis. Choisissez une seule action dans la première colonne pour cette semaine."
+   "essai": "Prends un souci actuel. Écris-le au milieu d’une feuille, puis trois colonnes : ce que je contrôle, ce que j’influence, ce que je subis. Choisis une seule action dans la première colonne pour cette semaine."
   }
  ],
  "philosophies": [
@@ -726,7 +726,7 @@ export const LECONS = {
     ],
     1
    ],
-   "vecu": "Vous avez peut-être remarqué que les soirées dont vous vous souvenez le mieux n’étaient pas les plus chères. Un repas simple, des amis, une conversation qui dure : ce plaisir-là ne s’use pas. Épicure, il y a 2 300 ans, avait parié exactement là-dessus.",
+   "vecu": "Tu as peut-être remarqué que les soirées dont tu te souviens le mieux n’étaient pas les plus chères. Un repas simple, des amis, une conversation qui dure : ce plaisir-là ne s’use pas. Épicure, il y a 2 300 ans, avait parié exactement là-dessus.",
    "fig": "epicure",
    "detail": [
     [
@@ -758,7 +758,7 @@ export const LECONS = {
      "B"
     ]
    ],
-   "essai": "Classez vos dernières envies dans les trois étages de la pyramide. Pour un désir « vain », demandez-vous : qu’est-ce que j’attends vraiment de lui ? Souvent, la réponse est un désir naturel (être reconnu, être en lien) qui peut être satisfait autrement."
+   "essai": "Classe tes dernières envies dans les trois étages de la pyramide. Pour un désir « vain », demande-toi : qu’est-ce que j’attends vraiment de lui ? Souvent, la réponse est un désir naturel (être reconnu, être en lien) qui peut être satisfait autrement."
   },
   {
    "nom": "Les stoïciens",
@@ -782,7 +782,7 @@ export const LECONS = {
     ],
     2
    ],
-   "vecu": "Pensez à une contrariété récente : un message sec, un rendez-vous annulé. Vous avez sûrement senti l’émotion monter avant même d’avoir réfléchi. Puis, en y repensant, une autre lecture est apparue (« il était peut-être débordé »), et l’émotion a changé. Ce passage d’une lecture à l’autre, les stoïciens en avaient fait un exercice.",
+   "vecu": "Pense à une contrariété récente : un message sec, un rendez-vous annulé. Tu as sûrement senti l’émotion monter avant même d’avoir réfléchi. Puis, en y repensant, une autre lecture est apparue (« il était peut-être débordé »), et l’émotion a changé. Ce passage d’une lecture à l’autre, les stoïciens en avaient fait un exercice.",
    "fig": "stoiciens",
    "detail": [
     [
@@ -814,7 +814,7 @@ export const LECONS = {
      "A-B"
     ]
    ],
-   "essai": "Prenez une contrariété du jour. Écrivez : le fait (ce qu’une caméra aurait filmé), puis votre interprétation, puis une autre interprétation possible. Notez si l’émotion change d’intensité."
+   "essai": "Prends une contrariété du jour. Écris : le fait (ce qu’une caméra aurait filmé), puis ton interprétation, puis une autre interprétation possible. Note si l’émotion change d’intensité."
   },
   {
    "nom": "Le sens",
@@ -838,7 +838,7 @@ export const LECONS = {
     ],
     0
    ],
-   "vecu": "Vous avez peut-être vécu une période épuisante mais qui avait du sens : un proche à soutenir, un projet qui vous tenait à cœur, un bébé. La fatigue était là, mais quelque chose tenait. Et vous avez peut-être aussi senti le moment où ce sens ne suffisait plus, parce que le corps lâchait.",
+   "vecu": "Tu as peut-être vécu une période épuisante mais qui avait du sens : un proche à soutenir, un projet qui te tenait à cœur, un bébé. La fatigue était là, mais quelque chose tenait. Et tu as peut-être aussi senti le moment où ce sens ne suffisait plus, parce que le corps lâchait.",
    "fig": "sens",
    "detail": [
     [
@@ -870,7 +870,7 @@ export const LECONS = {
      "B"
     ]
    ],
-   "essai": "Complétez la phrase : « Cette semaine, ce que je fais compte parce que… » Puis vérifiez : est-ce que les quatre piliers (sommeil, liens, santé, sécurité) tiennent ? Si l’un manque, c’est lui qu’il faut renforcer d’abord."
+   "essai": "Complète la phrase : « Cette semaine, ce que je fais compte parce que… » Puis vérifie : est-ce que les quatre piliers (sommeil, liens, santé, sécurité) tiennent ? Si l’un manque, c’est lui qu’il faut renforcer d’abord."
   }
  ],
  "systeme": [
@@ -896,7 +896,7 @@ export const LECONS = {
     ],
     2
    ],
-   "vecu": "Vous avez peut-être un petit souci qui revient chaque jour : un voisin bruyant, un mail redouté, une dette qui traîne. Pris un jour à la fois, ce n’est « rien ». Mais vous sentez peut-être qu’il ne vous lâche jamais vraiment, qu’il est là au réveil et au coucher. C’est cette présence continue qui use.",
+   "vecu": "Tu as peut-être un petit souci qui revient chaque jour : un voisin bruyant, un mail redouté, une dette qui traîne. Pris un jour à la fois, ce n’est « rien ». Mais tu sens peut-être qu’il ne te lâche jamais vraiment, qu’il est là au réveil et au coucher. C’est cette présence continue qui use.",
    "fig": "exposition",
    "detail": [
     [
@@ -928,7 +928,7 @@ export const LECONS = {
      "B"
     ]
    ],
-   "essai": "Listez trois petites expositions qui reviennent chaque semaine (une source d’inquiétude, de comparaison ou de conflit). Pour la plus fréquente, choisissez un geste qui en réduit la durée : un appel, une limite, un rendez-vous."
+   "essai": "Liste trois petites expositions qui reviennent chaque semaine (une source d’inquiétude, de comparaison ou de conflit). Pour la plus fréquente, choisis un geste qui en réduit la durée : un appel, une limite, un rendez-vous."
   },
   {
    "nom": "Les boucles",
@@ -938,7 +938,7 @@ export const LECONS = {
     "Les domaines forment des boucles. En casser une vaut mieux que tout changer.",
     "Boucle négative fréquente : stress au travail, puis sommeil réduit, irritabilité, moins de sport, retrait, moins de soutien, et plus de stress. Elle se casse au <b>maillon le plus facile</b>. La boucle inverse existe : réveil stable, plus d’énergie, une marche, un meilleur sommeil, une meilleure humeur, des relations plus faciles, moins de stress."
    ],
-   "exemple": "Vous ne pouvez pas changer de travail cette semaine. Mais vous pouvez fixer l’heure du réveil et marcher 15 minutes le matin. Deux maillons faciles, qui relancent la boucle positive.",
+   "exemple": "Tu ne peux pas changer de travail cette semaine. Mais tu peux fixer l’heure du réveil et marcher 15 minutes le matin. Deux maillons faciles, qui relancent la boucle positive.",
    "plus": [
     "Les signaux précoces",
     "Irritabilité, évitement, procrastination, réveils nocturnes, achats compulsifs, cynisme : ils apparaissent avant que la satisfaction de vie baisse. Les repérer tôt permet d’agir avant le rouge."
@@ -952,7 +952,7 @@ export const LECONS = {
     ],
     0
    ],
-   "vecu": "Vous l’avez peut-être déjà vécu : une semaine où tout s’enchaîne mal. On dort moins, on s’énerve plus, on annule le sport, on voit moins les amis, et le stress grimpe encore. On a l’impression de glisser. L’inverse existe aussi : une bonne nuit, une marche, et la journée suivante paraît plus légère.",
+   "vecu": "Tu l’as peut-être déjà vécu : une semaine où tout s’enchaîne mal. On dort moins, on s’énerve plus, on annule le sport, on voit moins les amis, et le stress grimpe encore. On a l’impression de glisser. L’inverse existe aussi : une bonne nuit, une marche, et la journée suivante paraît plus légère.",
    "fig": "boucles",
    "detail": [
     [
@@ -984,7 +984,7 @@ export const LECONS = {
      "B-C"
     ]
    ],
-   "essai": "Dessinez votre propre boucle en quatre ou cinq maillons (ce qui entraîne quoi). Entourez celui que vous pourriez changer demain matin en moins de 15 minutes."
+   "essai": "Dessine ta propre boucle en quatre ou cinq maillons (ce qui entraîne quoi). Entoure celui que tu pourrais changer demain matin en moins de 15 minutes."
   },
   {
    "nom": "Lire les signaux",
@@ -994,7 +994,7 @@ export const LECONS = {
     "Deux signaux ensemble désignent souvent le premier levier.",
     "Le chapitre donne une table de lecture. Humeur basse et sommeil bas : le <b>sommeil</b>. Humeur basse et relations basses : risque d’isolement, un <b>contact planifié</b>. Satisfaction basse et sens bas : clarifier ses <b>valeurs</b>. Stress haut et autonomie basse : négocier une <b>marge</b>. Finances dans le rouge : <b>budget</b> et conseil."
    ],
-   "exemple": "Votre semaine montre « humeur 4 sur 10 » et « 2 nuits correctes sur 7 » : commencez par le sommeil. Heure de lever fixe, moins d’excitants le soir, et un avis médical si l’insomnie dure.",
+   "exemple": "Ta semaine montre « humeur 4 sur 10 » et « 2 nuits correctes sur 7 » : commence par le sommeil. Heure de lever fixe, moins d’excitants le soir, et un avis médical si l’insomnie dure.",
    "plus": [
     "Ne pas tout maximiser",
     "Le but n’est pas d’avoir tout au vert. C’est d’éviter les états rouges qui durent, et d’agir d’abord sur ce qui dégrade plusieurs domaines à la fois."
@@ -1008,7 +1008,7 @@ export const LECONS = {
     ],
     1
    ],
-   "vecu": "Vous avez peut-être déjà senti que « ça ne va pas », sans savoir dire quoi. C’est flou, diffus, et ce flou décourage d’agir. Pourtant, en regardant de près, deux ou trois signaux sont souvent là : on dort mal et on s’isole, ou on stresse et on n’a plus de marge. Ensemble, ils parlent clairement.",
+   "vecu": "Tu as peut-être déjà senti que « ça ne va pas », sans savoir dire quoi. C’est flou, diffus, et ce flou décourage d’agir. Pourtant, en regardant de près, deux ou trois signaux sont souvent là : on dort mal et on s’isole, ou on stresse et on n’a plus de marge. Ensemble, ils parlent clairement.",
    "fig": "signaux",
    "detail": [
     [
@@ -1040,7 +1040,7 @@ export const LECONS = {
      "B"
     ]
    ],
-   "essai": "Regardez votre dernière semaine et cochez les signaux allumés : humeur, sommeil, relations, sens, stress, autonomie, finances. Si deux le sont, lisez la ligne correspondante dans la table : c’est votre premier levier."
+   "essai": "Regarde ta dernière semaine et coche les signaux allumés : humeur, sommeil, relations, sens, stress, autonomie, finances. Si deux le sont, lis la ligne correspondante dans la table : c’est ton premier levier."
   }
  ],
  "plan-action": [
@@ -1066,7 +1066,7 @@ export const LECONS = {
     ],
     0
    ],
-   "vecu": "Vous connaissez sûrement l’élan du lundi ou du 1er janvier : cette fois, on change tout. Sport, régime, coucher tôt, méditation. Et vous connaissez peut-être aussi le jeudi suivant, où tout s’effondre d’un coup, avec la petite voix qui dit « tu vois, tu n’y arrives jamais ». Ce n’était pas la volonté qui manquait, mais la taille du plan.",
+   "vecu": "Tu connais sûrement l’élan du lundi ou du 1er janvier : cette fois, on change tout. Sport, régime, coucher tôt, méditation. Et tu connais peut-être aussi le jeudi suivant, où tout s’effondre d’un coup, avec la petite voix qui dit « tu vois, tu n’y arrives jamais ». Ce n’était pas la volonté qui manquait, mais la taille du plan.",
    "fig": "habitude",
    "detail": [
     [
@@ -1098,7 +1098,7 @@ export const LECONS = {
      "A"
     ]
    ],
-   "essai": "Écrivez une seule phrase « si… alors… » pour demain, avec un moment qui existe déjà dans votre journée (le café, le déjeuner, le retour du travail) et un geste de moins de 10 minutes."
+   "essai": "Écris une seule phrase « si… alors… » pour demain, avec un moment qui existe déjà dans ta journée (le café, le déjeuner, le retour du travail) et un geste de moins de 10 minutes."
   },
   {
    "nom": "Niveau de preuve",
@@ -1122,7 +1122,7 @@ export const LECONS = {
     ],
     1
    ],
-   "vecu": "Vous avez peut-être déjà acheté un complément, une application ou un programme parce qu’il promettait beaucoup, avec des mots savants et des témoignages enthousiastes. Et vous avez peut-être senti, après quelques semaines, que rien n’avait vraiment changé. Ce n’est pas vous : la promesse ne reposait sur rien de solide.",
+   "vecu": "Tu as peut-être déjà acheté un complément, une application ou un programme parce qu’il promettait beaucoup, avec des mots savants et des témoignages enthousiastes. Et tu as peut-être senti, après quelques semaines, que rien n’avait vraiment changé. Ce n’est pas toi : la promesse ne reposait sur rien de solide.",
    "fig": "preuve",
    "detail": [
     [
@@ -1154,7 +1154,7 @@ export const LECONS = {
      "A"
     ]
    ],
-   "essai": "Pensez à un conseil bien-être que vous suivez ou que vous avez lu récemment. Sur quoi repose-t-il : un témoignage, une étude d’observation, ou des essais ? Si vous ne savez pas, c’est déjà une réponse."
+   "essai": "Pense à un conseil bien-être que tu suis ou que tu as lu récemment. Sur quoi repose-t-il : un témoignage, une étude d’observation, ou des essais ? Si tu ne sais pas, c’est déjà une réponse."
   },
   {
    "nom": "Règles d’arrêt",
@@ -1178,7 +1178,7 @@ export const LECONS = {
     ],
     2
    ],
-   "vecu": "Vous avez peut-être déjà tenu une bonne résolution qui, peu à peu, est devenue un poids : la course qui vole une heure de sommeil, le carnet qu’on remplit par devoir, la culpabilité quand on rate un jour. Vous sentiez que quelque chose clochait, sans oser lâcher, de peur de « manquer de volonté ».",
+   "vecu": "Tu as peut-être déjà tenu une bonne résolution qui, peu à peu, est devenue un poids : la course qui vole une heure de sommeil, le carnet qu’on remplit par devoir, la culpabilité quand on rate un jour. Tu sentais que quelque chose clochait, sans oser lâcher, de peur de « manquer de volonté ».",
    "fig": "arret",
    "detail": [
     [
@@ -1210,7 +1210,7 @@ export const LECONS = {
      "C"
     ]
    ],
-   "essai": "Pour une action que vous suivez en ce moment, notez sur 10 ce qu’elle vous apporte et ce qu’elle vous coûte. Si le coût dépasse le bénéfice depuis deux semaines, réduisez la dose de moitié plutôt que d’arrêter net."
+   "essai": "Pour une action que tu suis en ce moment, note sur 10 ce qu’elle t’apporte et ce qu’elle te coûte. Si le coût dépasse le bénéfice depuis deux semaines, réduis la dose de moitié plutôt que d’arrêter net."
   }
  ],
  "variables": [
@@ -1225,7 +1225,7 @@ export const LECONS = {
    "exemple": "La régulation émotionnelle, c’est savoir nommer ce qu’on ressent, distinguer le fait de son interprétation, supporter un inconfort, demander de l’aide, réparer après un conflit. Quand elle manque, la rumination et les disputes s’entretiennent l’une l’autre.",
    "plus": [
     "Un classement moyen",
-    "Le classement vaut en moyenne. La bonne variable pour vous dépend de votre situation : c’est ce que le test aide à repérer."
+    "Le classement vaut en moyenne. La bonne variable pour toi dépend de ta situation : c’est ce que le test aide à repérer."
    ],
    "retry": [
     "Clara ressasse chaque critique pendant des jours et s’emporte vite. Quelle variable travailler ?",
@@ -1236,7 +1236,7 @@ export const LECONS = {
     ],
     1
    ],
-   "vecu": "Quand on regarde tout ce qui pourrait aller mieux (le travail, la santé, l’argent, le couple, le sport…), vous l’avez peut-être senti : c’est trop. La liste décourage avant même de commencer. Ce classement sert à cela : savoir ce qui pèse le plus, pour ne pas tout porter à la fois.",
+   "vecu": "Quand on regarde tout ce qui pourrait aller mieux (le travail, la santé, l’argent, le couple, le sport…), tu l’as peut-être senti : c’est trop. La liste décourage avant même de commencer. Ce classement sert à cela : savoir ce qui pèse le plus, pour ne pas tout porter à la fois.",
    "fig": "dix",
    "detail": [
     [
@@ -1268,7 +1268,7 @@ export const LECONS = {
      "A-B"
     ]
    ],
-   "essai": "Parmi les dix variables, entourez les deux où vous vous sentez le plus solide, et la seule où un petit progrès changerait le plus de choses pour vous. Gardez cette dernière en tête pour le questionnaire."
+   "essai": "Parmi les dix variables, entoure les deux où tu te sens le plus solide, et la seule où un petit progrès changerait le plus de choses pour toi. Garde cette dernière en tête pour le questionnaire."
   },
   {
    "nom": "Les interactions",
@@ -1289,7 +1289,7 @@ export const LECONS = {
     ],
     2
    ],
-   "vecu": "Vous avez peut-être déjà remarqué qu’une bonne période arrive rarement seule : on dort mieux, on a plus d’énergie pour sortir, on voit plus ses amis, on est plus patient. Et qu’une mauvaise s’étend aussi. Vous sentez que tout est lié, sans voir exactement comment.",
+   "vecu": "Tu as peut-être déjà remarqué qu’une bonne période arrive rarement seule : on dort mieux, on a plus d’énergie pour sortir, on voit plus ses amis, on est plus patient. Et qu’une mauvaise s’étend aussi. Tu sens que tout est lié, sans voir exactement comment.",
    "fig": "interactions",
    "detail": [
     [
@@ -1321,7 +1321,7 @@ export const LECONS = {
      "A-B"
     ]
    ],
-   "essai": "Pour la variable qui vous pèse le plus, demandez-vous : qu’est-ce qui la nourrit, en amont ? Souvent, le vrai levier est une flèche plus haut."
+   "essai": "Pour la variable qui te pèse le plus, demande-toi : qu’est-ce qui la nourrit, en amont ? Souvent, le vrai levier est une flèche plus haut."
   },
   {
    "nom": "Une seule variable",
@@ -1342,7 +1342,7 @@ export const LECONS = {
     ],
     0
    ],
-   "vecu": "Vous avez peut-être déjà vécu une vie « où rien ne manque » sur le papier, et pourtant ce sentiment de vide, de « à quoi bon ». Ou au contraire une vie compliquée, mais habitée. Ce qui manque n’est pas le même pour tout le monde, et vous le sentez souvent avant de pouvoir le nommer.",
+   "vecu": "Tu as peut-être déjà vécu une vie « où rien ne manque » sur le papier, et pourtant ce sentiment de vide, de « à quoi bon ». Ou au contraire une vie compliquée, mais habitée. Ce qui manque n’est pas le même pour tout le monde, et tu le sens souvent avant de pouvoir le nommer.",
    "fig": "profil",
    "detail": [
     [
@@ -1374,7 +1374,7 @@ export const LECONS = {
      "B"
     ]
    ],
-   "essai": "Lisez les cinq profils et choisissez celui qui vous ressemble le plus aujourd’hui. Notez la variable correspondante : le questionnaire vous dira si votre intuition est juste."
+   "essai": "Lis les cinq profils et choisis celui qui te ressemble le plus aujourd’hui. Note la variable correspondante : le questionnaire te dira si ton intuition est juste."
   }
  ]
 };

@@ -30,10 +30,10 @@ Calculer le score moyen de chaque domaine. Les domaines les plus bas indiquent l
 ## Domaine 1 — Sommeil et rythmes
 
 1. Sur les 7 derniers jours, combien de nuits ont été suffisamment réparatrices ?
-2. Votre heure de réveil est-elle régulière ?
-3. Vous exposez-vous à la lumière naturelle le matin ou en début de journée ?
-4. Les écrans, notifications, caféine ou ruminations perturbent-ils rarement votre endormissement ?
-5. Votre niveau d'énergie le matin est-il suffisant pour démarrer la journée ?
+2. Ton heure de réveil est-elle régulière ?
+3. T’exposes-tu à la lumière naturelle le matin ou en début de journée ?
+4. Les écrans, notifications, caféine ou ruminations perturbent-ils rarement ton endormissement ?
+5. Ton niveau d'énergie le matin est-il suffisant pour démarrer la journée ?
 
 **Score sommeil** : total / 5 = ____ / 4
 
@@ -41,11 +41,11 @@ Calculer le score moyen de chaque domaine. Les domaines les plus bas indiquent l
 
 ## Domaine 2 — Relations proches
 
-1. Avez-vous au moins 2 à 3 personnes avec qui parler franchement ?
-2. Avez-vous eu au moins 2 contacts significatifs la semaine dernière ?
-3. Une personne fiable sait-elle concrètement ce que vous vivez actuellement ?
-4. Vos relations principales sont-elles globalement soutenantes plutôt que conflictuelles ?
-5. Faites-vous des gestes réguliers de maintien relationnel : message, appel, aide, invitation, écoute ?
+1. As-tu au moins 2 à 3 personnes avec qui parler franchement ?
+2. As-tu eu au moins 2 contacts significatifs la semaine dernière ?
+3. Une personne fiable sait-elle concrètement ce que tu vis actuellement ?
+4. Tes relations principales sont-elles globalement soutenantes plutôt que conflictuelles ?
+5. Fais-tu des gestes réguliers de maintien relationnel : message, appel, aide, invitation, écoute ?
 
 **Score relations** : total / 5 = ____ / 4
 
@@ -53,11 +53,11 @@ Calculer le score moyen de chaque domaine. Les domaines les plus bas indiquent l
 
 ## Domaine 3 — Activité physique et corps
 
-1. Avez-vous marché ou bougé au moins 20 minutes lors de 4 jours sur les 7 derniers jours ?
-2. Atteignez-vous approximativement 150 minutes d'activité physique modérée par semaine ?
-3. Faites-vous au moins 1 à 2 séances de renforcement, mobilité ou activité structurée par semaine ?
-4. Votre activité physique est-elle soutenable et adaptée à votre état physique ?
-5. Votre corps vous donne-t-il un sentiment minimal d'énergie, de mobilité ou de maîtrise ?
+1. As-tu marché ou bougé au moins 20 minutes lors de 4 jours sur les 7 derniers jours ?
+2. Atteins-tu approximativement 150 minutes d'activité physique modérée par semaine ?
+3. Fais-tu au moins 1 à 2 séances de renforcement, mobilité ou activité structurée par semaine ?
+4. Ton activité physique est-elle soutenable et adaptée à ton état physique ?
+5. Ton corps te donne-t-il un sentiment minimal d'énergie, de mobilité ou de maîtrise ?
 
 **Score activité physique** : total / 5 = ____ / 4
 
@@ -66,10 +66,10 @@ Calculer le score moyen de chaque domaine. Les domaines les plus bas indiquent l
 ## Domaine 4 — Santé et récupération
 
 1. Les douleurs, maladies ou difficultés persistantes sont-elles prises en charge de manière adéquate ?
-2. Votre niveau de fatigue est-il compatible avec vos obligations quotidiennes ?
-3. Votre stress reste-t-il dans une zone gérable la plupart du temps ?
-4. Vos comportements de compensation restent-ils compatibles avec sommeil, santé et relations ?
-5. Vous accordez-vous assez de récupération après les périodes de charge élevée ?
+2. Ton niveau de fatigue est-il compatible avec tes obligations quotidiennes ?
+3. Ton stress reste-t-il dans une zone gérable la plupart du temps ?
+4. Tes comportements de compensation restent-ils compatibles avec sommeil, santé et relations ?
+5. T’accordes-tu assez de récupération après les périodes de charge élevée ?
 
 **Score santé/récupération** : total / 5 = ____ / 4
 
@@ -77,11 +77,11 @@ Calculer le score moyen de chaque domaine. Les domaines les plus bas indiquent l
 
 ## Domaine 5 — Autonomie
 
-1. Avez-vous une marge réelle de décision dans votre quotidien ?
-2. Votre emploi du temps contient-il des choix volontaires et pas seulement des obligations ?
-3. Pouvez-vous refuser certaines demandes sans conséquences disproportionnées ?
-4. Votre environnement professionnel ou familial respecte-t-il suffisamment vos limites ?
-5. Avez-vous au moins un domaine où vous pouvez décider, expérimenter et ajuster librement ?
+1. As-tu une marge réelle de décision dans ton quotidien ?
+2. Ton emploi du temps contient-il des choix volontaires et pas seulement des obligations ?
+3. Peux-tu refuser certaines demandes sans conséquences disproportionnées ?
+4. Ton environnement professionnel ou familial respecte-t-il suffisamment tes limites ?
+5. As-tu au moins un domaine où tu peux décider, expérimenter et ajuster librement ?
 
 **Score autonomie** : total / 5 = ____ / 4
 
@@ -89,11 +89,11 @@ Calculer le score moyen de chaque domaine. Les domaines les plus bas indiquent l
 
 ## Domaine 6 — Compétence et progression
 
-1. Avez-vous appris ou amélioré quelque chose de concret cette semaine ?
-2. Avez-vous des objectifs de progression mesurables plutôt que vagues ?
-3. Recevez-vous du feedback utile ?
-4. Vos efforts produisent-ils parfois un sentiment de maîtrise ou de flow ?
-5. Votre exigence de compétence reste-t-elle compatible avec repos, santé et relations ?
+1. As-tu appris ou amélioré quelque chose de concret cette semaine ?
+2. As-tu des objectifs de progression mesurables plutôt que vagues ?
+3. Reçois-tu du feedback utile ?
+4. Tes efforts produisent-ils parfois un sentiment de maîtrise ou de flow ?
+5. Ton exigence de compétence reste-t-elle compatible avec repos, santé et relations ?
 
 **Score compétence** : total / 5 = ____ / 4
 
@@ -101,11 +101,11 @@ Calculer le score moyen de chaque domaine. Les domaines les plus bas indiquent l
 
 ## Domaine 7 — Sens, cohérence et contribution
 
-1. Pouvez-vous expliquer pourquoi vos efforts actuels valent quelque chose pour vous ?
-2. Votre semaine contient-elle au moins une activité alignée avec vos valeurs ?
-3. Avez-vous un rôle, une contribution ou une responsabilité qui dépasse le plaisir immédiat ?
-4. Vos objectifs actuels sont-ils cohérents avec la vie que vous voulez construire ?
-5. Votre recherche de sens reste-t-elle compatible avec santé, sommeil et relations ?
+1. Peux-tu expliquer pourquoi tes efforts actuels valent quelque chose pour toi ?
+2. Ta semaine contient-elle au moins une activité alignée avec tes valeurs ?
+3. As-tu un rôle, une contribution ou une responsabilité qui dépasse le plaisir immédiat ?
+4. Tes objectifs actuels sont-ils cohérents avec la vie que tu veux construire ?
+5. Ta recherche de sens reste-t-elle compatible avec santé, sommeil et relations ?
 
 **Score sens** : total / 5 = ____ / 4
 
@@ -113,11 +113,11 @@ Calculer le score moyen de chaque domaine. Les domaines les plus bas indiquent l
 
 ## Domaine 8 — Sécurité financière
 
-1. Connaissez-vous vos charges fixes, dettes et marge mensuelle ?
-2. Votre logement, votre alimentation et vos soins sont-ils suffisamment sécurisés ?
-3. Disposez-vous d'une marge minimale pour imprévus ?
-4. Vos achats servent-ils surtout sécurité, santé, temps, relations ou compétence plutôt que comparaison et statut ?
-5. Votre situation financière vous donne-t-elle une marge de choix acceptable ?
+1. Connais-tu tes charges fixes, dettes et marge mensuelle ?
+2. Ton logement, ton alimentation et tes soins sont-ils suffisamment sécurisés ?
+3. Disposes-tu d'une marge minimale pour imprévus ?
+4. Tes achats servent-ils surtout sécurité, santé, temps, relations ou compétence plutôt que comparaison et statut ?
+5. Ta situation financière te donne-t-elle une marge de choix acceptable ?
 
 **Score finances** : total / 5 = ____ / 4
 
@@ -126,9 +126,9 @@ Calculer le score moyen de chaque domaine. Les domaines les plus bas indiquent l
 ## Domaine 9 — Environnement numérique et attentionnel
 
 1. Les notifications sont-elles limitées aux personnes et obligations utiles ?
-2. Votre usage des réseaux sociaux vous connecte-t-il davantage qu'il ne vous compare ?
-3. Avez-vous des plages quotidiennes sans smartphone ?
-4. Votre attention est-elle disponible pour lecture, travail profond, conversation ou repos ?
+2. Ton usage des réseaux sociaux te connecte-t-il davantage qu'il ne te compare ?
+3. As-tu des plages quotidiennes sans smartphone ?
+4. Ton attention est-elle disponible pour lecture, travail profond, conversation ou repos ?
 5. Les informations consommées débouchent-elles sur des actions possibles plutôt que sur une inquiétude passive ?
 
 **Score numérique** : total / 5 = ____ / 4
@@ -137,11 +137,11 @@ Calculer le score moyen de chaque domaine. Les domaines les plus bas indiquent l
 
 ## Domaine 10 — Travail, charge et récupération
 
-1. Votre charge de travail est-elle compatible avec sommeil et santé ?
-2. Votre travail vous donne-t-il une marge d'autonomie suffisante ?
-3. Votre travail nourrit-il au moins partiellement compétence, utilité ou reconnaissance réaliste ?
-4. Vos temps de récupération sont-ils planifiés, pas seulement résiduels ?
-5. Si votre travail est difficile, avez-vous une stratégie réaliste de modification, négociation ou transition ?
+1. Ta charge de travail est-elle compatible avec sommeil et santé ?
+2. Ton travail te donne-t-il une marge d'autonomie suffisante ?
+3. Ton travail nourrit-il au moins partiellement compétence, utilité ou reconnaissance réaliste ?
+4. Tes temps de récupération sont-ils planifiés, pas seulement résiduels ?
+5. Si ton travail est difficile, as-tu une stratégie réaliste de modification, négociation ou transition ?
 
 **Score travail** : total / 5 = ____ / 4
 
@@ -149,7 +149,7 @@ Calculer le score moyen de chaque domaine. Les domaines les plus bas indiquent l
 
 ## Domaine 11 — Couple, sexualité et intimité si pertinent
 
-Ne remplir ce domaine que si une relation intime actuelle existe ou si la question est importante pour vous.
+Ne remplir ce domaine que si une relation intime actuelle existe ou si la question est importante pour toi.
 
 1. La relation est-elle globalement sûre, respectueuse et coopérative ?
 2. Les conflits sont-ils réparés plutôt qu'accumulés ?
@@ -163,11 +163,11 @@ Ne remplir ce domaine que si une relation intime actuelle existe ou si la questi
 
 ## Domaine 12 — Environnement physique et loisirs
 
-1. Votre environnement quotidien favorise-t-il sommeil, concentration et récupération ?
-2. Avez-vous accès à nature, lumière ou espace de marche au moins quelques fois par semaine ?
-3. Vos loisirs sont-ils majoritairement actifs, sociaux, créatifs ou absorbants ?
-4. Votre temps libre vous récupère-t-il réellement ?
-5. Votre environnement domestique réduit-il la friction pour les comportements utiles : dormir, bouger, cuisiner, lire, appeler ?
+1. Ton environnement quotidien favorise-t-il sommeil, concentration et récupération ?
+2. As-tu accès à nature, lumière ou espace de marche au moins quelques fois par semaine ?
+3. Tes loisirs sont-ils majoritairement actifs, sociaux, créatifs ou absorbants ?
+4. Ton temps libre te récupère-t-il réellement ?
+5. Ton environnement domestique réduit-il la friction pour les comportements utiles : dormir, bouger, cuisiner, lire, appeler ?
 
 **Score environnement/loisirs** : total / 5 = ____ / 4
 
