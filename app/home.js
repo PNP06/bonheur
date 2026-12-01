@@ -116,7 +116,7 @@ function etapesHTML(cfg, c) {
       <div class="bh-tiles">
         <div><b>Douze domaines à la fois.</b> Sommeil, relations, corps, santé, autonomie, compétence, sens, argent, écrans, travail, couple (facultatif) et cadre de vie.</div>
         <div><b>Une question à la fois.</b> De « Non, pas du tout » à « Oui, tout à fait ». Les mots clés sont soulignés ; dans le doute, on passe.</div>
-        <div><b>Il s’ouvre après Comprendre.</b> Le test final de Comprendre ouvre le questionnaire : on répond mieux, et on lit mieux sa fleur, quand on sait ce qu’elle montre.</div>
+        <div><b>Il s’ouvre avec un diplôme.</b> Le test final de Comprendre vous donne un diplôme, qui ouvre le questionnaire : on répond mieux, et on lit mieux sa fleur, quand on sait ce qu’elle montre.</div>
         <div><b>Rien n’est enregistré.</b> Pas de compte, pas de cookie, pas de serveur : tout se calcule sur votre appareil.</div>
       </div>
       <a class="hv-more" href="#questionnaire">Voir comment se passe le questionnaire →</a>
@@ -172,7 +172,7 @@ function guideHTML(ctx) {
   <section class="hv-section hv-end bh-end" aria-labelledby="hv-ready">
     ${fleurSVG([...Array(12)].map((_, i) => ({ id: `p${i}`, score: 2.6 + (i % 3) * 0.5, lvl: i % 3 === 1 ? 1 : 0 })), { labels: false, title: 'Une fleur', cls: 'fl-end' })}
     <h2 id="hv-ready">Prêt à cultiver ?</h2>
-    <p>Tout commence par Comprendre : huit chapitres courts pour savoir ce qui compte vraiment, et lire votre fleur. Le test final ouvre le questionnaire, qui la dessine.</p>
+    <p>Tout commence par Comprendre : huit chapitres courts pour savoir ce qui compte vraiment, et lire votre fleur. Le test final vous donne un diplôme, qui ouvre le questionnaire.</p>
     <div class="hv-ctas hv-ctas-center">
       <a class="btn primary" href="#comprendre">Entrer dans Comprendre</a>
       ${ctx.open ? `<a class="btn" href="#questionnaire">${ctx.started ? 'Continuer le questionnaire' : 'Aller au questionnaire'}</a>` : ''}

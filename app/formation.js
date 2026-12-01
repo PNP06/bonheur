@@ -269,7 +269,7 @@ export function quizHTML() {
   const n = QUIZ.length;
   return `<section class="pre-quiz" id="ch-quiz" data-quiz aria-labelledby="ch-quiz-t">
     <h2 id="ch-quiz-t" data-sub="Le test final">Le test final : qu’en avez-vous retenu ?</h2>
-    <p class="pre-quiz-lead">${n} questions sur les idées fortes des huit chapitres. Si vous vous trompez, l’explication s’affiche et vous pouvez réessayer. <b>Rien n’est noté</b> : c’est pour vous. Le terminer ouvre le questionnaire.</p>
+    <p class="pre-quiz-lead">${n} questions sur les idées fortes des huit chapitres. Si vous vous trompez, l’explication s’affiche et vous pouvez réessayer. <b>Rien n’est noté</b> : c’est pour vous. Le terminer vous donne votre diplôme, qui ouvre le questionnaire.</p>
     <div class="pre-quiz-box">
       <div class="pre-quiz-top"><p class="pre-quiz-count" aria-live="polite"><b data-quiz-ok>0</b> sur ${n}</p><i class="pre-quiz-bar" aria-hidden="true"><b style="width:0%"></b></i></div>
       <div class="pre-quiz-qs">
@@ -283,7 +283,7 @@ export function quizHTML() {
           <p class="pre-label">Test terminé</p>
           <p><b>Vous avez parcouru l’essentiel du guide.</b> <span data-quiz-score></span></p>
           <p>Vous avez de quoi répondre au questionnaire, et de quoi lire votre fleur comme une piste à tester, pas comme un verdict.</p>
-          <div class="actions"><a class="btn primary" href="#ch-sortie" data-anchor="ch-sortie">Le questionnaire est ouvert ↓</a><button type="button" class="btn pre-quiz-again">Recommencer le test</button></div>
+          <div class="actions"><a class="btn primary" href="#ch-diplome" data-anchor="ch-diplome">Voir mon diplôme ↓</a><button type="button" class="btn pre-quiz-again">Recommencer le test</button></div>
         </div>
       </div>
     </div>

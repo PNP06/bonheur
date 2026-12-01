@@ -11,7 +11,9 @@ import { fleurSVG, petalsOf } from './fleur.js';
 import { comprendreHTML, comprendreSpy, resetComprendreSpy, comprendrePageOf } from './comprendre.js';
 import { wireFormation, RAPPELS, cxSteps } from './formation.js';
 import { presentationHTML } from './presentation.js';
-import { parcoursLoad, chapitreFini, chapitreTermine, quizFini, comprendreFini, chapitresRestants, parcoursCode, parcoursFromCode } from './parcours.js';
+import { parcoursLoad, chapitreFini, chapitreTermine, quizFini, comprendreFini, chapitresRestants, parcoursCode, parcoursFromCode, diplomeActuel, diplomeOuvert, diplomeTelecharge, diplomeCharge } from './parcours.js';
+import { dessinerDiplome, dipPolicesPretes, diplomePNG, diplomeNomFichier, lireCle, cleValide } from './diplome.js';
+import { QUIZ } from './formation.js';
 import { artHTML, artBind } from './art.js';
 import { CHAPTERS, ANNEXES } from './content.js';
 import { escapeHtml, renderMarkdown, splitTitle } from './markdown.js';
@@ -37,9 +39,9 @@ function saveAnswers() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.q)); } catch { /* stockage indisponible : le fichier de reprise reste possible */ }
 }
 const started = () => progress(cfg, state.q).answered > 0;
-// Le questionnaire s'ouvre à la fin de Comprendre (décision de David, 1er décembre 2026). Les personnes qui avaient déjà
-// commencé à répondre, ou qui reprennent un fichier avec des réponses, gardent l'accès.
-const qOpen = () => comprendreFini() || started();
+// Le questionnaire s'ouvre avec le diplôme de Comprendre, téléchargé ou chargé (décisions de David, 1er décembre 2026,
+// comme dans Papillon). Les personnes qui avaient déjà commencé à répondre gardent l'accès.
+const qOpen = () => diplomeOuvert() || started();
 
 // ---------- Icônes (style Lucide, comme Psytest et ddlab.fr) ----------
 const ICONS = {
@@ -656,15 +658,45 @@ function bind() {
     },
     onQuiz: (premier) => {
       if (!quizFini(premier)) return;
-      const out = $('#ch-sortie');
-      if (out) out.hidden = false;
+      const dip = $('#ch-diplome');
+      if (dip) { dip.hidden = false; drawDiplome(); }
       document.querySelectorAll('.fil li[data-page="garder"]').forEach((li) => { li.classList.add('done'); const n = li.querySelector('.num'); if (n) n.textContent = '✓'; });
       document.querySelector('.journey li[data-j="garder"]')?.classList.add('seen');
     },
   });
   document.querySelectorAll('[data-keep]').forEach((b) => b.addEventListener('click', openPause));
+  wireDiplome();
   document.querySelectorAll('[data-cx-rail]').forEach((b) => b.addEventListener('click', () => $('.cx')?.cxShow?.(Number(b.dataset.cxRail))));
   $('[data-cx-long]')?.addEventListener('click', (e) => { e.preventDefault(); const det = $('.cx-long'); if (det) { det.open = true; det.scrollIntoView({ behavior: smooth() }); } });
+}
+
+// ---------- Le diplôme (comme celui de la chrysalide) ----------
+function drawDiplome() {
+  const c = $('#dip-canvas'), cle = diplomeActuel();
+  if (!c || !cle) return;
+  dipPolicesPretes().then(() => dessinerDiplome(c, { cle, prenom: $('#dip-prenom')?.value || '', score: !!$('#dip-score')?.checked, total: QUIZ.length }));
+}
+function wireDiplome() {
+  if (!$('#dip-canvas')) return;
+  drawDiplome();
+  $('#dip-prenom')?.addEventListener('input', drawDiplome);
+  $('#dip-score')?.addEventListener('change', drawDiplome);
+  $('#dip-dl')?.addEventListener('click', async () => {
+    const cle = diplomeActuel();
+    if (!cle) return;
+    try {
+      const blob = await diplomePNG($('#dip-canvas'), cle);
+      const url = URL.createObjectURL(blob);
+      const a = Object.assign(document.createElement('a'), { href: url, download: diplomeNomFichier(cle) });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      diplomeTelecharge();
+      $('#dip-done').hidden = false;
+      const out = $('#ch-sortie');
+      if (out) { out.hidden = false; out.scrollIntoView({ behavior: smooth(), block: 'start' }); }
+      document.querySelectorAll('.fil li[data-page="garder"]').forEach((li) => { li.classList.add('done'); const n = li.querySelector('.num'); if (n) n.textContent = '✓'; });
+    } catch (e) { $('#dip-done').hidden = false; $('#dip-done').textContent = e.message; }
+  });
 }
 
 // ---------- Pause et reprise par fichier ----------
@@ -698,9 +730,9 @@ function openPause() {
 }
 
 function openResume() {
-  const d = dialog(`<h2>Reprendre avec mon fichier</h2>
-    <p>Le fichier téléchargé lors de votre pause est lu dans cet onglet, sans être envoyé nulle part. Il reprend où vous en étiez dans Comprendre, et remplace les réponses gardées dans ce navigateur.</p>
-    <label class="dropzone" id="drop">${icon('upload')}<b>Choisir mon fichier</b><span class="muted small">ou le glisser ici (bonheur-reponses-….txt)</span><input type="file" id="resume-file" accept=".txt,text/plain"></label>
+  const d = dialog(`<h2>Reprendre avec mon diplôme ou mon fichier</h2>
+    <p>Votre diplôme de Comprendre (une image) ouvre le questionnaire. Votre fichier de pause reprend où vous en étiez, dans Comprendre et dans vos réponses. Ils sont lus dans cet onglet, sans être envoyés nulle part.</p>
+    <label class="dropzone" id="drop">${icon('upload')}<b>Choisir mon diplôme ou mon fichier</b><span class="muted small">ou le glisser ici (diplome-comprendre-bonheur-….png, ou bonheur-reponses-….txt)</span><input type="file" id="resume-file" accept=".txt,.png,text/plain,image/png"></label>
     <p id="resume-error" class="error" role="alert"></p>
     <details><summary>Ou coller le texte du fichier</summary><textarea id="resume-text" placeholder="Collez ici le contenu du fichier"></textarea>
       <div class="actions"><button class="btn small" id="resume-paste">Reprendre avec ce texte</button></div></details>
@@ -718,12 +750,25 @@ function openResume() {
       else { const reste = chapitresRestants(); goHash(reste.length ? `#comprendre/${reste[0]}` : '#comprendre/garder'); }
     } catch (e) { $('#resume-error', d).textContent = e.message; }
   };
-  $('#resume-file', d).addEventListener('change', async (e) => { const f = e.target.files[0]; if (f) load(await f.text()); });
+  // Une image : on y cherche la clé du diplôme ; un texte : c'est un fichier de reprise.
+  const loadFile = async (f) => {
+    if (/\.png$/i.test(f.name) || f.type === 'image/png') {
+      const cle = lireCle(await f.arrayBuffer());
+      if (!cle) { $('#resume-error', d).textContent = 'Cette image ne contient pas de clé de diplôme. Choisissez le fichier « diplome-comprendre-bonheur-….png » téléchargé à la fin de Comprendre.'; return; }
+      if (!cleValide(cle) || !diplomeCharge(cle)) { $('#resume-error', d).textContent = 'La clé de ce diplôme ne correspond pas : l’image a peut-être été abîmée ou modifiée. Essayez votre fichier de pause, ou refaites le test final.'; return; }
+      state.notice = 'Diplôme chargé : le questionnaire est ouvert.';
+      d.close();
+      goHash('#questionnaire');
+      return;
+    }
+    load(await f.text());
+  };
+  $('#resume-file', d).addEventListener('change', async (e) => { const f = e.target.files[0]; if (f) loadFile(f); });
   $('#resume-paste', d).addEventListener('click', () => load($('#resume-text', d).value));
   const drop = $('#drop', d);
   drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
-  drop.addEventListener('drop', async (e) => { e.preventDefault(); drop.classList.remove('over'); const f = e.dataTransfer.files[0]; if (f) load(await f.text()); });
+  drop.addEventListener('drop', async (e) => { e.preventDefault(); drop.classList.remove('over'); const f = e.dataTransfer.files[0]; if (f) loadFile(f); });
 }
 
 // ---------- Démarrage ----------

@@ -9,7 +9,7 @@ import { CHAPTERS, ESSENTIEL, SUMMARY_ACTIONS, SUMMARY_ERRORS } from './content.
 import { escapeHtml, renderMarkdown, splitTitle, keyIdeaOf } from './markdown.js';
 import { OBJECTIF_GENERAL, TEMPS, exerciceHTML, quizHTML, cxSteps, liensQuestionnaire } from './formation.js';
 import { PIECES, fleurEtape } from './exemple.js';
-import { chapitreFini, chapitresRestants, comprendreFini } from './parcours.js';
+import { chapitreFini, chapitresRestants, comprendreFini, diplomeActuel, diplomeOuvert } from './parcours.js';
 
 /** Minutes de lecture d'un chapitre (environ 200 mots par minute, exercice compris). */
 export function readingMinutes(md) {
@@ -97,7 +97,7 @@ function introHTML(docs) {
     <ul class="pre-contrat">
       <li><b>Huit chapitres</b> d’environ cinq minutes en pas à pas. Les versions longues font de ${Math.min(...mins)} à ${Math.max(...mins)} minutes (environ ${Math.round(total / 5) * 5} minutes en tout).</li>
       <li><b>Un chapitre est terminé</b> quand ses trois situations sont réussies. On peut se tromper et réessayer : l’explication s’affiche à chaque fois.</li>
-      <li>À la fin, <b>dix actions à garder</b> et un <b>test final</b>. C’est lui qui <b>ouvre le questionnaire</b> : on répond mieux, et surtout on lit mieux sa fleur, après avoir compris ce qu’elle montre.</li>
+      <li>À la fin, <b>dix actions à garder</b> et un <b>test final</b>, qui vous donne <b>votre diplôme</b> : c’est lui qui <b>ouvre le questionnaire</b>. On répond mieux, et surtout on lit mieux sa fleur, après avoir compris ce qu’elle montre.</li>
       <li><b>À votre rythme.</b> Votre progression reste dans ce navigateur, rien n’est envoyé. « Enregistrer ma progression » télécharge un petit fichier pour reprendre ailleurs.</li>
       <li><b>Un niveau de preuve</b> (A à D) dans chaque version longue, pour distinguer le solide du discuté.</li>
     </ul>
@@ -119,8 +119,8 @@ function etatHTML() {
   const nextId = reste[0];
   const i = CHAPTERS.findIndex((c) => c.id === nextId);
   return `<aside class="pre-verrou cx-etat" aria-label="Où vous en êtes"><p class="pre-label">Où vous en êtes</p>
-    <p class="pre-verrou-t">${comprendreFini() ? '<b>Comprendre est terminé.</b> Le questionnaire est ouvert.' : reste.length ? `<b>${faits} chapitre${faits > 1 ? 's' : ''} terminé${faits > 1 ? 's' : ''} sur ${CHAPTERS.length}.</b>` : '<b>Les huit chapitres sont terminés.</b> Il reste le test final.'}</p>
-    <div class="actions">${comprendreFini() ? '<a class="btn primary" href="#questionnaire">Aller au questionnaire</a>' : reste.length ? `<a class="btn primary" href="#comprendre/${nextId}">Reprendre : chapitre ${i + 1} · ${escapeHtml(CHAPTERS[i].short)}</a>` : '<a class="btn primary" href="#comprendre/garder">Aller au test final</a>'}</div></aside>`;
+    <p class="pre-verrou-t">${diplomeOuvert() ? '<b>Comprendre est terminé, diplôme en poche.</b> Le questionnaire est ouvert.' : comprendreFini() ? '<b>Comprendre est terminé.</b> Téléchargez votre diplôme : il ouvre le questionnaire.' : reste.length ? `<b>${faits} chapitre${faits > 1 ? 's' : ''} terminé${faits > 1 ? 's' : ''} sur ${CHAPTERS.length}.</b>` : '<b>Les huit chapitres sont terminés.</b> Il reste le test final.'}</p>
+    <div class="actions">${diplomeOuvert() ? '<a class="btn primary" href="#questionnaire">Aller au questionnaire</a>' : comprendreFini() ? '<a class="btn primary" href="#comprendre/garder">Aller à mon diplôme</a>' : reste.length ? `<a class="btn primary" href="#comprendre/${nextId}">Reprendre : chapitre ${i + 1} · ${escapeHtml(CHAPTERS[i].short)}</a>` : '<a class="btn primary" href="#comprendre/garder">Aller au test final</a>'}</div></aside>`;
 }
 
 function chapterHTML(docs, resolveDoc, domains, id) {
@@ -159,10 +159,28 @@ export function verrouHTML() {
     }).join('')}</ul>`;
 }
 
+/** Le diplôme (dessiné et téléchargé par main.js avec app/diplome.js), comme le diplôme de la chrysalide. */
+function diplomeHTML() {
+  return `<section id="ch-diplome" class="pre-diplome" aria-labelledby="ch-dip-t"${diplomeActuel() ? '' : ' hidden'}>
+    <p class="pre-label">Comprendre est terminé</p>
+    <h2 id="ch-dip-t" data-sub="Votre diplôme">Votre diplôme de Comprendre</h2>
+    <p>Téléchargez votre diplôme : c’est une image à garder, et c’est aussi <b>la clé du questionnaire</b>. Il s’ouvre dès le téléchargement, et reste ouvert dans ce navigateur. Sur un autre appareil, il suffira de charger le diplôme.</p>
+    <div class="pre-dip-form">
+      <label for="dip-prenom">Votre prénom sur le diplôme <span class="muted">(facultatif, écrit seulement dans l’image)</span></label>
+      <input id="dip-prenom" maxlength="30" autocomplete="off">
+      <label class="pre-dip-check" for="dip-score"><input type="checkbox" id="dip-score"> Afficher mon score du test final</label>
+    </div>
+    <div class="pre-dip-view"><canvas id="dip-canvas" width="2000" height="1414" role="img" aria-label="Aperçu de votre diplôme de Comprendre"></canvas></div>
+    <div class="actions"><button type="button" class="btn primary" id="dip-dl">Télécharger mon diplôme</button></div>
+    <p class="privacy" id="dip-done"${diplomeOuvert() ? '' : ' hidden'}>Diplôme téléchargé. Gardez-le : il ouvre le questionnaire.</p>
+    <p class="muted small">Le diplôme ne contient aucune réponse. Il atteste un parcours de lecture, pas une compétence. Comme tout se passe sur votre appareil, rien n’empêche d’en fabriquer un : il sert de repère et de clé, pas de preuve.</p>
+  </section>`;
+}
+
 /** Sortie de Comprendre (après le test final) : préparer à répondre, dire ce que fera la fleur, ouvrir le questionnaire. */
 function sortieHTML() {
-  return `<section id="ch-sortie" class="pre-sortie" aria-labelledby="ch-sortie-t"${comprendreFini() ? '' : ' hidden'}>
-    <p class="pre-label">Comprendre est terminé · le questionnaire est ouvert</p>
+  return `<section id="ch-sortie" class="pre-sortie" aria-labelledby="ch-sortie-t"${diplomeOuvert() ? '' : ' hidden'}>
+    <p class="pre-label">Diplôme en poche · le questionnaire est ouvert</p>
     <h2 id="ch-sortie-t" data-sub="Avant le questionnaire">La fleur est prête. Il lui manque vos réponses.</h2>
     <p>Ce que vous venez de lire sert deux fois : pour répondre aux questions, et pour lire votre fleur. Quatre conseils avant de commencer.</p>
     <ol class="pre-conseils">
@@ -190,6 +208,7 @@ function garderHTML() {
     </div>
     <aside class="pre-verrou" id="ch-verrou" aria-label="Les chapitres terminés"${reste.length ? '' : ' hidden'}>${verrouHTML()}</aside>
     <div id="ch-quiz-wrap"${reste.length ? ' hidden' : ''}>${quizHTML()}</div>
+    ${diplomeHTML()}
     ${sortieHTML()}
     <div class="home-links">
       <a href="#lire/synthese-detail"><b>Synthèse exécutive</b><span>Vingt enseignements, dix erreurs et dix actions, en deux pages.</span></a>

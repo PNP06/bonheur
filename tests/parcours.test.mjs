@@ -4,7 +4,8 @@ import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CHAPTERS } from '../app/content.js';
-import { chapitreTermine, chapitresRestants, quizFini, comprendreFini, parcoursCode, parcoursFromCode, parcoursReset, chapitreFini } from '../app/parcours.js';
+import { chapitreTermine, chapitresRestants, quizFini, comprendreFini, parcoursCode, parcoursFromCode, parcoursReset, chapitreFini, diplomeActuel, diplomeOuvert, diplomeTelecharge, diplomeCharge } from '../app/parcours.js';
+import { diplomeCle, cleValide, ajouterCle, lireCle, cleTexte } from '../app/diplome.js';
 import { PIECES, fleurEtape, camilleState } from '../app/exemple.js';
 import { exerciceHTML } from '../app/formation.js';
 import { serialize, parse } from '../app/resume.js';
@@ -76,4 +77,34 @@ test('le rapport se lit en étapes : synthèse, avant de lire, cinq questions, a
   assert.equal((html.match(/class="opener-k">Étape \d sur 5/g) || []).length, 5);
   assert.match(html, /Pour comprendre<\/span><a href="#comprendre\/determinants">/);
   assert.ok(!/NaN|undefined/.test(html));
+});
+
+test('le test final délivre le diplôme, et c’est le diplôme téléchargé ou chargé qui ouvre le questionnaire', () => {
+  CHAPTERS.forEach((c) => chapitreTermine(c.id));
+  assert.equal(diplomeActuel(), null);
+  quizFini(10);
+  const cle = diplomeActuel();
+  assert.ok(cleValide(cle) && cle.premier === 10);
+  assert.equal(diplomeOuvert(), false, 'le test final seul n’ouvre pas encore le questionnaire');
+  diplomeTelecharge();
+  assert.equal(diplomeOuvert(), true);
+  assert.equal(parcoursCode(), `11111111q:${cleTexte(cle)}`);
+  const r = parse(cfg, serialize(cfg, emptyState(cfg), 0, new Date(), parcoursCode()));
+  parcoursReset();
+  parcoursFromCode(r.parcours);
+  assert.equal(diplomeOuvert(), true, 'le fichier de reprise rouvre le questionnaire');
+});
+
+test('la clé du diplôme se range dans l’image PNG et se relit ; une clé modifiée est refusée', () => {
+  // Plus petit PNG valide (1 × 1), avec son bloc IEND final.
+  const png = Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64'));
+  assert.equal(lireCle(png), null);
+  assert.equal(lireCle(new Uint8Array([1, 2, 3])), undefined);
+  const cle = diplomeCle('2026-12-01', 9);
+  const back = lireCle(ajouterCle(png, cle));
+  assert.deepEqual(back, cle);
+  assert.equal(cleValide({ ...back, premier: 12 }), false);
+  assert.equal(diplomeCharge({ ...cle, code: 'ZZZZ' }), false);
+  assert.equal(diplomeCharge(back), true);
+  assert.ok(diplomeOuvert() && comprendreFini() && chapitresRestants().length === 0);
 });

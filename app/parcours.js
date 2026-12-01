@@ -1,19 +1,22 @@
 // Où en est la personne dans Comprendre, sur le modèle de la chrysalide de Papillon (PNP06/Psytest, app/prerequis.js) :
 // un chapitre est terminé quand ses trois situations sont réussies ; le test final s'ouvre quand les huit le sont ;
-// le questionnaire s'ouvre quand le test final est terminé (décision de David, 1er décembre 2026).
+// le test final terminé délivre le diplôme (app/diplome.js), et c'est le diplôme, téléchargé ou chargé, qui ouvre le
+// questionnaire (décisions de David, 1er décembre 2026, comme dans Papillon).
 // Comme les réponses du questionnaire, cet état reste dans ce navigateur (localStorage) et voyage dans le fichier de
 // reprise (app/resume.js). Rien n'est envoyé. Les personnes qui avaient déjà commencé le questionnaire gardent l'accès.
 
 import { CHAPTERS } from './content.js';
+import { diplomeCle, cleValide, cleTexte, cleDepuisTexte, dipAujourdhui } from './diplome.js';
 
 const PARCOURS_KEY = 'bonheur-comprendre-v1';
-const pState = { done: new Set(), quiz: false, premier: null };
+// cle : la clé du diplôme, dès le test final terminé ; ouvert : le diplôme a été téléchargé ou chargé.
+const pState = { done: new Set(), quiz: false, premier: null, cle: null, ouvert: false };
 
 /** Stockage du navigateur, s'il existe (absent dans les tests node). */
 const pStore = () => { try { return globalThis.localStorage || null; } catch { return null; } };
 
 function pSave() {
-  try { pStore()?.setItem(PARCOURS_KEY, JSON.stringify({ done: [...pState.done], quiz: pState.quiz, premier: pState.premier })); } catch { /* stockage indisponible */ }
+  try { pStore()?.setItem(PARCOURS_KEY, JSON.stringify({ done: [...pState.done], quiz: pState.quiz, premier: pState.premier, cle: pState.cle ? cleTexte(pState.cle) : '', ouvert: pState.ouvert })); } catch { /* stockage indisponible */ }
 }
 
 /** Relit l'état gardé dans ce navigateur. */
@@ -24,6 +27,9 @@ export function parcoursLoad() {
     (raw.done || []).forEach((id) => { if (CHAPTERS.some((c) => c.id === id)) pState.done.add(id); });
     pState.quiz = !!raw.quiz && chapitresRestants().length === 0;
     pState.premier = Number.isInteger(raw.premier) ? raw.premier : null;
+    const k = cleDepuisTexte(raw.cle);
+    if (k && cleValide(k)) { pState.cle = k; pState.ouvert = !!raw.ouvert; if (raw.ouvert) { CHAPTERS.forEach((c) => pState.done.add(c.id)); pState.quiz = true; } }
+    else if (pState.quiz) pState.cle = diplomeCle(dipAujourdhui(), pState.premier);
   } catch { /* état illisible : on repart de zéro */ }
 }
 
@@ -42,30 +48,50 @@ export function chapitreTermine(id) {
   pState.done.add(id); pSave();
   return true;
 }
-/** Le test final vient d'être terminé (il ne compte que si les huit chapitres le sont). */
+/** Le test final vient d'être terminé (il ne compte que si les huit chapitres le sont) : le diplôme est délivré. */
 export function quizFini(premier) {
   if (chapitresRestants().length) return false;
   pState.quiz = true;
   if (Number.isInteger(premier) && (pState.premier === null || premier > pState.premier)) pState.premier = premier;
+  if (!pState.cle) pState.cle = diplomeCle(dipAujourdhui(), pState.premier);
   pSave();
   return true;
 }
 
-/** Ce que le fichier de reprise garde de Comprendre : un chiffre par chapitre, puis le test final. */
+/** La clé du diplôme, une fois le test final terminé (ou un diplôme chargé). */
+export const diplomeActuel = () => pState.cle;
+/** Le diplôme ouvre le questionnaire : téléchargé dans ce navigateur, ou chargé (image ou fichier de reprise). */
+export const diplomeOuvert = () => !!pState.cle && pState.ouvert;
+/** Le diplôme vient d'être téléchargé : le questionnaire s'ouvre, et le reste dans ce navigateur. */
+export function diplomeTelecharge() { if (pState.cle) { pState.ouvert = true; pSave(); } }
+/** Un diplôme valide a été chargé : Comprendre est terminé et le questionnaire s'ouvre. Faux si la clé ne va pas. */
+export function diplomeCharge(cle) {
+  if (!cleValide(cle)) return false;
+  pState.cle = cle; pState.ouvert = true; pState.quiz = true;
+  if (pState.premier === null) pState.premier = cle.premier;
+  CHAPTERS.forEach((c) => pState.done.add(c.id));
+  pSave();
+  return true;
+}
+
+/** Ce que le fichier de reprise garde de Comprendre : un chiffre par chapitre, « q » si le test final est fini, puis la clé du diplôme. */
 export function parcoursCode() {
-  return `${CHAPTERS.map((c) => (pState.done.has(c.id) ? '1' : '0')).join('')}${pState.quiz ? 'q' : ''}`;
+  return `${CHAPTERS.map((c) => (pState.done.has(c.id) ? '1' : '0')).join('')}${pState.quiz ? 'q' : ''}${pState.cle && pState.ouvert ? `:${cleTexte(pState.cle)}` : ''}`;
 }
 /** Reprend l'état écrit par parcoursCode (sans rien retirer de ce qui est déjà fait). */
 export function parcoursFromCode(code) {
-  const s = String(code || '');
+  const [s, cle] = String(code || '').split(':');
   if (!/^[01]*q?$/.test(s)) return;
+  const k = cleDepuisTexte(cle);
+  if (k && cleValide(k)) { diplomeCharge(k); return; }
   [...s.replace('q', '')].forEach((x, i) => { if (x === '1' && CHAPTERS[i]) pState.done.add(CHAPTERS[i].id); });
   if (s.endsWith('q') && chapitresRestants().length === 0) pState.quiz = true;
+  if (pState.quiz && !pState.cle) pState.cle = diplomeCle(dipAujourdhui(), pState.premier);
   pSave();
 }
 
 /** Remet tout à zéro (tests, et « Effacer ma progression »). */
 export function parcoursReset() {
-  pState.done.clear(); pState.quiz = false; pState.premier = null;
+  pState.done.clear(); pState.quiz = false; pState.premier = null; pState.cle = null; pState.ouvert = false;
   try { pStore()?.removeItem(PARCOURS_KEY); } catch { /* rien */ }
 }

@@ -32,8 +32,9 @@ export function serialize(cfg, state, screen = 0, now = new Date(), parcours = '
     '',
   ];
   if (parcours) {
-    const faits = [...parcours.replace('q', '')].filter((x) => x === '1').length;
-    lines.push(`Comprendre : ${faits} chapitre${faits > 1 ? 's' : ''} terminé${faits > 1 ? 's' : ''} sur ${parcours.replace('q', '').length}${parcours.endsWith('q') ? ', test final terminé' : ''}`, '');
+    const [ch, dip] = parcours.split(':'), bits = ch.replace('q', '');
+    const faits = [...bits].filter((x) => x === '1').length;
+    lines.push(`Comprendre : ${faits} chapitre${faits > 1 ? 's' : ''} terminé${faits > 1 ? 's' : ''} sur ${bits.length}${ch.endsWith('q') ? ', test final terminé' : ''}${dip ? ', diplôme obtenu' : ''}`, '');
   }
   let answered = 0;
   for (const d of cfg.domains) {
@@ -75,6 +76,6 @@ export function parse(cfg, text) {
     raw.answers[d.id] = [...p.replace(/^x/, '')].map((c) => (c === '.' ? null : Number(c)));
   });
   const screen = Math.min(Math.max(0, parseInt(meta.ecran, 10) || 0), cfg.domains.length - 1);
-  const parcours = /^[01]*q?$/.test(meta.c || '') ? (meta.c || '') : '';
+  const parcours = /^[01]*q?(:\d{4}-\d{2}-\d{2}\.\d{0,2}\.[0-9A-Z]{4})?$/.test(meta.c || '') ? (meta.c || '') : '';
   return { state: normalizeState(cfg, raw), screen, warnings, parcours };
 }

@@ -673,3 +673,14 @@ dialog.start-dialog { max-width: min(600px, calc(100vw - 24px)); max-height: cal
 .bh-before { margin: 0; padding: 14px 18px; border-radius: 12px; background: var(--bg-sunk); border-left: 4px solid var(--anis); }
 .bh-before ol { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; }
 @media print { .bh-step-intro { color: #333; } }
+.pre-diplome { display: grid; gap: 14px; margin: 28px 0 0; padding: 24px 0 0; border-top: 1px solid var(--line); }
+.pre-diplome h2 { margin: 0; font-size: clamp(24px, 4.4vw, 30px); }
+.pre-diplome p { margin: 0; }
+.pre-dip-form { display: grid; gap: 8px; max-width: 520px; }
+.pre-dip-form label { font-weight: 600; font-size: 15px; }
+.pre-dip-form input[type="text"], .pre-dip-form input:not([type]) { font: 16px var(--font); padding: 10px 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--line-strong, var(--line)); background: var(--card); color: var(--fg); }
+.pre-dip-check { display: flex; gap: 8px; align-items: center; font-weight: 400 !important; }
+.pre-dip-check input { width: 20px; height: 20px; accent-color: var(--sapin-mid); }
+.pre-dip-view { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); background: #fbf7ef; }
+.pre-dip-view canvas { display: block; width: 100%; height: auto; }
+.pre-diplome[hidden] { display: none; }

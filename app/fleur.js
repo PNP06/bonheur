@@ -15,7 +15,7 @@ const escFl = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;',
 const r1 = (x) => Math.round(x * 10) / 10;
 
 /** Contour d'un pétale pointé vers le haut, de r0 à r0 + len, demi-largeur w. */
-function petalPath(r0, len, w) {
+export function petalPath(r0, len, w) {
   const a = -r0, b = -(r0 + len);
   return `M0 ${r1(a)} C${r1(w)} ${r1(a - len * 0.25)} ${r1(w * 0.95)} ${r1(a - len * 0.8)} 0 ${r1(b)} C${r1(-w * 0.95)} ${r1(a - len * 0.8)} ${r1(-w)} ${r1(a - len * 0.25)} 0 ${r1(a)}Z`;
 }
