@@ -30,7 +30,7 @@ const ETAPES = {
   plan: ['Par quoi commencer cette semaine ?', 'Cette partie est faite pour agir tout de suite. Une à trois actions, choisies pour les pétales les plus courts : deux pour un pétale rouge, une pour les autres priorités. Teste-les sept jours, à une dose qui reste facile.'],
   priorites: ['Qu’est-ce qui pèse le plus en ce moment ?', 'Cette partie détaille les pétales à travailler d’abord : ce que le domaine regarde, ce que disent tes réponses, d’autres pistes d’action, le chapitre des racines qui l’éclaire, et une question à te poser.'],
   maintenir: ['Qu’est-ce qui te porte déjà ?', 'Cette partie regarde ce qui tient. Ces pétales ne sont pas à optimiser : ils sont à protéger pendant que tu corriges le reste, parce qu’ils aident souvent à le corriger.'],
-  scores: ['Comment se lit chaque pétale ?', 'Cette partie montre les douze pétales côte à côte, avec leur moyenne sur 4 et leur zone. Un pétale sans assez de réponses n’est pas pris en compte : il ne compte ni pour ni contre vous.'],
+  scores: ['Comment se lit chaque pétale ?', 'Cette partie montre les douze pétales côte à côte, avec leur moyenne sur 4 et leur zone. Un pétale sans assez de réponses n’est pas pris en compte : il ne compte ni pour ni contre toi.'],
   apres: ['Et maintenant ?', 'Cette partie dit quoi faire après la semaine d’essai : comment savoir si une action t’aide, quand la revoir, quand refaire le test, et quand en parler à quelqu’un.'],
 };
 const etapeHead = (id, n) => `<div class="opener"><span class="opener-num" aria-hidden="true">${n}</span><p class="opener-k">Étape ${n} sur 5</p><h2>${ETAPES[id][0]}</h2></div>

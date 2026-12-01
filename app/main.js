@@ -385,7 +385,7 @@ function endView() {
         <div style="display:grid;gap:8px">
           <p class="eyebrow">Étape 3 sur 3 · Ta fleur</p>
           <h2>${complete ? 'Ta fleur est prête' : 'Ta fleur, à compléter'}</h2>
-          <p class="sub">${pr.answered} réponses sur ${pr.total}. ${complete ? 'Garde-le, teste une à trois actions pendant 7 jours, puis réévalue dans 2 à 4 semaines.' : 'Les résultats sont provisoires : tu peux revenir compléter les domaines à tout moment, le plan se met à jour.'}</p>
+          <p class="sub">${pr.answered} réponses sur ${pr.total}. ${complete ? 'Garde-la, teste une à trois actions pendant 7 jours, puis réévalue dans 2 à 4 semaines.' : 'Les résultats sont provisoires : tu peux revenir compléter les domaines à tout moment, le plan se met à jour.'}</p>
         </div>
         <div class="meta-form">
           <label for="meta-who">Prénom ou initiales (facultatif)<input id="meta-who" value="${esc(state.meta.who)}" autocomplete="off"></label>
@@ -765,12 +765,13 @@ function openResume() {
     try {
       const r = parse(cfg, text);
       if (r.parcours) parcoursFromCode(r.parcours);
-      const has = progress(cfg, r.state).answered > 0;
+      const pr = progress(cfg, r.state), has = pr.answered > 0;
       if (has || !started()) { state.q = r.state; saveAnswers(); }
       state.notice = r.warnings.length ? esc(r.warnings.join(' ')) : null;
       d.close();
-      // Un fichier avec des réponses ramène au test ; sinon, là où l'on en était dans les racines.
-      if (qOpen()) goScreen(r.screen);
+      // Un fichier avec des réponses ramène au test (à la fleur s'il est complet) ; sinon, là où l'on en était dans les racines.
+      if (qOpen() && pr.answered === pr.total) goHash('#plan');
+      else if (qOpen()) goScreen(r.screen);
       else { const reste = chapitresRestants(); goHash(reste.length ? `#comprendre/${reste[0]}` : '#comprendre/garder'); }
     } catch (e) { $('#resume-error', d).textContent = e.message; }
   };
