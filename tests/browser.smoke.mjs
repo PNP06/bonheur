@@ -38,8 +38,10 @@ try {
         answers: { sommeil: [0, null, null, null, null] }, skipped: {},
       }));
     });
+    // Le changement de fragment seul ne relit pas localStorage : recharger le document.
+    await page.reload({ waitUntil: 'load' });
     await page.goto(base + '/#questionnaire/1');
-    await page.locator('#begin').click();
+    await page.locator('#begin').click({ timeout: 8000 });
     await page.locator('button[data-a="3"]').click();
     await page.waitForTimeout(650);
     const answers = await page.evaluate(() => JSON.parse(localStorage.getItem('bonheur-questionnaire-v3')).answers.sommeil);
