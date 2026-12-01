@@ -1,4 +1,4 @@
-// Interface du site Bonheur, organisée comme Psytest : pages de lecture (accueil, Comprendre, Le questionnaire,
+// Interface du site Bonheur, organisée comme Psytest : pages de lecture (accueil, Comprendre, Le test,
 // L'Art d'être heureux, Méthode et sources, documents complémentaires), questionnaire par parties et rapport.
 // Rien n'est envoyé : les réponses restent dans ce navigateur (localStorage) ou dans un fichier de reprise.
 import { emptyState, normalizeState, summaries, progress, domainScore, classify } from './engine.js';
@@ -39,7 +39,7 @@ function saveAnswers() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.q)); } catch { /* stockage indisponible : le fichier de reprise reste possible */ }
 }
 const started = () => progress(cfg, state.q).answered > 0;
-// Le questionnaire s'ouvre avec le diplôme de Comprendre, téléchargé ou chargé (décisions de David, 1er décembre 2026,
+// Le test s'ouvre avec le diplôme de la graine, téléchargé ou chargé (décisions de David, 1er décembre 2026,
 // comme dans Papillon). Les personnes qui avaient déjà commencé à répondre gardent l'accès.
 const qOpen = () => diplomeOuvert() || started();
 
@@ -81,8 +81,8 @@ const look = (d) => DOMAIN_LOOK[d.id] || ['target', 'sapin'];
 // Pages de lecture du menu : [vue, ancre, libellé long, libellé court]
 const PAGES = [
   ['home', '#', 'Accueil', 'Accueil'],
-  ['comprendre', '#comprendre', 'Comprendre', 'Comprendre'],
-  ['questionnaire', '#questionnaire', 'Le questionnaire', 'Questionnaire'],
+  ['comprendre', '#comprendre', '1 · La graine', '1 Graine'],
+  ['questionnaire', '#questionnaire', '2 · Le test', '2 Test'],
   ['art', '#art/adulte', 'L’Art d’être heureux', 'L’Art'],
   ['methode', '#methode', 'Méthode et sources', 'Méthode'],
 ];
@@ -151,7 +151,7 @@ function progressBar() {
   }).join('');
   const pr = progress(cfg, state.q);
   const pct = Math.round((100 * pr.done) / pr.total);
-  return `<div class="progress" role="progressbar" aria-label="Progression du questionnaire" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="${pr.done} réponses sur ${pr.total}">${segs}</div>`;
+  return `<div class="progress" role="progressbar" aria-label="Progression du test" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="${pr.done} réponses sur ${pr.total}">${segs}</div>`;
 }
 
 function siteNav() {
@@ -160,7 +160,7 @@ function siteNav() {
     `<a href="${hash}"${cur === v ? ' aria-current="page"' : ''}>${long !== short ? `<span class="lbl-long">${long}</span><span class="lbl-short">${short}</span>` : long}</a>`).join('')}</nav>`;
 }
 
-// Parcours de Comprendre dans l'en-tête (comme la chrysalide) : une case par page, celles déjà ouvertes en sapin.
+// Parcours de la graine dans l'en-tête (comme la chrysalide) : une case par page, celles déjà ouvertes en sapin.
 function journeyHTML() {
   const pages = ['intro', ...CHAPTERS.map((c) => c.id), 'garder'];
   const cur = comprendrePageOf(state.sub[0]);
@@ -184,7 +184,7 @@ function header(title, sub = '') {
 }
 
 function siteFooter() {
-  return `<footer class="site"><span>Information générale, pas diagnostic. Un projet <a href="https://ddlab.fr" rel="noopener">DD Lab</a>.</span><span><a href="#comprendre">Comprendre</a> · <a href="#questionnaire">Le questionnaire</a> · <a href="#art/adulte">L’Art d’être heureux</a> · <a href="#methode">Méthode et sources</a> · Version du questionnaire ${esc(cfg.version)}</span></footer>`;
+  return `<footer class="site"><span>Information générale, pas diagnostic. Un projet <a href="https://ddlab.fr" rel="noopener">DD Lab</a>.</span><span><a href="#comprendre">La graine</a> · <a href="#questionnaire">Le test</a> · <a href="#art/adulte">L’Art d’être heureux</a> · <a href="#methode">Méthode et sources</a> · Version du test ${esc(cfg.version)}</span></footer>`;
 }
 
 /** Première partie à faire : la première incomplète (ou la première). */
@@ -195,10 +195,10 @@ function homeView() {
   return `${header('Bonheur')}${homeHTML({ cfg, started: started(), open: qOpen(), notice: state.notice })}${siteFooter()}`;
 }
 function comprendreView() {
-  return `${header('Comprendre')}${comprendreHTML(DOCS, resolveDoc, state.sub[0], cfg)}${siteFooter()}`;
+  return `${header('La graine')}${comprendreHTML(DOCS, resolveDoc, state.sub[0], cfg)}${siteFooter()}`;
 }
 function questionnaireView() {
-  return `${header('Le questionnaire')}${presentationHTML(cfg, { started: started(), first: firstOpen(), notice: state.notice, locked: !qOpen() })}${siteFooter()}`;
+  return `${header('Le test')}${presentationHTML(cfg, { started: started(), first: firstOpen(), notice: state.notice, locked: !qOpen() })}${siteFooter()}`;
 }
 function methodeView() {
   return `${header('Méthode et sources')}${methodeHTML(cfg)}${siteFooter()}`;
@@ -224,7 +224,7 @@ function lireView() {
       </header>
       <details class="runhead only-narrow" id="doc-runhead"><summary><span class="rh-k">Documents</span><span class="rh-s">${esc(a.title)}</span></summary>${fil('doc-fil-2')}</details>
       <section class="pre-sec" id="doc"><div class="prose">${html}</div></section>
-      <div class="actions" style="margin-top:24px"><a class="btn" href="#methode">${icon('left')}Méthode et sources</a><a class="btn primary" href="#questionnaire">Le questionnaire</a></div>
+      <div class="actions" style="margin-top:24px"><a class="btn" href="#methode">${icon('left')}Méthode et sources</a><a class="btn primary" href="#questionnaire">Le test</a></div>
     </article>
     <aside class="rail rail-right" aria-label="Dans ce document"><p class="rail-title">Dans ce document</p><ol class="fil" id="doc-sub">${
       [...html.matchAll(/<h2 id="([^"]+)" data-sub="([^"]*)"/g)].map(([, id, t]) => `<li data-for="${id}"><a href="#${id}" data-anchor="${id}"><span></span><span>${t}</span></a></li>`).join('')}</ol></aside>
@@ -298,7 +298,7 @@ function openingView(d) {
     <p class="opening-focus">${esc(d.focus)}</p>
     <p class="when-big">${icon('clock')}<span>${esc(WHEN_DEFAULT)}</span></p>
     <p class="muted">${d.questions.length} questions${st.answered ? `, dont ${st.answered} déjà répondue${st.answered > 1 ? 's' : ''}` : ''}. ${whens.length > 1 ? 'Elles portent sur votre situation de ces dernières semaines, sauf quand une autre période est indiquée au-dessus de la question.' : 'Répondez selon votre situation réelle, pas selon celle que vous voudriez.'}</p>
-    ${RAPPELS[d.id] ? `<p class="step-chrys"><b>Rappel de Comprendre, <a href="#comprendre/${RAPPELS[d.id][0]}">chapitre ${CHAPTERS.findIndex((c) => c.id === RAPPELS[d.id][0]) + 1}</a>.</b> ${esc(RAPPELS[d.id][1])}</p>` : ''}
+    ${RAPPELS[d.id] ? `<p class="step-chrys"><b>Rappel de la graine, <a href="#comprendre/${RAPPELS[d.id][0]}">chapitre ${CHAPTERS.findIndex((c) => c.id === RAPPELS[d.id][0]) + 1}</a>.</b> ${esc(RAPPELS[d.id][1])}</p>` : ''}
     ${d.optional ? '<p class="muted small">Cette partie est facultative : si elle ne vous concerne pas en ce moment, elle n’entre pas dans le calcul.</p>' : ''}
     ${state.screen === Math.floor(n / 2) ? `<p class="bh-midway"><b>Point d’étape · la moitié du chemin.</b> ${state.screen} parties sur ${n} : la fleur a déjà ${summaries(cfg, state.q).filter((x) => x.score !== null).length} pétales. C’est un bon moment pour une pause : « Pause et sauvegarde » garde vos réponses.</p>` : ''}
     ${first ? `<p class="kbd-tip"><b>Pour aller vite.</b> Touchez une réponse : la question suivante arrive d’elle-même, au même endroit. « Précédente » permet toujours de revenir.<span class="only-fine"> Sur ordinateur, les touches <kbd>1</kbd> à <kbd>5</kbd> répondent, <kbd>←</kbd> pour revenir, <kbd>→</kbd> pour passer.</span></p>` : ''}
@@ -323,7 +323,7 @@ function reviewView(d) {
     <p class="muted">${missing ? `${missing} question${missing > 1 ? 's' : ''} sans réponse. Vous pouvez y revenir, ou continuer : rien n’est bloquant.` : 'Toutes les questions ont une réponse.'} Touchez une ligne pour changer la réponse.</p>
     <ol class="rv-list">${d.questions.map(row).join('')}</ol>
     ${enough ? `<div class="rv-result lvl-${cls.lvl}"><p class="pre-label">Ce que donne ce domaine</p><p><b>${esc(capFirst(cls.label))}</b> · ${st.score.toFixed(1).replace('.', ',')} sur 4</p></div>` : ''}
-    <figure class="rv-fleur">${fleurSVG(petalsOf(summaries(cfg, state.q)), { center: 'Vous', title: 'Votre fleur en train de se dessiner', cls: 'fl-mini' })}<figcaption><b>Votre fleur se dessine.</b> ${summaries(cfg, state.q).filter((x) => x.score !== null).length} pétale${summaries(cfg, state.q).filter((x) => x.score !== null).length > 1 ? 's' : ''} sur ${cfg.domains.length}. Elle sera complète à la fin du questionnaire.</figcaption></figure>
+    <figure class="rv-fleur">${fleurSVG(petalsOf(summaries(cfg, state.q)), { center: 'Vous', title: 'Votre fleur en train de se dessiner', cls: 'fl-mini' })}<figcaption><b>Votre fleur se dessine.</b> ${summaries(cfg, state.q).filter((x) => x.score !== null).length} pétale${summaries(cfg, state.q).filter((x) => x.score !== null).length > 1 ? 's' : ''} sur ${cfg.domains.length}. Elle sera complète à la fin du test.</figcaption></figure>
     <div class="bh-help">
       <div><b>Si ce domaine ressort bas</b><p>${esc(d.primaryActions?.[0] || d.actions)}</p></div>
       <div><b>Si ce domaine est solide</b><p>${esc(d.maintain)}</p></div>
@@ -416,8 +416,8 @@ function exempleView() {
       <section class="bh-exbanner">
         <p class="pill-k">Exemple fictif</p>
         <h2>Le rapport de Camille</h2>
-        <p>Camille, 41 ans, n’existe pas : ses réponses ont été inventées. Le rapport ci-dessous est celui que le questionnaire calcule pour elle, de la même façon qu’il le fera pour vous.</p>
-        <div class="actions"><a class="btn primary" href="#comprendre">Entrer dans Comprendre</a><a class="btn" href="#questionnaire">Faire le questionnaire</a><a class="btn ghost" href="#">${icon('left')}Retour à l’accueil</a></div>
+        <p>Camille, 41 ans, n’existe pas : ses réponses ont été inventées. Le rapport ci-dessous est celui que le test calcule pour elle, de la même façon qu’il le fera pour vous.</p>
+        <div class="actions"><a class="btn primary" href="#comprendre">Entrer dans la graine</a><a class="btn" href="#questionnaire">Faire le test</a><a class="btn ghost" href="#">${icon('left')}Retour à l’accueil</a></div>
       </section>
       <details class="runhead only-narrow" id="runhead"><summary><span class="rh-k" id="rh-k">Synthèse</span><span class="rh-s" id="rh-s"></span></summary>${reportFil('rep-fil-2')}</details>
       <div id="report">${reportHTML(cfg, camilleState(cfg), { date: '', who: '' }, { example: true })}</div>
@@ -434,7 +434,7 @@ function render() {
   resetComprendreSpy();
   const views = { home: homeView, comprendre: comprendreView, questionnaire: questionnaireView, methode: methodeView, art: artView, lire: lireView, screen: screenView, end: endView, exemple: exempleView };
   app.innerHTML = (views[state.view] || homeView)();
-  document.title = { home: 'Bonheur · Guide opérationnel', comprendre: `${{ intro: 'Comprendre', garder: 'Pour finir' }[comprendrePageOf(state.sub[0])] || CHAPTERS.find((c) => c.id === state.sub[0])?.short || 'Comprendre'} · Bonheur`, questionnaire: 'Le questionnaire · Bonheur', methode: 'Méthode et sources · Bonheur', art: 'L’Art d’être heureux · Bonheur', lire: `${ANNEXES.find((a) => a.id === state.sub[0])?.title || 'Lire'} · Bonheur`, screen: `${cfg.domains[state.screen].title} · Questionnaire`, end: 'Votre fleur · Bonheur', exemple: 'Le rapport de Camille · Bonheur' }[state.view];
+  document.title = { home: 'Bonheur · La méthode Fleur', comprendre: `${{ intro: 'La graine', garder: 'Pour finir' }[comprendrePageOf(state.sub[0])] || CHAPTERS.find((c) => c.id === state.sub[0])?.short || 'La graine'} · Bonheur`, questionnaire: 'Le test · Bonheur', methode: 'Méthode et sources · Bonheur', art: 'L’Art d’être heureux · Bonheur', lire: `${ANNEXES.find((a) => a.id === state.sub[0])?.title || 'Lire'} · Bonheur`, screen: `${cfg.domains[state.screen].title} · Le test`, end: 'Votre fleur · Bonheur', exemple: 'Le rapport de Camille · Bonheur' }[state.view];
   bind();
   // Menu défilant sur téléphone : la page en cours reste visible.
   const nav = document.querySelector('.site-nav'), curLink = nav?.querySelector('[aria-current]');
@@ -525,7 +525,7 @@ function bindAnchor(a) {
 let advanceTimer = 0;
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Redessine l'écran du questionnaire sans bouger la page : la carte reste au même endroit. */
+/** Redessine l'écran du test sans bouger la page : la carte reste au même endroit. */
 function show(focus = true) {
   clearTimeout(advanceTimer);
   render();
@@ -704,8 +704,8 @@ function wireDiplome() {
 // Comme dans Papillon (app/main.js, BIENVENUE) : à l'ouverture du site, quelle que soit la page d'arrivée, une fois par
 // chargement. Rien n'est mémorisé pour elle. Le texte dit où restent les données : ici, dans ce navigateur.
 const BIENVENUE = {
-  titre: 'Comprendre ce qui fait aller bien, puis voir où vous en êtes',
-  texte: 'Bonheur se fait en deux temps. <b>D’abord comprendre</b> : huit chapitres courts, qui expliquent puis font appliquer, puis un test final qui vous délivre un diplôme. <b>Ensuite le questionnaire</b> : une centaine de questions sur douze domaines de votre vie, et un rapport qui vous dit par quoi commencer.',
+  titre: 'La méthode Fleur est faite pour vous aider',
+  texte: 'Elle se fait en deux temps. <b>D’abord la graine</b> : huit chapitres courts pour comprendre, qui expliquent puis font appliquer, puis un test final qui vous délivre un diplôme. <b>Ensuite le test</b> : une centaine de questions sur douze domaines de votre vie, et un rapport qui vous dit par quoi commencer.',
   points: ['Aucun cookie', 'Aucun compte', 'Aucune donnée envoyée', 'Gratuit'],
   vie: 'Vos réponses et votre progression restent dans ce navigateur, sur votre appareil. Rien n’est envoyé. Pour changer d’appareil ou garder une trace, enregistrez votre progression : vous téléchargez un fichier que vous seul gardez. C’est une aide pour s’orienter, pas un diagnostic.',
   bouton: 'C’est parti',
@@ -739,8 +739,8 @@ function openPause() {
   const pr = progress(cfg, state.q);
   const inC = state.view === 'comprendre';
   const faits = CHAPTERS.length - chapitresRestants().length;
-  const d = dialog(`<p class="eyebrow">${inC ? (comprendreFini() ? 'Comprendre est terminé' : `Comprendre · ${faits} chapitre${faits > 1 ? 's' : ''} terminé${faits > 1 ? 's' : ''} sur ${CHAPTERS.length}`) : `${pr.answered} réponses sur ${pr.total}`}</p><h2>${inC ? 'Enregistrer ma progression' : 'Faire une pause'}</h2>
-    <p>${inC ? 'Votre progression' : 'Vos réponses'} reste${inC ? '' : 'nt'} gardée${inC ? '' : 's'} <b>dans ce navigateur</b> : vous pouvez fermer l’onglet et revenir plus tard. Pour reprendre sur un autre appareil ou garder une trace, <b>téléchargez le fichier</b> : il contient où vous en êtes dans Comprendre et vos réponses.</p>
+  const d = dialog(`<p class="eyebrow">${inC ? (comprendreFini() ? 'La graine est terminée' : `La graine · ${faits} chapitre${faits > 1 ? 's' : ''} terminé${faits > 1 ? 's' : ''} sur ${CHAPTERS.length}`) : `${pr.answered} réponses sur ${pr.total}`}</p><h2>${inC ? 'Enregistrer ma progression' : 'Faire une pause'}</h2>
+    <p>${inC ? 'Votre progression' : 'Vos réponses'} reste${inC ? '' : 'nt'} gardée${inC ? '' : 's'} <b>dans ce navigateur</b> : vous pouvez fermer l’onglet et revenir plus tard. Pour reprendre sur un autre appareil ou garder une trace, <b>téléchargez le fichier</b> : il contient où vous en êtes dans la graine et vos réponses.</p>
     <div class="actions"><button class="btn primary" id="dl">${icon('download')}Télécharger ${inC ? 'ma progression' : 'mes réponses'}</button><button class="btn ghost" data-close>${inC ? 'Continuer la lecture' : 'Continuer à répondre'}</button></div>
     <p id="dl-done" class="privacy" hidden>${icon('check')}<span>Fichier téléchargé.</span></p>
     <details><summary>Le téléchargement ne marche pas ?</summary><p style="margin-block:8px">Copiez ce texte et collez-le dans un fichier ou une note :</p>
@@ -755,7 +755,7 @@ function openPause() {
 
 function openResume() {
   const d = dialog(`<h2>Reprendre avec mon diplôme ou mon fichier</h2>
-    <p>Votre diplôme de Comprendre (une image) ouvre le questionnaire. Votre fichier de pause reprend où vous en étiez, dans Comprendre et dans vos réponses. Ils sont lus dans cet onglet, sans être envoyés nulle part.</p>
+    <p>Votre diplôme de la graine (une image) ouvre le test. Votre fichier de pause reprend où vous en étiez, dans la graine et dans vos réponses. Ils sont lus dans cet onglet, sans être envoyés nulle part.</p>
     <label class="dropzone" id="drop">${icon('upload')}<b>Choisir mon diplôme ou mon fichier</b><span class="muted small">ou le glisser ici (diplome-comprendre-bonheur-….png, ou bonheur-reponses-….txt)</span><input type="file" id="resume-file" accept=".txt,.png,text/plain,image/png"></label>
     <p id="resume-error" class="error" role="alert"></p>
     <details><summary>Ou coller le texte du fichier</summary><textarea id="resume-text" placeholder="Collez ici le contenu du fichier"></textarea>
@@ -769,7 +769,7 @@ function openResume() {
       if (has || !started()) { state.q = r.state; saveAnswers(); }
       state.notice = r.warnings.length ? esc(r.warnings.join(' ')) : null;
       d.close();
-      // Un fichier avec des réponses ramène au questionnaire ; sinon, là où l'on en était dans Comprendre.
+      // Un fichier avec des réponses ramène au test ; sinon, là où l'on en était dans la graine.
       if (qOpen()) goScreen(r.screen);
       else { const reste = chapitresRestants(); goHash(reste.length ? `#comprendre/${reste[0]}` : '#comprendre/garder'); }
     } catch (e) { $('#resume-error', d).textContent = e.message; }
@@ -778,9 +778,9 @@ function openResume() {
   const loadFile = async (f) => {
     if (/\.png$/i.test(f.name) || f.type === 'image/png') {
       const cle = lireCle(await f.arrayBuffer());
-      if (!cle) { $('#resume-error', d).textContent = 'Cette image ne contient pas de clé de diplôme. Choisissez le fichier « diplome-comprendre-bonheur-….png » téléchargé à la fin de Comprendre.'; return; }
+      if (!cle) { $('#resume-error', d).textContent = 'Cette image ne contient pas de clé de diplôme. Choisissez le fichier « diplome-comprendre-bonheur-….png » téléchargé à la fin de la graine.'; return; }
       if (!cleValide(cle) || !diplomeCharge(cle)) { $('#resume-error', d).textContent = 'La clé de ce diplôme ne correspond pas : l’image a peut-être été abîmée ou modifiée. Essayez votre fichier de pause, ou refaites le test final.'; return; }
-      state.notice = 'Diplôme chargé : le questionnaire est ouvert.';
+      state.notice = 'Diplôme chargé : le test est ouvert.';
       d.close();
       goHash('#questionnaire');
       return;

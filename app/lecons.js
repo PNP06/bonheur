@@ -1,4 +1,4 @@
-// Leçons de Comprendre (retour de David, 1er décembre 2026 : « on apprend rien, on n'est pas accompagné »).
+// Leçons de la graine (retour de David, 1er décembre 2026 : « on apprend rien, on n'est pas accompagné »).
 // Sur le modèle de la chrysalide de Papillon (PNP06/Psytest, app/chrysalide-data.js) : chaque étape d'un chapitre
 // enseigne d'abord une notion (l'idée reçue, ce qu'il faut savoir, un exemple concret, « pour aller plus loin »), puis
 // seulement la fait appliquer à une situation (EXERCICES dans app/formation.js). En cas d'erreur, l'explication
@@ -43,7 +43,7 @@ export const LECONS = {
    "exemple": "L’OMS va dans le même sens : la santé mentale, c’est aussi pouvoir faire face au stress, apprendre, travailler et contribuer à sa communauté. Un bilan médical normal ne dit donc pas tout de la façon dont on va.",
    "plus": [
     "Pourquoi c’est utile",
-    "Ce n’est pas un diagnostic. C’est une raison de regarder ce qui manque, même quand « rien ne va mal ». Le questionnaire fait exactement cela, domaine par domaine."
+    "Ce n’est pas un diagnostic. C’est une raison de regarder ce qui manque, même quand « rien ne va mal ». Le test fait exactement cela, domaine par domaine."
    ],
    "retry": [
     "Nora suit un traitement pour un trouble anxieux, aujourd’hui stabilisé. Elle a des amis proches et un travail qui a du sens. Que dire de sa santé mentale ?",
@@ -517,7 +517,7 @@ export const LECONS = {
    "exemple": "La régulation émotionnelle, c’est savoir nommer ce qu’on ressent, distinguer le fait de son interprétation, supporter un inconfort, demander de l’aide, réparer après un conflit. Quand elle manque, la rumination et les disputes s’entretiennent l’une l’autre.",
    "plus": [
     "Un classement moyen",
-    "Le classement vaut en moyenne. La bonne variable pour vous dépend de votre situation : c’est ce que le questionnaire aide à repérer."
+    "Le classement vaut en moyenne. La bonne variable pour vous dépend de votre situation : c’est ce que le test aide à repérer."
    ],
    "retry": [
     "Clara ressasse chaque critique pendant des jours et s’emporte vite. Quelle variable travailler ?",

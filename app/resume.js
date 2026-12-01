@@ -1,4 +1,4 @@
-// Fichier de pause / reprise du questionnaire : un texte lisible, avec un bloc technique à la fin.
+// Fichier de pause / reprise du test : un texte lisible, avec un bloc technique à la fin.
 // Les réponses sont aussi gardées dans ce navigateur (main.js) ; le fichier sert à changer d'appareil
 // ou à garder une trace, comme sur Psytest.
 
@@ -7,7 +7,7 @@ import { normalizeState } from './engine.js';
 const R_BEGIN = '-----DEBUT BLOC BONHEUR (ne pas modifier)-----';
 const R_END = '-----FIN BLOC BONHEUR-----';
 
-/** Empreinte courte des questions, pour savoir si le questionnaire a changé depuis la pause. */
+/** Empreinte courte des questions, pour savoir si le test a changé depuis la pause. */
 export function fingerprint(cfg) {
   let h = 0x811c9dc5;
   const s = cfg.domains.map((d) => `${d.id}|${d.questions.join('|')}`).join('\n');
@@ -19,22 +19,22 @@ export const answerLabel = (cfg, v) => (Number.isInteger(v) ? `${v} · ${cfg.sca
 
 /**
  * Contenu du fichier .txt. state = { answers, skipped }, screen = partie en cours,
- * parcours = où l'on en est dans Comprendre (app/parcours.js, parcoursCode : un chiffre par chapitre, « q » si test fini).
+ * parcours = où l'on en est dans la graine (app/parcours.js, parcoursCode : un chiffre par chapitre, « q » si test fini).
  */
 export function serialize(cfg, state, screen = 0, now = new Date(), parcours = '') {
   const lines = [
-    'GUIDE OPÉRATIONNEL DU BONHEUR - Fichier de reprise du questionnaire',
+    'GUIDE OPÉRATIONNEL DU BONHEUR - Fichier de reprise du test',
     '',
     `Enregistré le : ${now.toLocaleString('fr-FR')}`,
-    `Version du questionnaire : ${cfg.version}`,
+    `Version du test : ${cfg.version}`,
     '',
-    'Pour reprendre : ouvrez bonheur.ddlab.fr, page « Le questionnaire », puis « Reprendre grâce à mon fichier ».',
+    'Pour reprendre : ouvrez bonheur.ddlab.fr, page « Le test », puis « Reprendre grâce à mon fichier ».',
     '',
   ];
   if (parcours) {
     const [ch, dip] = parcours.split(':'), bits = ch.replace('q', '');
     const faits = [...bits].filter((x) => x === '1').length;
-    lines.push(`Comprendre : ${faits} chapitre${faits > 1 ? 's' : ''} terminé${faits > 1 ? 's' : ''} sur ${bits.length}${ch.endsWith('q') ? ', test final terminé' : ''}${dip ? ', diplôme obtenu' : ''}`, '');
+    lines.push(`La graine : ${faits} chapitre${faits > 1 ? 's' : ''} terminé${faits > 1 ? 's' : ''} sur ${bits.length}${ch.endsWith('q') ? ', test final terminé' : ''}${dip ? ', diplôme obtenu' : ''}`, '');
   }
   let answered = 0;
   for (const d of cfg.domains) {
@@ -58,7 +58,7 @@ export function serialize(cfg, state, screen = 0, now = new Date(), parcours = '
 /** Relit un fichier de reprise : { state, screen, warnings, parcours }, ou une erreur compréhensible. */
 export function parse(cfg, text) {
   const start = text.indexOf(R_BEGIN), end = text.indexOf(R_END);
-  if (start < 0 || end < start) throw new Error('Ce fichier ne ressemble pas à un fichier de reprise du questionnaire (bloc technique introuvable).');
+  if (start < 0 || end < start) throw new Error('Ce fichier ne ressemble pas à un fichier de reprise du test (bloc technique introuvable).');
   const block = text.slice(start + R_BEGIN.length, end).trim().split(/\r?\n/).map((l) => l.trim());
   const meta = Object.fromEntries((block.find((l) => l.startsWith('v=')) ?? '').split(';').map((kv) => kv.split('=')));
   const r = block.find((l) => l.startsWith('r='))?.slice(2) ?? '';

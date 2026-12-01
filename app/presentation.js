@@ -1,4 +1,4 @@
-// Page « Le questionnaire » : présentation avant de commencer, sur le modèle de la page « Le test » de Papillon
+// Page « Le test » : présentation avant de commencer, sur le modèle de la page « Le test » de Papillon
 // (étape 2 sur 3) : une promesse sur fond sapin avec des repères chiffrés, puis l'essentiel en courtes sections.
 // Le détail du calcul reste sur la page Méthode et sources. Classes .hv-* (home.css) et .bh-* (bonheur.css).
 
@@ -7,23 +7,23 @@ import { fleurSVG } from './fleur.js';
 import { CHAPTERS } from './content.js';
 import { chapitresRestants, comprendreFini } from './parcours.js';
 
-/** La porte du questionnaire, tant que Comprendre n'est pas terminé (comme la porte du test de Papillon). */
+/** La porte du test, tant que Comprendre n'est pas terminé (comme la porte du test de Papillon). */
 function porteHTML() {
   const reste = chapitresRestants(), faits = CHAPTERS.length - reste.length;
   const where = reste.length ? CHAPTERS.findIndex((c) => c.id === reste[0]) : -1;
-  return `<aside class="bh-porte" aria-label="Pour ouvrir le questionnaire">
-    <p class="pre-label">Pour ouvrir le questionnaire</p>
-    <p><b>Le questionnaire s’ouvre avec le diplôme de Comprendre.</b> Huit chapitres courts, puis un test final qui vous le donne : de quoi bien répondre, et surtout de quoi lire votre fleur. Vous avez déjà votre diplôme ? Chargez-le.</p>
+  return `<aside class="bh-porte" aria-label="Pour ouvrir le test">
+    <p class="pre-label">Pour ouvrir le test</p>
+    <p><b>Le test s’ouvre avec le diplôme de la graine.</b> Huit chapitres courts, puis un test final qui vous le donne : de quoi bien répondre, et surtout de quoi lire votre fleur. Vous avez déjà votre diplôme ? Chargez-le.</p>
     <ol class="bh-porte-track" aria-hidden="true">${CHAPTERS.map((c) => `<li class="${reste.includes(c.id) ? '' : 'ok'}"></li>`).join('')}<li class="${comprendreFini() ? 'ok ' : ''}bh-porte-q"></li></ol>
     <p class="bh-porte-n">${faits ? `${faits} chapitre${faits > 1 ? 's' : ''} terminé${faits > 1 ? 's' : ''} sur ${CHAPTERS.length}` : 'Aucun chapitre terminé pour l’instant'}${reste.length ? '' : comprendreFini() ? ' · test final réussi : il reste à télécharger votre diplôme' : ' · il reste le test final'}.</p>
-    <div class="hv-ctas">${where >= 0 ? `<a class="btn anis" href="#comprendre/${CHAPTERS[where].id}">${faits ? `Reprendre : chapitre ${where + 1}` : 'Commencer par Comprendre'}</a>` : `<a class="btn anis" href="#comprendre/garder">${comprendreFini() ? 'Aller à mon diplôme' : 'Passer le test final'}</a>`}<button class="btn hv-ghost" id="resume" type="button">Charger mon diplôme ou mon fichier</button></div>
+    <div class="hv-ctas">${where >= 0 ? `<a class="btn anis" href="#comprendre/${CHAPTERS[where].id}">${faits ? `Reprendre : chapitre ${where + 1}` : 'Commencer par la graine'}</a>` : `<a class="btn anis" href="#comprendre/garder">${comprendreFini() ? 'Aller à mon diplôme' : 'Passer le test final'}</a>`}<button class="btn hv-ghost" id="resume" type="button">Charger mon diplôme ou mon fichier</button></div>
   </aside>`;
 }
 
 /**
- * @param {object} cfg configuration du questionnaire (data/questionnaire.json)
+ * @param {object} cfg configuration du test (data/questionnaire.json)
  * @param {{started: boolean, first: number, notice: string|null, locked?: boolean}} ctx first : première partie à faire
- *   (0 = la première) ; locked : Comprendre n'est pas terminé, le questionnaire est fermé
+ *   (0 = la première) ; locked : Comprendre n'est pas terminé, le test est fermé
  */
 export function presentationHTML(cfg, ctx) {
   const n = cfg.domains.reduce((s, d) => s + d.questions.length, 0);
@@ -32,9 +32,9 @@ export function presentationHTML(cfg, ctx) {
   return `<div class="hv bh-qpage">
   <section class="hv-hero bh-hero bh-qhero">
     <div class="hv-hero-text">
-      <p class="bh-kicker">Étape 2 sur 3 · Le questionnaire</p>
+      <p class="bh-kicker">Étape 2 sur 3 · Le test</p>
       <h1>Prêt(e) à voir <em>votre fleur ?</em></h1>
-      <p class="hv-lead">Un seul questionnaire regarde les douze domaines que la recherche relie au bonheur durable. Il part de votre situation réelle, et vous rend une fleur : ce qui vous porte, ce qui pèse, et les premières actions à tester.</p>
+      <p class="hv-lead">Un seul test regarde les douze domaines que la recherche relie au bonheur durable. Il part de votre situation réelle, et vous rend une fleur : ce qui vous porte, ce qui pèse, et les premières actions à tester.</p>
       <ul class="bh-stats">
         <li><b>12</b> domaines regardés ensemble</li>
         <li><b>${n}</b> questions, une à la fois</li>
@@ -43,11 +43,11 @@ export function presentationHTML(cfg, ctx) {
       </ul>
       ${ctx.notice ? `<div class="note">${ctx.notice}</div>` : ''}
       ${ctx.locked ? porteHTML() : `<div class="hv-ctas">
-        <a class="btn anis" href="#questionnaire/${ctx.first + 1}">${ctx.started ? 'Continuer le questionnaire' : 'Commencer le questionnaire'}</a>
+        <a class="btn anis" href="#questionnaire/${ctx.first + 1}">${ctx.started ? 'Continuer le test' : 'Commencer le test'}</a>
         ${ctx.started ? '<a class="btn hv-ghost" href="#plan">Voir ma fleur</a>' : ''}
         <button class="btn hv-ghost" id="resume" type="button">Reprendre grâce à mon fichier</button>
       </div>
-      <p class="hv-small">Comprendre est terminé : vous avez de quoi répondre, et de quoi lire votre fleur. <a href="#comprendre/garder">Relire les conseils de fin</a>.</p>`}
+      <p class="hv-small">La graine est terminée : vous avez de quoi répondre, et de quoi lire votre fleur. <a href="#comprendre/garder">Relire les conseils de fin</a>.</p>`}
     </div>
     <figure class="bh-hero-card bh-qcard">${fleurSVG(ghost, { center: 'Vous', grow: true, title: 'Une fleur en train de pousser', cls: 'fl-dark' })}</figure>
   </section>
@@ -59,7 +59,7 @@ export function presentationHTML(cfg, ctx) {
     <ol class="bh-how3">
       <li><b>Vous répondez.</b> Une partie par domaine : une ouverture, cinq questions une par une, puis un résumé où chaque réponse se corrige d’un toucher.</li>
       <li><b>Vous lisez votre fleur.</b> Trois priorités au plus, les actions à tester cette semaine, ce qui vous porte déjà.</li>
-      <li><b>Vous réévaluez.</b> Une à trois actions pendant sept jours, puis le questionnaire à nouveau dans 2 à 4 semaines.</li>
+      <li><b>Vous réévaluez.</b> Une à trois actions pendant sept jours, puis le test à nouveau dans 2 à 4 semaines.</li>
     </ol>
   </section>
 
@@ -113,7 +113,7 @@ export function presentationHTML(cfg, ctx) {
         <li>Un test validé : les questions s’appuient sur les déterminants du guide, pas sur une échelle validée.</li>
         <li>Un service d’urgence. En cas de détresse, appelez le <b>3114</b>, 24 h/24.</li></ul></div>
     </div>
-    <div class="hv-ctas hv-ctas-center" style="margin-top:28px">${ctx.locked ? '<a class="btn primary" href="#comprendre">Commencer par Comprendre</a>' : `<a class="btn primary" href="#questionnaire/${ctx.first + 1}">${ctx.started ? 'Continuer le questionnaire' : 'Commencer le questionnaire'}</a>`}</div>
+    <div class="hv-ctas hv-ctas-center" style="margin-top:28px">${ctx.locked ? '<a class="btn primary" href="#comprendre">Commencer par la graine</a>' : `<a class="btn primary" href="#questionnaire/${ctx.first + 1}">${ctx.started ? 'Continuer le test' : 'Commencer le test'}</a>`}</div>
   </section>
 </div>`;
 }

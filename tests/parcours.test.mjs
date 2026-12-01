@@ -33,7 +33,7 @@ test('la progression voyage dans le fichier de reprise, avec ou sans réponses',
   const code = parcoursCode();
   assert.equal(code, '10010000');
   const txt = serialize(cfg, emptyState(cfg), 0, new Date(2026, 11, 1), code);
-  assert.match(txt, /Comprendre : 2 chapitres terminés sur 8/);
+  assert.match(txt, /La graine : 2 chapitres terminés sur 8/);
   const r = parse(cfg, txt);
   assert.equal(r.parcours, code);
   parcoursReset();

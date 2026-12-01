@@ -19,7 +19,7 @@ export const ANNEXES = [
   { id: 'tableau-de-bord', doc: 'docs/tableau-de-bord-risques-bonheur.md', title: 'Tableau de bord', kicker: 'Suivre', description: 'Indicateurs hebdomadaires, seuils d’alerte et actions correctives.' },
   { id: 'matrice-actions', doc: 'docs/matrice-actions.md', title: 'Matrice d’actions', kicker: 'Choisir', description: 'Actions classées par bénéfice, preuve, difficulté, délai et limites.' },
   { id: 'infographies', doc: 'docs/infographies-et-visualisations.md', title: 'Visualisations', kicker: 'Voir', description: 'Diagrammes et cartes conceptuelles du guide.' },
-  { id: 'questionnaire-texte', doc: 'docs/questionnaire-operationnel.md', title: 'Questionnaire, version texte', kicker: 'S’orienter', description: 'Le questionnaire pratique et sa logique, au format document.' },
+  { id: 'questionnaire-texte', doc: 'docs/questionnaire-operationnel.md', title: 'Le test, version texte', kicker: 'S’orienter', description: 'Le test pratique et sa logique, au format document.' },
   { id: 'references', doc: 'docs/references-top-50.md', title: 'Sources et niveaux de preuve', kicker: 'Vérifier', description: 'Bibliographie commentée, top 50 des références et classement des preuves.' },
   { id: 'rapport-complet', doc: 'docs/00-rapport-complet.md', title: 'Rapport complet', kicker: 'Tout lire', description: 'Version consolidée du rapport en un seul document.' },
   { id: 'index-du-guide', doc: 'docs/00-index-du-guide.md', title: 'Sommaire et mode d’emploi', kicker: 'S’y retrouver', description: 'Sommaire général, méthode et chemin de lecture.' },

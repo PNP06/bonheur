@@ -1,4 +1,4 @@
-// Page « Méthode et sources » : principes, niveaux de preuve, calcul du questionnaire, documents complémentaires.
+// Page « Méthode et sources » : principes, niveaux de preuve, calcul du test, documents complémentaires.
 // Sur le modèle de la page « Méthode et limites » de Psytest (classes .methode, .home-*).
 
 import { ANNEXES, EVIDENCE } from './content.js';
@@ -13,7 +13,7 @@ export function methodeHTML(cfg) {
     <p class="eyebrow">Méthode et sources</p>
     <h1>D’où vient ce guide, et comment le lire</h1>
     <p class="lead">Un rapport scientifique, critique et opérationnel sur le bonheur humain : ses sources, ses distinctions méthodologiques et ses conclusions pratiques sont conservées intégralement, puis transformées en outils.</p>
-    <nav class="methode-toc" aria-label="Sur cette page"><a href="#m-principes" data-anchor="m-principes">Principes</a> · <a href="#m-preuves" data-anchor="m-preuves">Niveaux de preuve</a> · <a href="#m-calcul" data-anchor="m-calcul">Calcul du questionnaire</a> · <a href="#m-docs" data-anchor="m-docs">Documents</a> · <a href="#m-limites" data-anchor="m-limites">Limites</a></nav>
+    <nav class="methode-toc" aria-label="Sur cette page"><a href="#m-principes" data-anchor="m-principes">Principes</a> · <a href="#m-preuves" data-anchor="m-preuves">Niveaux de preuve</a> · <a href="#m-calcul" data-anchor="m-calcul">Calcul du test</a> · <a href="#m-docs" data-anchor="m-docs">Documents</a> · <a href="#m-limites" data-anchor="m-limites">Limites</a></nav>
   </section>
 
   <section class="home-section" id="m-principes" aria-labelledby="m-principes-t">
@@ -36,7 +36,7 @@ export function methodeHTML(cfg) {
   </section>
 
   <section class="home-section" id="m-calcul" aria-labelledby="m-calcul-t">
-    <h2 id="m-calcul-t">Calcul du questionnaire</h2>
+    <h2 id="m-calcul-t">Calcul du test</h2>
     <dl class="kv">
       <div><dt>Échelle</dt><dd>${cfg.scale.map((s) => `${s.code} = ${escapeHtml(s.label)}`).join(' · ')}</dd></div>
       <div><dt>Score d’un domaine</dt><dd>Moyenne des réponses données dans le domaine (${cfg.domains[0].questions.length} questions par domaine). Un domaine incomplet a un score <i>provisoire</i>.</dd></div>
@@ -46,7 +46,7 @@ export function methodeHTML(cfg) {
       <div><dt>À maintenir, à consolider</dt><dd>Domaines complets à ${fr(t.protectorMin)} ou plus (protecteurs), et entre ${fr(t.consolidateMin)} et ${fr(t.protectorMin)} (à consolider, trois au plus).</dd></div>
       <div class="wide"><dt>Domaine facultatif</dt><dd>« ${escapeHtml(cfg.domains.find((d) => d.optional)?.title || '')} » peut être ignoré : il n’entre alors dans aucun calcul.</dd></div>
     </dl>
-    <p class="muted small">Ces seuils sont des repères pratiques pour choisir quoi tester. Ils ne viennent pas d’une validation statistique du questionnaire.</p>
+    <p class="muted small">Ces seuils sont des repères pratiques pour choisir quoi tester. Ils ne viennent pas d’une validation statistique du test.</p>
   </section>
 
   <section class="home-section" id="m-docs" aria-labelledby="m-docs-t">
@@ -60,7 +60,7 @@ export function methodeHTML(cfg) {
   <section class="home-section" id="m-limites" aria-labelledby="m-limites-t">
     <h2 id="m-limites-t">Limites</h2>
     <p>Ce contenu relève de l’information scientifique générale et de l’aide à la décision. Il ne remplace pas une évaluation médicale, psychologique ou psychiatrique en cas de trouble mental, douleur chronique, insomnie sévère, idées suicidaires, addiction, traumatisme, violence relationnelle ou isolement majeur. En cas de détresse, appelez le <a class="tel" href="tel:3114">3114</a>, 24 h/24.</p>
-    <p class="muted small">Version du questionnaire ${escapeHtml(cfg.version)}.</p>
+    <p class="muted small">Version du test ${escapeHtml(cfg.version)}.</p>
   </section>
 </div>`;
 }
