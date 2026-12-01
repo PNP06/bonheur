@@ -40,7 +40,7 @@ function pager(cur) {
   return `<nav class="pre-pager" aria-label="Changer de page">
     ${prev ? `<a class="pre-pager-prev" href="${prev[1]}"><span>← ${prevK}</span><b>${lab(prev)}</b></a>` : '<span></span>'}
     ${next ? `<a class="pre-pager-next" href="${next[1]}"${locked ? ' hidden' : ''}><span>${nextK} →</span><b>${lab(next)}</b></a>` : ''}
-    ${locked ? '<p class="pre-pager-lock">Réussissez les trois situations pour passer au chapitre suivant.</p>' : ''}
+    ${locked ? '<p class="pre-pager-lock">Appliquez les trois notions pour passer au chapitre suivant.</p>' : ''}
   </nav>`;
 }
 
@@ -88,15 +88,15 @@ function introHTML(docs) {
     <h2 id="ch-intro-chap" data-sub="Comment se passe un chapitre">Comment se passe un chapitre</h2>
     <ol class="cx-how">
       <li><b>Point de départ</b><span>L’idée avec laquelle on arrive souvent, et ce que vous saurez faire à la fin.</span></li>
-      <li><b>Trois situations</b><span>Une personne, un choix. L’explication s’affiche tout de suite ; trouvez la réponse la plus juste pour continuer.</span></li>
+      <li><b>Trois notions, enseignées puis appliquées</b><span>Pour chacune : l’idée reçue de départ, ce qu’il faut savoir, un exemple concret, puis une situation où l’appliquer. En cas d’erreur, l’explication s’affiche et un autre exemple vous permet de vous entraîner.</span></li>
       <li><b>La synthèse</b><span>Ce qu’il faut retenir, et la pièce que le chapitre ajoute à votre fleur.</span></li>
       <li><b>La version longue</b><span>Le texte complet, ses tableaux et ses sources, replié : à ouvrir si vous voulez aller plus loin.</span></li>
     </ol>
     <p class="pre-entree-fil">Vous entrez avec une idée du bonheur. <b>Vous sortez avec de quoi lire une fleur.</b> À chaque chapitre, une pièce de votre fleur se met en place : les pétales, le cœur, leur longueur, leur contour, ce qui vous porte, les couleurs, le plan, les liens.</p>
     <figure class="cx-intro-fleur">${fleurEtape(PIECES.length, cfgOf())}<figcaption>La fleur complète, telle que vous saurez la lire à la fin (ici, celle de Camille, un exemple fictif).</figcaption></figure>
     <ul class="pre-contrat">
-      <li><b>Huit chapitres</b> d’environ cinq minutes en pas à pas. Les versions longues font de ${Math.min(...mins)} à ${Math.max(...mins)} minutes (environ ${Math.round(total / 5) * 5} minutes en tout).</li>
-      <li><b>Un chapitre est terminé</b> quand ses trois situations sont réussies. On peut se tromper et réessayer : l’explication s’affiche à chaque fois.</li>
+      <li><b>Huit chapitres</b> d’environ dix minutes en pas à pas. Les versions longues font de ${Math.min(...mins)} à ${Math.max(...mins)} minutes (environ ${Math.round(total / 5) * 5} minutes en tout).</li>
+      <li><b>Un chapitre est terminé</b> quand ses trois notions sont appliquées. On peut se tromper : l’explication s’affiche, et un autre exemple permet de réessayer.</li>
       <li>À la fin, <b>dix actions à garder</b> et un <b>test final</b>, qui vous donne <b>votre diplôme</b> : c’est lui qui <b>ouvre le questionnaire</b>. On répond mieux, et surtout on lit mieux sa fleur, après avoir compris ce qu’elle montre.</li>
       <li><b>À votre rythme.</b> Votre progression reste dans ce navigateur, rien n’est envoyé. « Enregistrer ma progression » télécharge un petit fichier pour reprendre ailleurs.</li>
       <li><b>Un niveau de preuve</b> (A à D) dans chaque version longue, pour distinguer le solide du discuté.</li>
@@ -135,7 +135,7 @@ function chapterHTML(docs, resolveDoc, domains, id) {
   const pc = PIECES[i];
   return `<section id="ch-${c.id}" class="pre-sec" aria-labelledby="ch-${c.id}-t">
     ${TEMPS[c.id] ? `<p class="pre-temps">${escapeHtml(TEMPS[c.id])}</p>` : ''}
-    <div class="cx-head"><p class="cx-where">Chapitre ${i + 1} sur ${n} · environ 5 minutes pas à pas</p><button type="button" class="pre-keep" data-keep>Enregistrer ma progression</button></div>
+    <div class="cx-head"><p class="cx-where">Chapitre ${i + 1} sur ${n} · environ 10 minutes pas à pas</p><button type="button" class="pre-keep" data-keep>Enregistrer ma progression</button></div>
     <h1 id="ch-${c.id}-t" class="pre-h">${escapeHtml(title || c.short)}</h1>
     ${exerciceHTML(c.id, {
       key: key ? renderMarkdown(key, { resolveDoc }, { subLevel: 0 }) : '',
@@ -152,7 +152,7 @@ function chapterHTML(docs, resolveDoc, domains, id) {
 export function verrouHTML() {
   const reste = chapitresRestants();
   return `<p class="pre-label">Pour ouvrir le test final</p>
-    <p class="pre-verrou-t">${reste.length ? `<b>Il vous reste ${reste.length === 1 ? 'un chapitre' : `${reste.length} chapitres`} à terminer.</b> Le test final s’ouvre quand les huit le sont : trois situations réussies dans chacun.` : '<b>Les huit chapitres sont terminés.</b> Le test final vous attend.'}</p>
+    <p class="pre-verrou-t">${reste.length ? `<b>Il vous reste ${reste.length === 1 ? 'un chapitre' : `${reste.length} chapitres`} à terminer.</b> Le test final s’ouvre quand les huit le sont : trois notions appliquées dans chacun.` : '<b>Les huit chapitres sont terminés.</b> Le test final vous attend.'}</p>
     <ul class="pre-ticks">${CHAPTERS.map((c, i) => {
       const ok = chapitreFini(c.id);
       return `<li class="${ok ? 'ok' : 'no'}"><span aria-hidden="true">${ok ? '✓' : '○'}</span>${ok ? `${i + 1} · ${escapeHtml(c.short)}` : `<a href="#comprendre/${c.id}">${i + 1} · ${escapeHtml(c.short)}</a>`}<span class="sr-only">${ok ? ' (terminé)' : ' (à terminer)'}</span></li>`;

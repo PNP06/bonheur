@@ -705,7 +705,7 @@ function wireDiplome() {
 // chargement. Rien n'est mémorisé pour elle. Le texte dit où restent les données : ici, dans ce navigateur.
 const BIENVENUE = {
   titre: 'Comprendre ce qui fait aller bien, puis voir où vous en êtes',
-  texte: 'Bonheur se fait en deux temps. <b>D’abord comprendre</b> : huit chapitres courts, avec des situations à résoudre, puis un test final qui vous délivre un diplôme. <b>Ensuite le questionnaire</b> : une centaine de questions sur douze domaines de votre vie, et un rapport qui vous dit par quoi commencer.',
+  texte: 'Bonheur se fait en deux temps. <b>D’abord comprendre</b> : huit chapitres courts, qui expliquent puis font appliquer, puis un test final qui vous délivre un diplôme. <b>Ensuite le questionnaire</b> : une centaine de questions sur douze domaines de votre vie, et un rapport qui vous dit par quoi commencer.',
   points: ['Aucun cookie', 'Aucun compte', 'Aucune donnée envoyée', 'Gratuit'],
   vie: 'Vos réponses et votre progression restent dans ce navigateur, sur votre appareil. Rien n’est envoyé. Pour changer d’appareil ou garder une trace, enregistrez votre progression : vous téléchargez un fichier que vous seul gardez. C’est une aide pour s’orienter, pas un diagnostic.',
   bouton: 'C’est parti',

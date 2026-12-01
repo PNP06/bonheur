@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CHAPTERS } from '../app/content.js';
 import { ACCOMP, EXERCICES, QUIZ, TEMPS, RAPPELS, exerciceHTML, quizHTML, cxSteps } from '../app/formation.js';
+import { LECONS } from '../app/lecons.js';
 
 const cfg = JSON.parse(readFileSync(new URL('../app/data/questionnaire.json', import.meta.url), 'utf8'));
 
@@ -25,7 +26,8 @@ test('chaque chapitre a ses objectifs, son idée de départ, son exercice et ses
 });
 
 test('les réponses sont bien formées et la bonne réponse ne se devine pas (longueur, place)', () => {
-  const all = [...Object.values(EXERCICES).flatMap((e) => e.sits), ...QUIZ];
+  const retries = Object.values(LECONS).flat().map((l) => [l.retry[0], l.retry[1], l.retry[2], 'autre exemple']);
+  const all = [...Object.values(EXERCICES).flatMap((e) => e.sits), ...retries, ...QUIZ];
   let longest = 0;
   const place = new Map();
   for (const [q, answers, good, why] of all) {
@@ -58,5 +60,21 @@ test('chaque partie du questionnaire rappelle un chapitre de Comprendre', () => 
     const r = RAPPELS[d.id];
     assert.ok(r && r[1], d.id);
     assert.ok(CHAPTERS.some((c) => c.id === r[0]), `${d.id} → ${r[0]}`);
+  }
+});
+
+test('chaque notion est enseignée avant d’être appliquée, et a un autre exemple en cas d’erreur', () => {
+  for (const c of CHAPTERS) {
+    const ls = LECONS[c.id];
+    assert.equal(ls?.length, EXERCICES[c.id].sits.length, c.id);
+    for (const l of ls) {
+      assert.ok(l.nom && l.titre && l.recu && l.key[0] && l.key[1] && l.exemple, `${c.id} : ${l.nom}`);
+      assert.ok(l.retry[1].length === 3 && l.retry[2] >= 0 && l.retry[2] < 3, `${c.id} : ${l.nom}`);
+    }
+    const html = exerciceHTML(c.id);
+    html.split('data-sit="').slice(1).forEach((panel) => {
+      const learn = panel.indexOf('Ce qu’il faut savoir'), apply = panel.indexOf('data-ans="0"');
+      assert.ok(learn > 0 && apply > learn, `${c.id} : la leçon vient avant la question`);
+    });
   }
 });

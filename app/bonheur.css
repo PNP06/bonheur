@@ -693,3 +693,22 @@ dialog.start-dialog { max-width: min(600px, calc(100vw - 24px)); max-height: cal
 :root[data-theme="dark"] .welcome-points li { background: rgba(255,255,255,.08); color: var(--fg); }
 @media screen and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .welcome-points li { background: rgba(255,255,255,.08); color: var(--fg); } }
 @media (max-width: 720px) { .top-keep { display: none; } }
+
+/* Enseigner d'abord, puis appliquer (retour de David, 1er décembre 2026) : chaque notion d'un chapitre est expliquée
+   (idée reçue, ce qu'il faut savoir, exemple, pour aller plus loin), puis appliquée, puis rejouée sur un autre exemple. */
+.cx-recu { margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--bg-sunk); border-left: 4px solid var(--orange); font-size: 17px; font-style: italic; }
+.cx-recu .pre-label { display: block; font-style: normal; margin-bottom: 2px; }
+.cx-learn p { margin: 0; }
+.cx-learn p + p { margin-top: 8px; }
+.cx-learn p:nth-child(2) b { font: 700 19px/1.35 var(--title); color: inherit; }
+.cx-ex { padding: 14px 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
+.cx-ex p { margin: 0; }
+.cx-ex p + p { margin-top: 4px; }
+.cx-plus summary { cursor: pointer; font: 700 15.5px var(--title); color: var(--brand); }
+.cx-plus p { margin: 8px 0 0; }
+.cx-apply { display: grid; gap: 12px; margin-top: 6px; padding-top: 18px; border-top: 2px solid var(--line); }
+.cx-apply > .pre-label { margin: 0; }
+.cx-retry-box { display: grid; gap: 12px; padding-top: 6px; }
+.cx-retry-box[hidden] { display: none; }
+.cx-retry-box > .pre-label { margin: 0; }
+.cx-apply .btn.small { margin-left: 6px; vertical-align: middle; }
