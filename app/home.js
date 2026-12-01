@@ -27,9 +27,13 @@ function heroHTML(ctx, c) {
   return `<section class="hv-hero bh-hero" id="hv-top" data-label="Accueil">
     <div class="hv-hero-text">
       <p class="bh-kicker">Bonheur, le guide opérationnel</p>
-      <p class="bh-promise">Découvrez ce que la science sait du bonheur. Répondez à un questionnaire sur douze domaines de votre vie. Repartez avec votre fleur, et trois actions pour la semaine.</p>
-      <h1>Le bonheur ne se poursuit pas. <em>Il se cultive.</em></h1>
-      <p class="hv-lead">Les conseils en ligne proposent une recette : méditer, voyager, penser positif. La recherche dit autre chose : le bonheur durable tient à quelques domaines très concrets (sommeil, liens, corps, travail, argent, attention) qui s’entretiennent ou s’abîment ensemble. Ce guide vous aide à voir lesquels vous portent, lesquels pèsent, et par où commencer.</p>
+      <h1>On vous vend le bonheur. <em>La science l’étudie.</em></h1>
+      <p class="hv-lead">Méthodes miracles en 21 jours, coachs autoproclamés, compléments « anti-déprime » : le bonheur est devenu un business, et il attire beaucoup de charlatans. Pendant ce temps, des philosophes y réfléchissent depuis 2 500 ans, et des chercheurs, souvent payés par vos impôts, passent leur vie à mesurer ce qui rend vraiment heureux. <b>Ce guide vous rend ce savoir, gratuitement, et en tire de vraies actions pour votre semaine.</b></p>
+      <ul class="bh-preuves">
+        <li><b>2 500 ans</b><span>de réflexion, d’Aristote et Épicure à Viktor Frankl</span></li>
+        <li><b>Des centaines d’études</b><span>sur le sommeil, les liens, l’argent, le travail, l’attention</span></li>
+        <li><b>De vraies actions</b><span>classées par niveau de preuve, pas par effet de mode</span></li>
+      </ul>
       <ol class="bh-pills">${['Comprendre', 'Le questionnaire', 'Votre fleur'].map((t, i) => `<li><a href="#hv-etape-${i + 1}" data-anchor="hv-etape-${i + 1}"><b>${i + 1}</b>${t}</a></li>`).join('')}</ol>
       <div class="hv-ctas">
         <a class="btn anis" href="#hv-methode" data-anchor="hv-methode">Découvrir la méthode ↓</a>
