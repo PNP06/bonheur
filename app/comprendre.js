@@ -7,7 +7,8 @@
 
 import { CHAPTERS, ESSENTIEL, SUMMARY_ACTIONS, SUMMARY_ERRORS } from './content.js';
 import { escapeHtml, renderMarkdown, splitTitle, keyIdeaOf } from './markdown.js';
-import { OBJECTIF_GENERAL, TEMPS, objectifsHTML, arriveHTML, afterHTML, exerciceHTML, quizHTML } from './formation.js';
+import { OBJECTIF_GENERAL, TEMPS, ACCOMP, exerciceHTML, quizHTML, cxSteps, liensQuestionnaire } from './formation.js';
+import { fleurSVG } from './fleur.js';
 
 /** Minutes de lecture d'un chapitre (environ 200 mots par minute, exercice compris). */
 export function readingMinutes(md) {
@@ -69,24 +70,37 @@ function introHTML(docs) {
   const num = Object.fromEntries(CHAPTERS.map((c, i) => [c.id, i + 1]));
   return `<section id="ch-intro" class="pre-sec pre-entree" aria-labelledby="ch-intro-t">
     <header class="pre-head">
-      <p class="eyebrow">Comprendre</p>
+      <p class="eyebrow">Étape 1 sur 3 · Comprendre</p>
       <h1 id="ch-intro-t">Ce que la science sait du bonheur, et ce qu’elle ne sait pas</h1>
       <p class="pre-central">Le bonheur durable n’est pas une émotion isolée. C’est une <b>organisation de vie</b> qui protège le corps, les relations, l’autonomie, la compétence et le sens. Ce guide rassemble les données <b>les plus solides</b> (méta-analyses, essais randomisés, cohortes longitudinales) et sépare ce qui est <b>établi</b> de ce qui est plausible, discuté ou simplement populaire.</p>
     </header>
     <p class="pre-objectif"><span class="pre-label">L’objectif</span>${escapeHtml(OBJECTIF_GENERAL)}</p>
     <h2 id="ch-intro-parcours" data-sub="Le parcours">Le parcours, en quatre temps</h2>
     <ol class="bh-temps">${groups.map((g) => `<li><p class="bh-temps-k">${escapeHtml(g.temps)}</p><ul>${g.items.map(([c, i]) => `<li><a href="#comprendre/${c.id}"><span class="num">${String(i + 1).padStart(2, '0')}</span><span>${escapeHtml(c.short)}</span><span class="muted">${mins[i]} min</span></a></li>`).join('')}</ul></li>`).join('')}</ol>
+    <h2 id="ch-intro-chap" data-sub="Comment se passe un chapitre">Comment se passe un chapitre</h2>
+    <ol class="cx-how">
+      <li><b>Point de départ</b><span>L’idée avec laquelle on arrive souvent, et ce que vous saurez faire à la fin.</span></li>
+      <li><b>Trois situations</b><span>Une personne, un choix. Vous répondez, l’explication s’affiche tout de suite.</span></li>
+      <li><b>La synthèse</b><span>Ce qu’il faut retenir, et les pétales de votre fleur que le chapitre éclaire.</span></li>
+      <li><b>La version longue</b><span>Le texte complet, ses tableaux et ses sources, replié : à ouvrir si vous voulez aller plus loin.</span></li>
+    </ol>
     <ul class="pre-contrat">
-      <li><b>Huit chapitres</b>, un par page, de ${Math.min(...mins)} à ${Math.max(...mins)} minutes chacun (environ ${Math.round(total / 5) * 5} minutes en tout). Chacun commence par <b>ce que vous saurez faire</b> et finit par un <b>exercice</b> avec l’explication tout de suite.</li>
+      <li><b>Huit chapitres</b> d’environ cinq minutes en pas à pas. Les versions longues font de ${Math.min(...mins)} à ${Math.max(...mins)} minutes (environ ${Math.round(total / 5) * 5} minutes en tout).</li>
       <li><b>À votre rythme.</b> Chaque chapitre a sa propre adresse : vous pouvez vous arrêter et revenir, ou lire dans le désordre.</li>
-      <li><b>Des sources à chaque chapitre</b>, et un <b>niveau de preuve</b> (A à D) pour distinguer le solide du discuté.</li>
-      <li>À la fin, <b>dix actions à garder</b> et un <b>test final</b> pour vérifier ce que vous avez retenu. Rien n’est noté ni enregistré.</li>
+      <li><b>Un niveau de preuve</b> (A à D) dans chaque version longue, pour distinguer le solide du discuté.</li>
+      <li>À la fin, <b>dix actions à garder</b> et un <b>test final</b>. Rien n’est noté ni enregistré. Puis le questionnaire, qui dessine votre fleur.</li>
     </ul>
     <section class="pre-ess" aria-labelledby="ch-intro-ess">
       <h2 id="ch-intro-ess" data-sub="L’essentiel en six idées">Pas le temps de tout lire ? L’essentiel en six idées</h2>
       <ol>${ESSENTIEL.map(([id, t], i) => `<li><span class="pre-ess-n">${String(i + 1).padStart(2, '0')}</span><p>${t}</p><a href="#comprendre/${id}">Lire le chapitre ${num[id]}</a></li>`).join('')}</ol>
     </section>
   </section>`;
+}
+
+/** Mini-fleur d'un chapitre : les pétales que le chapitre éclaire sont en avant. */
+function chapterFleur(id, domains) {
+  const hl = ACCOMP[id]?.domaines || [];
+  return fleurSVG(domains.map((d) => ({ id: d.id, score: hl.includes(d.id) ? 3.2 : 1.6, lvl: hl.includes(d.id) ? 0 : 'na' })), { hl, labels: true, title: 'Les pétales que ce chapitre éclaire', cls: 'fl-mini' });
 }
 
 function chapterHTML(docs, resolveDoc, domains, id) {
@@ -97,17 +111,18 @@ function chapterHTML(docs, resolveDoc, domains, id) {
   const key = keyIdeaOf(md);
   const html = renderMarkdown(body, { prefix: `ch-${c.id}-`, resolveDoc }, { shift: 1, subLevel: 2 });
   const n = CHAPTERS.length;
+  const next = CHAPTERS[i + 1] ? [`#comprendre/${CHAPTERS[i + 1].id}`, `Chapitre ${i + 2} · ${CHAPTERS[i + 1].short}`] : ['#comprendre/garder', 'Pour finir : le test final'];
   return `<section id="ch-${c.id}" class="pre-sec" aria-labelledby="ch-${c.id}-t">
     ${TEMPS[c.id] ? `<p class="pre-temps">${escapeHtml(TEMPS[c.id])}</p>` : ''}
-    <p class="pre-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</p>
-    <div class="pre-prog"><span>Chapitre ${i + 1} sur ${n} · environ ${readingMinutes(md)} minutes</span><i aria-hidden="true"><b style="width:${Math.round(((i + 1) / n) * 100)}%"></b></i></div>
+    <div class="cx-head"><p class="cx-where">Chapitre ${i + 1} sur ${n} · environ ${readingMinutes(md)} minutes pour la version longue</p></div>
     <h1 id="ch-${c.id}-t" class="pre-h">${escapeHtml(title || c.short)}</h1>
-    ${objectifsHTML(c.id)}
-    ${arriveHTML(c.id)}
-    ${key ? `<div class="pre-key"><p class="pre-label">À retenir</p>${renderMarkdown(key, { resolveDoc }, { subLevel: 0 })}</div>` : ''}
-    <div class="prose">${html}</div>
-    ${exerciceHTML(c.id)}
-    ${afterHTML(c.id, domains)}
+    ${exerciceHTML(c.id, {
+      key: key ? renderMarkdown(key, { resolveDoc }, { subLevel: 0 }) : '',
+      fleur: domains.length ? chapterFleur(c.id, domains) : '',
+      links: liensQuestionnaire(c.id, domains),
+      next,
+    })}
+    <details class="cx-long" id="ch-${c.id}-long"><summary><span>Le chapitre complet, version longue</span><span class="muted small">environ ${readingMinutes(md)} minutes · sources et niveaux de preuve</span></summary><div class="prose">${html}</div></details>
   </section>`;
 }
 
@@ -148,6 +163,8 @@ export function comprendreHTML(docs, resolveDoc, sub = 'intro', domains = []) {
   ${pager(cur)}
   <p class="muted small pre-foot">Ce guide relève de l’information scientifique générale et de l’aide à la décision. Il ne remplace pas une évaluation médicale, psychologique ou psychiatrique en cas de trouble mental, douleur chronique, insomnie sévère, idées suicidaires, addiction, traumatisme, violence relationnelle ou isolement majeur.</p>
   </article>
-  <aside class="rail rail-right" aria-label="Dans cette page"><p class="rail-title">Dans cette page</p><ol class="fil" id="ch-sub"></ol></aside>
+  <aside class="rail rail-right" aria-label="Dans cette page">${CHAPTERS.some((c) => c.id === cur)
+    ? `<p class="rail-title">Dans ce chapitre</p><ol class="fil" id="cx-fil" data-static="1">${cxSteps(cur).map((t, k) => `<li class="${k ? '' : 'here'}"><button type="button" data-cx-rail="${k}"><span></span><span>${escapeHtml(t)}</span></button></li>`).join('')}<li><a href="#ch-${cur}-long" data-cx-long><span></span><span>Version longue</span></a></li></ol>`
+    : '<p class="rail-title">Dans cette page</p><ol class="fil" id="ch-sub"></ol>'}</aside>
 </div>`;
 }

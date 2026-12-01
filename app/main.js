@@ -5,9 +5,11 @@ import { emptyState, normalizeState, summaries, progress, domainScore, classify 
 import { serialize, parse } from './resume.js';
 import { reportHTML, REPORT_SECTIONS } from './report.js';
 import { methodeHTML } from './methode.js';
-import { homeHTML, homeAnim } from './home.js';
+import { homeHTML, homeAnim, HOME_SECTIONS } from './home.js';
+import { camilleState } from './exemple.js';
+import { fleurSVG, petalsOf } from './fleur.js';
 import { comprendreHTML, comprendreSpy, resetComprendreSpy, comprendrePageOf } from './comprendre.js';
-import { wireFormation } from './formation.js';
+import { wireFormation, RAPPELS, cxSteps } from './formation.js';
 import { presentationHTML } from './presentation.js';
 import { artHTML, artBind } from './art.js';
 import { CHAPTERS, ANNEXES } from './content.js';
@@ -123,6 +125,7 @@ function route() {
   }
   else if (page === 'questionnaire') state.view = 'questionnaire';
   else if (page === 'plan') state.view = 'end';
+  else if (page === 'exemple') state.view = 'exemple';
   else if (page === 'art' && ART) state.view = 'art';
   else if (page === 'methode') state.view = 'methode';
   else if (page === 'lire' && ANNEXES.some((a) => a.id === sub[0])) state.view = 'lire';
@@ -150,38 +153,46 @@ function siteNav() {
     `<a href="${hash}"${cur === v ? ' aria-current="page"' : ''}>${long !== short ? `<span class="lbl-long">${long}</span><span class="lbl-short">${short}</span>` : long}</a>`).join('')}</nav>`;
 }
 
+// Parcours de Comprendre dans l'en-tête (comme la chrysalide) : une case par page, celles déjà ouvertes en sapin.
+const seenPages = new Set();
+function journeyHTML() {
+  const pages = ['intro', ...CHAPTERS.map((c) => c.id), 'garder'];
+  const cur = comprendrePageOf(state.sub[0]);
+  seenPages.add(cur);
+  const ci = CHAPTERS.findIndex((c) => c.id === cur);
+  const left = ci >= 0 ? `Chapitre ${ci + 1} sur ${CHAPTERS.length} · <span id="cx-jt">${esc(cxSteps(cur)[0])}</span>` : cur === 'intro' ? `Introduction · ${CHAPTERS.length} chapitres` : 'Pour finir · dix actions et le test final';
+  const right = ci >= 0 ? (ci < CHAPTERS.length - 1 ? `${CHAPTERS.length - 1 - ci} chapitre${CHAPTERS.length - 1 - ci > 1 ? 's' : ''} après celui-ci` : 'Dernier chapitre') : cur === 'intro' ? `${CHAPTERS.length} chapitres à parcourir` : '';
+  return `<div class="journey"><p><span>${left}</span><span>${right}</span></p><ol aria-hidden="true">${pages.map((k) => `<li class="${k === cur ? 'cur' : seenPages.has(k) ? 'seen' : ''}"></li>`).join('')}</ol></div>`;
+}
+
 function header(title, sub = '') {
-  const reading = !['screen', 'end'].includes(state.view);
+  const reading = !['screen', 'end', 'exemple'].includes(state.view);
   return `<header class="top"><div class="top-row">
-      <a class="brand" href="https://ddlab.fr" aria-label="DD Lab, accueil"><i>DD</i><span>Bonheur</span></a>
+      <a class="brand" href="#" aria-label="Bonheur, accueil"><i>DD</i><span>Bonheur</span></a>
       ${reading ? siteNav() : `<div class="top-title"><b>${esc(title)}</b>${sub ? `<span>${sub}</span>` : ''}</div>`}
       ${state.view === 'screen' ? `<button class="btn small" id="pause">${icon('pause')}<span>Pause<span class="lbl-long"> et sauvegarde</span></span></button>` : ''}
-      ${state.view === 'end' ? `<a class="btn small" href="#">${icon('left')}<span>Accueil</span></a>` : ''}
+      ${state.view === 'end' || state.view === 'exemple' ? `<a class="btn small" href="#">${icon('left')}<span>Accueil</span></a>` : ''}
     </div>
-    ${state.view === 'screen' ? progressBar() : '<div class="top-pad"></div>'}
+    ${state.view === 'screen' ? progressBar() : state.view === 'comprendre' ? journeyHTML() : '<div class="top-pad"></div>'}
   </header>`;
 }
 
 function siteFooter() {
-  return `<footer class="site"><span>Information générale, pas diagnostic. Un projet DD Lab.</span><span><a href="#comprendre">Comprendre</a> · <a href="#questionnaire">Le questionnaire</a> · <a href="#art/adulte">L’Art d’être heureux</a> · <a href="#methode">Méthode et sources</a> · Version du questionnaire ${esc(cfg.version)}</span></footer>`;
+  return `<footer class="site"><span>Information générale, pas diagnostic. Un projet <a href="https://ddlab.fr" rel="noopener">DD Lab</a>.</span><span><a href="#comprendre">Comprendre</a> · <a href="#questionnaire">Le questionnaire</a> · <a href="#art/adulte">L’Art d’être heureux</a> · <a href="#methode">Méthode et sources</a> · Version du questionnaire ${esc(cfg.version)}</span></footer>`;
 }
 
-const startLabel = () => (started() ? 'Continuer le questionnaire' : 'Commencer le questionnaire');
 /** Première partie à faire : la première incomplète (ou la première). */
 const firstOpen = () => Math.max(summaries(cfg, state.q).findIndex((d) => !d.complete && !d.skipped), 0);
 
 // ---------- Vues de lecture ----------
 function homeView() {
-  return `${header('Bonheur')}${homeHTML({ started: started(), notice: state.notice })}${siteFooter()}`;
+  return `${header('Bonheur')}${homeHTML({ cfg, started: started(), notice: state.notice })}${siteFooter()}`;
 }
 function comprendreView() {
   return `${header('Comprendre')}${comprendreHTML(DOCS, resolveDoc, state.sub[0], cfg.domains)}${siteFooter()}`;
 }
 function questionnaireView() {
-  return `${header('Le questionnaire')}${presentationHTML(cfg, { started: started() })}
-  ${state.notice ? `<div class="note">${state.notice}</div>` : ''}
-  <div class="actions home-cta" style="margin-top:8px"><a class="btn primary" href="#questionnaire/${firstOpen() + 1}">${startLabel()}</a>${started() ? '<a class="btn" href="#plan">Voir mon plan</a>' : ''}<button class="btn" id="resume">Reprendre grâce à mon fichier</button></div>
-  ${siteFooter()}`;
+  return `${header('Le questionnaire')}${presentationHTML(cfg, { started: started(), first: firstOpen(), notice: state.notice })}${siteFooter()}`;
 }
 function methodeView() {
   return `${header('Méthode et sources')}${methodeHTML(cfg)}${siteFooter()}`;
@@ -271,7 +282,7 @@ function openingView(d) {
   const whens = [...new Set(d.questions.map((_, i) => questionParts(d, i).when))];
   let body;
   if (st.skipped) {
-    body = `<div class="note gate"><p>Vous avez indiqué que ce domaine ne vous concerne pas en ce moment : il n’entre pas dans le plan.</p><div class="actions"><button class="btn primary" id="next">${state.screen === n - 1 ? 'Voir mon plan' : 'Partie suivante'}${icon('right')}</button><button class="btn small" id="unskip">Y répondre finalement</button></div></div>`;
+    body = `<div class="note gate"><p>Vous avez indiqué que ce domaine ne vous concerne pas en ce moment : il n’entre pas dans le plan.</p><div class="actions"><button class="btn primary" id="next">${state.screen === n - 1 ? 'Voir ma fleur' : 'Partie suivante'}${icon('right')}</button><button class="btn small" id="unskip">Y répondre finalement</button></div></div>`;
   } else {
     body = `<div class="actions"><button class="btn primary big" id="begin">${st.answered && !st.complete ? 'Reprendre' : st.complete ? 'Revoir mes réponses' : 'Commencer'}${icon('right')}</button>${d.optional ? '<button class="btn" id="skip-domain">Ce domaine ne me concerne pas</button>' : ''}</div>`;
   }
@@ -281,6 +292,7 @@ function openingView(d) {
     <p class="opening-focus">${esc(d.focus)}</p>
     <p class="when-big">${icon('clock')}<span>${esc(WHEN_DEFAULT)}</span></p>
     <p class="muted">${d.questions.length} questions${st.answered ? `, dont ${st.answered} déjà répondue${st.answered > 1 ? 's' : ''}` : ''}. ${whens.length > 1 ? 'Elles portent sur votre situation de ces dernières semaines, sauf quand une autre période est indiquée au-dessus de la question.' : 'Répondez selon votre situation réelle, pas selon celle que vous voudriez.'}</p>
+    ${RAPPELS[d.id] ? `<p class="step-chrys"><b>Rappel de Comprendre, <a href="#comprendre/${RAPPELS[d.id][0]}">chapitre ${CHAPTERS.findIndex((c) => c.id === RAPPELS[d.id][0]) + 1}</a>.</b> ${esc(RAPPELS[d.id][1])}</p>` : ''}
     ${d.optional ? '<p class="muted small">Cette partie est facultative : si elle ne vous concerne pas en ce moment, elle n’entre pas dans le calcul.</p>' : ''}
     ${first ? `<p class="kbd-tip"><b>Pour aller vite.</b> Touchez une réponse : la question suivante arrive d’elle-même, au même endroit. « Précédente » permet toujours de revenir.<span class="only-fine"> Sur ordinateur, les touches <kbd>1</kbd> à <kbd>5</kbd> répondent, <kbd>←</kbd> pour revenir, <kbd>→</kbd> pour passer.</span></p>` : ''}
     ${body}
@@ -304,11 +316,12 @@ function reviewView(d) {
     <p class="muted">${missing ? `${missing} question${missing > 1 ? 's' : ''} sans réponse. Vous pouvez y revenir, ou continuer : rien n’est bloquant.` : 'Toutes les questions ont une réponse.'} Touchez une ligne pour changer la réponse.</p>
     <ol class="rv-list">${d.questions.map(row).join('')}</ol>
     ${enough ? `<div class="rv-result lvl-${cls.lvl}"><p class="pre-label">Ce que donne ce domaine</p><p><b>${esc(capFirst(cls.label))}</b> · ${st.score.toFixed(1).replace('.', ',')} sur 4</p></div>` : ''}
+    <figure class="rv-fleur">${fleurSVG(petalsOf(summaries(cfg, state.q)), { center: 'Vous', title: 'Votre fleur en train de se dessiner', cls: 'fl-mini' })}<figcaption><b>Votre fleur se dessine.</b> ${summaries(cfg, state.q).filter((x) => x.score !== null).length} pétale${summaries(cfg, state.q).filter((x) => x.score !== null).length > 1 ? 's' : ''} sur ${cfg.domains.length}. Elle sera complète à la fin du questionnaire.</figcaption></figure>
     <div class="bh-help">
       <div><b>Si ce domaine ressort bas</b><p>${esc(d.primaryActions?.[0] || d.actions)}</p></div>
       <div><b>Si ce domaine est solide</b><p>${esc(d.maintain)}</p></div>
     </div>
-    <div class="actions"><button class="btn primary big" id="next">${last ? 'Voir mon plan' : 'Partie suivante'}${icon('right')}</button></div>
+    <div class="actions"><button class="btn primary big" id="next">${last ? 'Voir ma fleur' : 'Partie suivante'}${icon('right')}</button></div>
   </section>`;
 }
 
@@ -353,14 +366,14 @@ const reportFil = (id) => `<ol class="fil" id="${id}">${REPORT_SECTIONS.map(([si
 function endView() {
   const pr = progress(cfg, state.q);
   const complete = pr.done === pr.total;
-  return `${header('Votre plan', `${pr.answered} réponses sur ${pr.total}`)}
+  return `${header('Votre fleur et votre plan', `${pr.answered} réponses sur ${pr.total}`)}
   <div class="layout">
-    <aside class="rail rail-left" aria-label="Sommaire du plan"><p class="rail-title">Sommaire</p>${reportFil('rep-fil')}</aside>
+    <aside class="rail rail-left" aria-label="Sommaire du rapport"><p class="rail-title">Sommaire</p>${reportFil('rep-fil')}</aside>
     <div class="content">
       <section class="toolbar">
         <div style="display:grid;gap:8px">
-          <p class="eyebrow">Votre plan</p>
-          <h2>${complete ? 'Votre plan est prêt' : 'Votre plan, à compléter'}</h2>
+          <p class="eyebrow">Étape 3 sur 3 · Votre fleur</p>
+          <h2>${complete ? 'Votre fleur est prête' : 'Votre fleur, à compléter'}</h2>
           <p class="sub">${pr.answered} réponses sur ${pr.total}. ${complete ? 'Gardez-le, testez une à trois actions pendant 7 jours, puis réévaluez dans 2 à 4 semaines.' : 'Les résultats sont provisoires : vous pouvez revenir compléter les domaines à tout moment, le plan se met à jour.'}</p>
         </div>
         <div class="meta-form">
@@ -383,15 +396,34 @@ function endView() {
   </div>`;
 }
 
+/** Le rapport de Camille : exemple fictif, calculé par le même moteur (comme le rapport de Julie dans Papillon). */
+function exempleView() {
+  return `${header('Le rapport de Camille', 'Exemple fictif')}
+  <div class="layout">
+    <aside class="rail rail-left" aria-label="Sommaire du rapport"><p class="rail-title">Le parcours</p>${reportFil('rep-fil')}</aside>
+    <div class="content">
+      <section class="bh-exbanner">
+        <p class="pill-k">Exemple fictif</p>
+        <h2>Le rapport de Camille</h2>
+        <p>Camille, 41 ans, n’existe pas : ses réponses ont été inventées. Le rapport ci-dessous est celui que le questionnaire calcule pour elle, de la même façon qu’il le fera pour vous.</p>
+        <div class="actions"><a class="btn primary" href="#comprendre">Entrer dans Comprendre</a><a class="btn" href="#questionnaire">Faire le questionnaire</a><a class="btn ghost" href="#">${icon('left')}Retour à l’accueil</a></div>
+      </section>
+      <details class="runhead only-narrow" id="runhead"><summary><span class="rh-k" id="rh-k">Synthèse</span><span class="rh-s" id="rh-s"></span></summary>${reportFil('rep-fil-2')}</details>
+      <div id="report">${reportHTML(cfg, camilleState(cfg), { date: '', who: '' }, { example: true })}</div>
+    </div>
+    <aside class="rail rail-right" aria-label="Sur cette section"><p class="rail-title">Sur cette section</p><ol class="fil" id="sub-fil"></ol></aside>
+  </div>`;
+}
+
 // ---------- Rendu ----------
 function render() {
   const app = $('#app');
-  app.className = ['home', 'comprendre', 'screen', 'end', 'lire'].includes(state.view) ? 'wide' : '';
+  app.className = ['home', 'comprendre', 'questionnaire', 'screen', 'end', 'exemple', 'lire'].includes(state.view) ? 'wide' : '';
   lastSec = '';
   resetComprendreSpy();
-  const views = { home: homeView, comprendre: comprendreView, questionnaire: questionnaireView, methode: methodeView, art: artView, lire: lireView, screen: screenView, end: endView };
+  const views = { home: homeView, comprendre: comprendreView, questionnaire: questionnaireView, methode: methodeView, art: artView, lire: lireView, screen: screenView, end: endView, exemple: exempleView };
   app.innerHTML = (views[state.view] || homeView)();
-  document.title = { home: 'Bonheur · Guide opérationnel', comprendre: `${{ intro: 'Comprendre', garder: 'Pour finir' }[comprendrePageOf(state.sub[0])] || CHAPTERS.find((c) => c.id === state.sub[0])?.short || 'Comprendre'} · Bonheur`, questionnaire: 'Le questionnaire · Bonheur', methode: 'Méthode et sources · Bonheur', art: 'L’Art d’être heureux · Bonheur', lire: `${ANNEXES.find((a) => a.id === state.sub[0])?.title || 'Lire'} · Bonheur`, screen: `${cfg.domains[state.screen].title} · Questionnaire`, end: 'Votre plan · Bonheur' }[state.view];
+  document.title = { home: 'Bonheur · Guide opérationnel', comprendre: `${{ intro: 'Comprendre', garder: 'Pour finir' }[comprendrePageOf(state.sub[0])] || CHAPTERS.find((c) => c.id === state.sub[0])?.short || 'Comprendre'} · Bonheur`, questionnaire: 'Le questionnaire · Bonheur', methode: 'Méthode et sources · Bonheur', art: 'L’Art d’être heureux · Bonheur', lire: `${ANNEXES.find((a) => a.id === state.sub[0])?.title || 'Lire'} · Bonheur`, screen: `${cfg.domains[state.screen].title} · Questionnaire`, end: 'Votre fleur · Bonheur', exemple: 'Le rapport de Camille · Bonheur' }[state.view];
   bind();
   // Menu défilant sur téléphone : la page en cours reste visible.
   const nav = document.querySelector('.site-nav'), curLink = nav?.querySelector('[aria-current]');
@@ -434,7 +466,12 @@ function spy() {
       for (const s of subs) { if (s.getBoundingClientRect().top <= line) cur = s; else break; }
       const ci = subs.indexOf(cur);
       document.querySelectorAll('#doc-sub li').forEach((li, k) => { li.className = k < ci ? 'past' : k === ci ? 'here' : ''; });
-    } else if (state.view === 'end') {
+    } else if (state.view === 'home') {
+      const secs = HOME_SECTIONS.map(([id]) => document.getElementById(id)).filter(Boolean);
+      let ci = 0;
+      secs.forEach((s, k) => { if (s.getBoundingClientRect().top <= line) ci = k; });
+      document.querySelectorAll('#hv-fil li').forEach((li, k) => { li.className = k < ci ? 'past' : k === ci ? 'here' : ''; });
+    } else if (state.view === 'end' || state.view === 'exemple') {
       const secs = [...document.querySelectorAll('#report .rep-page')];
       let cur = secs[0];
       for (const s of secs) { if (s.getBoundingClientRect().top <= line) cur = s; else break; }
@@ -595,7 +632,13 @@ function bind() {
     document.querySelectorAll('.ans[data-a]').forEach((b) => b.addEventListener('click', () => setAnswer(state.pos, Number(b.dataset.a))));
     document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => { state.pos = Number(b.dataset.jump); show(); }));
   }
-  wireFormation();
+  wireFormation(document, (k, total) => {
+    const steps = cxSteps(state.sub[0]);
+    if ($('#cx-jt')) $('#cx-jt').textContent = steps[k] || '';
+    document.querySelectorAll('#cx-fil li').forEach((li, i) => { if (i < total) li.className = i < k ? 'past' : i === k ? 'here' : ''; });
+  });
+  document.querySelectorAll('[data-cx-rail]').forEach((b) => b.addEventListener('click', () => $('.cx')?.cxShow?.(Number(b.dataset.cxRail))));
+  $('[data-cx-long]')?.addEventListener('click', (e) => { e.preventDefault(); const det = $('.cx-long'); if (det) { det.open = true; det.scrollIntoView({ behavior: smooth() }); } });
 }
 
 // ---------- Pause et reprise par fichier ----------

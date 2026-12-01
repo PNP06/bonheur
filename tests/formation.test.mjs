@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CHAPTERS } from '../app/content.js';
-import { ACCOMP, EXERCICES, QUIZ, TEMPS, exerciceHTML, quizHTML } from '../app/formation.js';
+import { ACCOMP, EXERCICES, QUIZ, TEMPS, RAPPELS, exerciceHTML, quizHTML, cxSteps } from '../app/formation.js';
 
 const cfg = JSON.parse(readFileSync(new URL('../app/data/questionnaire.json', import.meta.url), 'utf8'));
 
@@ -14,7 +14,11 @@ test('chaque chapitre a ses objectifs, son idée de départ, son exercice et ses
     assert.ok(a.objectifs.length >= 2 && a.arrive && a.rassure && a.question, c.id);
     for (const d of a.domaines) assert.ok(cfg.domains.some((x) => x.id === d), `${c.id} → ${d}`);
     assert.ok(EXERCICES[c.id]?.sits.length >= 3, `exercice de ${c.id}`);
-    assert.match(exerciceHTML(c.id), /data-sub="À vous de jouer"/);
+    const html = exerciceHTML(c.id, { key: '<p>À retenir</p>', next: ['#comprendre/garder', 'Pour finir'] });
+    // Pas à pas comme la chrysalide : point de départ, une situation par écran, synthèse ; seul le premier écran est visible.
+    assert.equal((html.match(/class="cx-panel/g) || []).length, cxSteps(c.id).length, c.id);
+    assert.equal((html.match(/data-cx-step="\d+"(?: data-sit="\d+")? hidden/g) || []).length, cxSteps(c.id).length - 1, c.id);
+    assert.match(html, /Ce qu’il faut retenir/);
   }
   assert.ok(Object.keys(TEMPS).every((id) => CHAPTERS.some((c) => c.id === id)));
   assert.equal(CHAPTERS[0].id in TEMPS, true);
@@ -46,5 +50,13 @@ test('questionnaire : une échelle en mots, des mots clés présents dans chaque
   for (const d of cfg.domains) {
     assert.equal(d.keys.length, d.questions.length, d.id);
     d.keys.forEach((ks, i) => { for (const k of ks) assert.ok(d.questions[i].toLowerCase().includes(k.toLowerCase()), `${d.id} ${i + 1} : « ${k} »`); });
+  }
+});
+
+test('chaque partie du questionnaire rappelle un chapitre de Comprendre', () => {
+  for (const d of cfg.domains) {
+    const r = RAPPELS[d.id];
+    assert.ok(r && r[1], d.id);
+    assert.ok(CHAPTERS.some((c) => c.id === r[0]), `${d.id} → ${r[0]}`);
   }
 });

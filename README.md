@@ -15,10 +15,11 @@ Le site a la même structure que [Psytest](https://psytest.ddlab.fr) : même cha
 
 | Page | Adresse | Contenu |
 |---|---|---|
-| Accueil | `#` | La promesse, une scène animée (exemple fictif), le parcours Comprendre → questionnaire → plan, ce que le guide n’est pas. |
-| Comprendre | `#comprendre`, `#comprendre/<chapitre>`, `#comprendre/garder` | Conduit comme une formation (modèle : la chrysalide de Papillon) : une entrée (objectif, parcours en quatre temps, l’essentiel en six idées), puis un chapitre par page (`docs/01` à `docs/08`) avec objectifs, idée de départ, « À retenir », exercice « À vous de jouer », liens vers le questionnaire et « précédent / suivant ». « Pour finir » : dix actions, six erreurs et un test final. |
-| Le questionnaire | `#questionnaire` | Présentation, puis une partie par domaine (`#questionnaire/1` à `/12`) : écran d’ouverture, **une question à la fois** (réponse au toucher ou au clavier, la suivante arrive d’elle-même, mots clés soulignés, période en pastille), puis un résumé de la partie. Comme sur Papillon (papillon.ddlab.fr). |
-| Votre plan | `#plan` | Priorités, plan 7 jours, points à maintenir, scores, réponses ; imprimable en PDF. |
+| Accueil | `#` | Sur le modèle de l’accueil de Papillon : la promesse (« Le bonheur ne se poursuit pas. Il se cultive. ») et la fleur de Camille, son histoire en six temps, « Une fleur, pas une note », les trois étapes (Comprendre → questionnaire → votre fleur) avec extraits, « Et après ? ». |
+| Comprendre | `#comprendre`, `#comprendre/<chapitre>`, `#comprendre/garder` | Conduit comme une formation (modèle : la chrysalide de Papillon) : une entrée (objectif, parcours en quatre temps, l’essentiel en six idées), puis un chapitre par page (`docs/01` à `docs/08`) conduit **pas à pas** comme les chapitres de la chrysalide : point de départ, une situation à la fois (onglets, réponse commentée), synthèse (« À retenir », mini-fleur des domaines liés, chapitre suivant). Le texte complet reste en « version longue » repliée. Barre de parcours dans l’en-tête. « Pour finir » : dix actions, six erreurs et un test final. |
+| Le questionnaire | `#questionnaire` | Présentation (« Prêt(e) à voir votre fleur ? », repères chiffrés, calcul, conseils), puis une partie par domaine (`#questionnaire/1` à `/12`) : écran d’ouverture, **une question à la fois** (réponse au toucher ou au clavier, la suivante arrive d’elle-même, mots clés soulignés, période en pastille), puis un résumé de la partie. Comme sur Papillon (papillon.ddlab.fr). |
+| Votre fleur | `#plan` | « Votre fleur en une page » d’abord (la fleur, à travailler, à surveiller, ce qui vous porte, par quoi commencer, questions à emporter), puis le détail : plan 7 jours, tous les pétales, réponses ; imprimable en PDF. |
+| Exemple | `#exemple` | Le rapport de Camille, exemple fictif calculé par le même moteur. |
 | L’Art d’être heureux | `#art/adulte`, `#art/jeunesse` | Les 50 règles, par ressenti, thème ou au hasard. |
 | Méthode et sources | `#methode` | Principes, niveaux de preuve, calcul du questionnaire, documents complémentaires (`#lire/<document>`). |
 
@@ -26,6 +27,7 @@ Les anciennes adresses (`#/synthese`, `#/guide`, `#/lire/…`, `#/art-heureux/�
 
 ### Journal du questionnaire
 
+- **2026.12.01** : ajout d’un champ `ask` par domaine (« question à emporter »), affiché seulement dans le rapport. Questions, réponses, seuils et calcul inchangés.
 - **2026.11.19** : les réponses s’écrivent en mots (« Non, pas du tout », « Plutôt non », « En partie », « Plutôt oui », « Oui, tout à fait ») au lieu de « très défavorable » à « solide » ; codes 0 à 4, questions, seuils et calcul inchangés (les fichiers de reprise se relisent sans avertissement). Ajout de 1 à 3 mots clés par question (champ `keys`), soulignés à l’écran seulement.
 
 ### Organisation du code (comme Psytest)
@@ -35,10 +37,12 @@ Les anciennes adresses (`#/synthese`, `#/guide`, `#/lire/…`, `#/art-heureux/�
 | `app/index.html` | Squelette de la page |
 | `app/main.js` | Navigation, questionnaire, pause et reprise, rapport, fils d’Ariane |
 | `app/home.js`, `comprendre.js`, `presentation.js`, `methode.js`, `art.js` | Une page chacun |
+| `app/fleur.js` | La fleur (SVG pur) : un pétale par domaine, longueur = score, couleur = zone |
+| `app/exemple.js` | Camille, l’exemple fictif (réponses inventées, histoire de l’accueil) |
 | `app/formation.js` | Accompagnement de Comprendre : objectifs, idées de départ, exercices, test final (le fond reste dans `docs/`) |
 | `app/engine.js` | Calcul des scores, priorités et plan (fonctions pures, testées) |
 | `app/resume.js` | Fichier de reprise (.txt) |
-| `app/report.js` | Rapport « Votre plan » |
+| `app/report.js` | Rapport « Votre fleur » (et l’exemple `#exemple`) |
 | `app/markdown.js` | Rendu des documents `docs/*.md` |
 | `app/content.js`, `app/data/questionnaire.json` | Textes du site et questionnaire |
 | `app/style.css`, `app/home.css` | Charte et pages reprises de Psytest ; `app/bonheur.css` pour les compléments |

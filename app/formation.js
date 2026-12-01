@@ -185,42 +185,74 @@ export const QUIZ = [
   ['À quoi sert le questionnaire de ce site ?', ['À poser un diagnostic sur votre bonheur.', 'À repérer 1 à 3 domaines où agir d’abord.', 'À vous comparer à la moyenne de la population.'], 1, 'C’est une aide à l’orientation, ni un diagnostic ni une échelle validée. Il vous aide à choisir quoi tester pendant 7 jours.', 'Le questionnaire'],
 ];
 
-/** Objectifs d'un chapitre. */
-export const objectifsHTML = (id) => (ACCOMP[id] ? `<div class="pre-obj"><p class="pre-label">Ce que vous saurez faire</p><ul>${ACCOMP[id].objectifs.map((o) => `<li>${escF(o)}</li>`).join('')}</ul></div>` : '');
-/** L'idée de départ. */
-export const arriveHTML = (id) => (ACCOMP[id] ? `<div class="pre-arrive"><p class="pre-label">Vous arrivez peut-être avec</p><p>${escF(ACCOMP[id].arrive)}</p></div>` : '');
-/** Ce que le chapitre ne change pas, et les parties du questionnaire qui en parlent. */
-export function afterHTML(id, domains = []) {
-  const a = ACCOMP[id];
-  if (!a) return '';
-  const links = a.domaines.map((d) => domains.find((x) => x.id === d)).filter(Boolean);
-  return `<div class="pre-after">
-    <div><p class="pre-label">Ce que ça ne change pas</p><p>${a.rassure}</p></div>
-    ${links.length ? `<div><p class="pre-label">Dans le questionnaire</p><p>Ce chapitre éclaire ${links.map((d, i) => `${i ? (i === links.length - 1 ? ' et ' : ', ') : ''}la partie <a href="#questionnaire/${domains.indexOf(d) + 1}">${escF(d.title)}</a>`).join('')}.</p></div>` : ''}
-  </div>`;
+/** Phrase « Ce chapitre éclaire la partie … » (liens vers le questionnaire), ou '' si aucun domaine. */
+export function liensQuestionnaire(id, domains = []) {
+  const links = (ACCOMP[id]?.domaines || []).map((d) => domains.find((x) => x.id === d)).filter(Boolean);
+  return links.length ? `Ce chapitre éclaire ${links.length > 1 ? 'les pétales' : 'le pétale'} ${links.map((d, i) => `${i ? (i === links.length - 1 ? ' et ' : ', ') : ''}<a href="#questionnaire/${domains.indexOf(d) + 1}">${escF(d.title)}</a>`).join('')} : vous les retrouverez dans le questionnaire.` : '';
 }
 
-/** Bloc « À vous de jouer » d'un chapitre. La question du chapitre (« Et vous ? ») en est le dernier écran. */
-export function exerciceHTML(id) {
-  const ex = EXERCICES[id];
-  if (!ex) return '';
-  const question = ACCOMP[id]?.question;
-  return `<section class="pre-exo" data-exo="${id}" aria-label="Exercice : ${escF(ex.titre)}">
-      <h3 id="ch-${id}-exo" data-sub="À vous de jouer">À vous de jouer</h3>
-      <p class="pre-exo-t"><b>${escF(ex.titre)}.</b> ${escF(ex.intro)}</p>
-      <ol class="pre-exo-sits">${ex.sits.map((s, i) => `<li class="pre-exo-sit" data-sit="${i}">
-        <p class="pre-exo-q"><span class="pre-label">Situation ${i + 1} sur ${ex.sits.length}</span>${escF(s[0])}</p>
-        <div class="pre-exo-ans" role="group" aria-label="Réponses de la situation ${i + 1}">${s[1].map((a, j) => `<button type="button" data-ans="${j}" aria-pressed="false"><b>${lettre(j)}</b><span>${escF(a)}</span></button>`).join('')}</div>
-        <p class="pre-exo-fb" aria-live="polite" hidden></p>
-      </li>`).join('')}</ol>
-      <div class="pre-exo-fin" hidden>
-        <p><span class="pre-label">Ce qui a changé</span>${ex.fin}</p>
-        ${question ? `<p><span class="pre-label">Et vous ?</span>${escF(question)}</p><p class="pre-after-note">Rien à écrire, rien n’est enregistré.</p>` : ''}
-      </div>
-      <p class="pre-exo-note">Choisissez une réponse : l’explication s’affiche tout de suite. Rien n’est noté ni enregistré.</p>
-    </section>`;
-}
+/** Rappel de Comprendre à l'ouverture de chaque partie du questionnaire : [chapitre, phrase]. */
+export const RAPPELS = {
+  sommeil: ['determinants', 'Le sommeil fait partie des leviers les mieux démontrés sur la santé mentale.'],
+  relations: ['variables', 'Des relations proches fiables : la variable la plus transversale du classement.'],
+  activite: ['plan-action', 'Une activité facile à répéter vaut mieux qu’une séance héroïque.'],
+  sante: ['systeme', 'Une petite gêne qui dure peut peser plus qu’un choc bref.'],
+  autonomie: ['definir', 'Autonomie, compétence, relation : les trois besoins fondamentaux de la théorie de l’autodétermination.'],
+  competence: ['definir', 'Progresser dans quelque chose est l’un des trois besoins fondamentaux.'],
+  sens: ['definir', 'Le sens est une dimension du bonheur à part entière, distincte du plaisir.'],
+  finances: ['determinants', 'L’argent compte surtout jusqu’à la sécurité : il réduit d’abord le malheur.'],
+  numerique: ['neuroscience', 'Vouloir n’est pas aimer : une stimulation recherchée ne rend pas forcément satisfait.'],
+  travail: ['illusions', 'La réussite n’aide que si son coût sur le sommeil, la santé et les liens reste soutenable.'],
+  couple: ['illusions', 'Un lien compte par sa qualité ordinaire, plus que par son statut.'],
+  environnement: ['plan-action', 'Le plan d’action commence par ce qui rapporte beaucoup pour peu d’effort.'],
+};
 
+/** Étapes d'un chapitre : point de départ, une situation par écran, synthèse (comme les chapitres de la chrysalide). */
+export const cxSteps = (id) => (EXERCICES[id] ? ['Point de départ', ...EXERCICES[id].sits.map((_, i) => `Situation ${i + 1}`), 'Synthèse'] : []);
+
+/**
+ * Le chapitre pas à pas, sur le modèle des chapitres de la chrysalide de Papillon : un écran à la fois, des onglets
+ * pour circuler, l'explication tout de suite après chaque réponse, puis une synthèse qui relie le chapitre à la fleur
+ * et au questionnaire. Le texte complet du chapitre reste disponible en dessous (version longue).
+ * @param {string} id chapitre
+ * @param {{key?: string, fleur?: string, links?: string, next?: [string, string]}} x key : « À retenir » (HTML) ;
+ *   fleur : mini-fleur (SVG) ; links : parties du questionnaire (HTML) ; next : [adresse, libellé] du chapitre suivant.
+ */
+export function exerciceHTML(id, x = {}) {
+  const ex = EXERCICES[id], a = ACCOMP[id];
+  if (!ex || !a) return '';
+  const n = ex.sits.length, steps = cxSteps(id), last = steps.length - 1;
+  const go = (k, label, cls = 'btn primary') => `<button type="button" class="${cls}" data-cx-go="${k}">${label}</button>`;
+  return `<section class="cx" data-cx="${id}" aria-label="Le chapitre pas à pas">
+    <div class="cx-top"><p class="cx-count" aria-live="polite"><b data-cx-ok>0</b> situation comprise sur ${n}</p><i class="cx-bar" aria-hidden="true"><b></b></i></div>
+    <ol class="cx-tabs">${steps.map((s, k) => `<li><button type="button" data-cx-go="${k}"${k ? '' : ' aria-current="step"'}>${escF(s)}</button></li>`).join('')}</ol>
+    <div class="cx-panel" data-cx-step="0">
+      <p class="cx-k">Point de départ</p>
+      <h2 class="cx-h" tabindex="-1">${escF(ex.titre)}</h2>
+      <div class="cx-arrive"><p class="pre-label">Vous arrivez peut-être avec</p><p>${escF(a.arrive)}</p></div>
+      <div class="cx-obj"><p class="pre-label">À la fin de ce chapitre, vous saurez</p><ul>${a.objectifs.map((o) => `<li>${escF(o)}</li>`).join('')}</ul></div>
+      <p class="cx-lead">${escF(ex.intro)}</p>
+      <div class="cx-nav">${go(1, `Première situation →`)}</div>
+    </div>
+    ${ex.sits.map((s, i) => `<div class="cx-panel cx-sit" data-cx-step="${i + 1}" data-sit="${i}" hidden>
+      <p class="cx-k">Situation ${i + 1} sur ${n} · ${escF(ex.titre)}</p>
+      <p class="cx-case" tabindex="-1">${escF(s[0])}</p>
+      <div class="pre-exo-ans" role="group" aria-label="Réponses de la situation ${i + 1}">${s[1].map((t, j) => `<button type="button" data-ans="${j}" aria-pressed="false"><b>${lettre(j)}</b><span>${escF(t)}</span></button>`).join('')}</div>
+      <p class="pre-exo-fb" aria-live="polite" hidden></p>
+      <div class="cx-nav">${go(i, '← Précédent', 'btn ghost')}${go(i + 2, i + 1 < n ? 'Situation suivante →' : 'Voir la synthèse →', 'btn primary cx-next')}</div>
+    </div>`).join('')}
+    <div class="cx-panel cx-syn" data-cx-step="${last}" hidden>
+      <p class="cx-k">Synthèse · <span data-cx-sum>0 situation sur ${n}</span></p>
+      <h2 class="cx-h" tabindex="-1">Ce qu’il faut retenir</h2>
+      ${x.key ? `<div class="pre-key"><p class="pre-label">À retenir</p>${x.key}</div>` : ''}
+      <p class="cx-fin"><span class="pre-label">Ce qui a changé</span>${ex.fin}</p>
+      ${x.fleur ? `<aside class="cx-fleur">${x.fleur}<p><span class="pre-label">Dans votre fleur</span>${x.links || ''}</p></aside>` : ''}
+      <div class="cx-rassure"><p class="pre-label">Ce que cela ne remet pas en cause</p><p>${a.rassure}</p></div>
+      <details class="cx-vous"><summary>Et vous ?</summary><p>${escF(a.question)}</p><p class="muted small">Rien à écrire, rien n’est enregistré.</p></details>
+      <div class="cx-nav">${go(last - 1, '← Précédent', 'btn ghost')}${x.next ? `<a class="btn primary" href="${x.next[0]}">${escF(x.next[1])} →</a>` : ''}</div>
+    </div>
+  </section>`;
+}
 /** Le test final, une question à la fois. */
 export function quizHTML() {
   const n = QUIZ.length;
@@ -248,13 +280,35 @@ export function quizHTML() {
 }
 
 /** Branche les exercices et le test final présents dans `root` (rien n'est gardé après la visite). */
-export function wireFormation(root = document) {
-  root.querySelectorAll('.pre-exo').forEach((box) => {
-    const ex = EXERCICES[box.dataset.exo];
+/** Branche les chapitres pas à pas et le test final présents dans `root` (rien n'est gardé après la visite). */
+export function wireFormation(root = document, onStep = null) {
+  root.querySelectorAll('.cx').forEach((box) => {
+    const ex = EXERCICES[box.dataset.cx];
     if (!ex || box.dataset.wired) return;
     box.dataset.wired = '1';
-    const seen = new Set();
-    box.querySelectorAll('.pre-exo-sit').forEach((li) => {
+    const n = ex.sits.length, seen = new Set();
+    const panels = [...box.querySelectorAll('.cx-panel')], tabs = [...box.querySelectorAll('.cx-tabs button')];
+    const count = () => {
+      box.querySelector('[data-cx-ok]').textContent = String(seen.size);
+      box.querySelector('.cx-count').lastChild.textContent = ` situation${seen.size > 1 ? 's' : ''} comprise${seen.size > 1 ? 's' : ''} sur ${n}`;
+      box.querySelector('.cx-bar b').style.width = `${Math.round((100 * seen.size) / n)}%`;
+      const sum = box.querySelector('[data-cx-sum]');
+      if (sum) sum.textContent = `${seen.size} situation${seen.size > 1 ? 's' : ''} sur ${n}`;
+      tabs.forEach((t, k) => t.classList.toggle('done', seen.has(k - 1) || (k === panels.length - 1 && seen.size === n)));
+    };
+    const show = (k, focus = true) => {
+      panels.forEach((p, i) => { p.hidden = i !== k; });
+      tabs.forEach((t, i) => { if (i === k) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current'); });
+      if (focus) {
+        const top = box.getBoundingClientRect().top;
+        if (top < 0 || top > window.innerHeight * 0.5) box.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        panels[k].querySelector('.cx-h, .cx-case')?.focus({ preventScroll: true });
+      }
+      onStep?.(k, panels.length);
+      box.dispatchEvent(new CustomEvent('cxstep', { detail: k }));
+    };
+    box.addEventListener('click', (e) => { const b = e.target.closest('[data-cx-go]'); if (b && box.contains(b)) show(Number(b.dataset.cxGo)); });
+    box.querySelectorAll('.cx-sit').forEach((li) => {
       const i = Number(li.dataset.sit);
       const [, , good, why] = ex.sits[i];
       li.querySelectorAll('button[data-ans]').forEach((b) => b.addEventListener('click', () => {
@@ -269,9 +323,12 @@ export function wireFormation(root = document) {
         fb.innerHTML = `<b>${j === good ? 'Oui.' : `Pas tout à fait. La réponse la plus juste est ${lettre(good)}.`}</b> ${escF(why)}`;
         fb.hidden = false;
         seen.add(i);
-        if (seen.size === ex.sits.length) box.querySelector('.pre-exo-fin').hidden = false;
+        count();
+        li.querySelector('.cx-next')?.classList.add('ready');
       }));
     });
+    box.cxShow = show;
+    count();
   });
   wireQuiz(root);
 }

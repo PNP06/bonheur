@@ -1,9 +1,11 @@
-// Rapport du questionnaire (« Votre plan ») : même mise en page que le rapport Psytest (pages de rapport,
-// tuiles, encadré sapin, ouvertures numérotées), imprimable en PDF. Calculs dans engine.js.
+// Rapport du questionnaire, sur le modèle du rapport de Papillon : d'abord « votre fleur en une page » (la fleur, ce qui
+// pèse, ce qui tient, par quoi commencer, trois questions à emporter), puis le détail pas à pas (la semaine, les
+// priorités, ce qui vous porte, tous les pétales, vos réponses). Imprimable en PDF. Calculs dans engine.js.
 
 import { summaries, priorities, protectors, consolidations, actionPlan, progress, statusText } from './engine.js';
 import { escapeHtml } from './markdown.js';
 import { answerLabel } from './resume.js';
+import { fleurSVG, petalsOf, FLEUR_LEGENDE } from './fleur.js';
 
 const rLvl = (d) => `lvl-${d.status.lvl}`;
 const rPill = (d) => `<span class="pill ${rLvl(d)}">${escapeHtml(d.status.label)}</span>`;
@@ -11,11 +13,11 @@ const rScore = (d) => (d.score === null ? '—' : d.score.toFixed(1).replace('.'
 
 /** Sections du rapport, pour les fils d'Ariane : [id, libellé long, libellé court]. */
 export const REPORT_SECTIONS = [
-  ['resume', 'Résumé', 'Résumé'],
+  ['resume', 'Votre fleur en une page', 'Synthèse'],
   ['plan', 'À faire cette semaine', 'Plan'],
   ['priorites', 'Priorités probables', 'Priorités'],
-  ['maintenir', 'À maintenir', 'Maintenir'],
-  ['scores', 'Scores par domaine', 'Scores'],
+  ['maintenir', 'Ce qui vous porte', 'Maintenir'],
+  ['scores', 'Tous les pétales', 'Pétales'],
   ['reponses', 'Vos réponses', 'Annexe'],
 ];
 
@@ -24,24 +26,40 @@ export const REPORT_SECTIONS = [
  * @param {{answers: object, skipped: object}} state réponses
  * @param {{date: string, who: string}} meta
  */
-export function reportHTML(cfg, state, meta) {
+export function reportHTML(cfg, state, meta, opts = {}) {
   const all = summaries(cfg, state), prio = priorities(cfg, state), prot = protectors(cfg, state), cons = consolidations(cfg, state);
   const plan = actionPlan(cfg, state), p = progress(cfg, state);
-  const metaRow = (label, val) => `<div><dt>${label}</dt><dd>${val ? escapeHtml(val) : '<span class="blank">—</span>'}</dd></div>`;
   const need = `Répondez à au moins ${cfg.thresholds.minAnswers} questions dans un domaine pour faire apparaître des priorités.`;
+  const who = opts.example ? 'Camille' : meta.who;
+  const ids = new Set([...prio, ...prot].map((d) => d.id));
+  const middle = all.filter((d) => !ids.has(d.id) && !d.skipped && d.score !== null && d.answered >= cfg.thresholds.minAnswers).sort((a, b) => a.score - b.score);
+  const blank = all.filter((d) => d.skipped || d.score === null || d.answered < cfg.thresholds.minAnswers);
+  const asks = (prio.length ? prio : middle).slice(0, 3).filter((d) => d.ask);
+  const col = (k, title, sub, list, empty) => `<div class="bh-col ${k}"><p class="bh-col-k">${title}</p><p class="bh-col-s">${sub}</p>${list.length ? `<ul>${list.map((d) => `<li><a href="#${k === 'c-prio' ? `prio-${d.id}` : k === 'c-prot' ? `maint-${d.id}` : 'scores'}" data-anchor="${k === 'c-prio' ? `prio-${d.id}` : k === 'c-prot' ? `maint-${d.id}` : 'scores'}">${escapeHtml(d.title)}</a> <span>${rScore(d)}</span></li>`).join('')}</ul>` : `<p class="bh-col-none">${empty}</p>`}</div>`;
+  const petals = petalsOf(all).map((x, i) => ({ ...x, note: all[i].score === null ? '' : rScore(all[i]) }));
 
   return `<div class="report">
-  <section class="rep-page" id="resume" data-label="Résumé">
-    <p class="eyebrow">Résumé</p>
-    <h1 class="rep-title">Votre plan</h1>
-    <p class="rep-intro">Ce plan transforme vos réponses en priorités et en actions à tester. Il s’appuie sur les déterminants du bonheur documentés par la recherche, mais il ne constitue ni un diagnostic ni une évaluation clinique.</p>
-    <dl class="rep-meta">${metaRow('Date', meta.date)}${metaRow('Prénom ou initiales', meta.who)}${metaRow('Réponses', `${p.answered} sur ${p.total} · ${p.covered}/${cfg.domains.length} domaines parcourus`)}${metaRow('Version du questionnaire', cfg.version)}</dl>
-    <h2 class="section-title" id="r-prio" data-sub="Vos priorités">Vos priorités probables</h2>
-    ${prio.length ? `<div class="tiles">${prio.map((d, i) => `<a class="tile ${rLvl(d)}" href="#prio-${d.id}" data-anchor="prio-${d.id}"><span class="tile-num">${i + 1}</span><div class="tile-head"><b>${escapeHtml(d.title)}</b>${rPill(d)}</div><p>${escapeHtml(statusText(d))}</p></a>`).join('')}</div>` : `<p class="muted">${need}</p>`}
-    <div class="conclusion" id="r-semaine" data-sub="Cette semaine"><h2>À faire cette semaine</h2>
-      ${plan.length ? `<ul>${plan.map(({ domain, action }) => `<li><b>${escapeHtml(domain.title)} :</b> ${escapeHtml(action)}</li>`).join('')}</ul>` : `<p>${need}</p>`}
-      <p class="muted small">Une à trois actions suffisent. Réévaluez dans 2 à 4 semaines.</p>
+  <section class="rep-page bh-syn" id="resume" data-label="Votre fleur en une page">
+    <p class="eyebrow">Synthèse</p>
+    <h1 class="rep-title">${opts.example ? 'La fleur de Camille' : 'Votre fleur en une page'}</h1>
+    <p class="bh-status">${p.answered} réponses sur ${p.total} · ${p.covered} domaine${p.covered > 1 ? 's' : ''} sur ${cfg.domains.length} parcourus${p.answered < p.total ? ' · résultats provisoires' : ''}</p>
+    <p class="rep-intro">Chaque pétale est un domaine de votre vie. Plus il est long, plus il vous porte ; sa couleur dit par où commencer. Ce n’est ni une note ni un diagnostic : une photographie de ces dernières semaines.</p>
+    <figure class="bh-syn-fleur" id="r-fleur" data-sub="La fleur">${fleurSVG(petals, { center: who ? who.slice(0, 12) : 'Vous', title: who ? `La fleur de ${who}` : 'Votre fleur' , cls: 'fl-report' })}${FLEUR_LEGENDE}</figure>
+    <p class="muted small bh-syn-cap">Le chiffre sous chaque nom est la moyenne des réponses, sur 4. <a href="#comprendre/systeme">Pourquoi corriger le rouge d’abord : Comprendre, chapitre 6</a>.</p>
+    <div class="bh-cols" id="r-cols" data-sub="Ce qui pèse, ce qui tient">
+      ${col('c-prio', 'À travailler d’abord', 'Les pétales les plus courts, trois au plus.', prio, need)}
+      ${col('c-mid', 'À surveiller', 'Ni rouges, ni encore protecteurs.', middle, 'Aucun.')}
+      ${col('c-prot', 'Ce qui vous porte', 'À protéger, pas à optimiser.', prot, 'Pas encore de pétale protecteur complet.')}
     </div>
+    ${blank.length ? `<p class="muted small">Non pris en compte : ${blank.map((d) => escapeHtml(d.title)).join(', ')} (${blank.some((d) => d.skipped) ? 'ignoré ou ' : ''}pas assez de réponses).</p>` : ''}
+    <div class="bh-start" id="r-semaine" data-sub="Par quoi commencer"><h2>Par quoi commencer</h2>
+      ${plan.length ? `<ol>${plan.map(({ domain, action }) => `<li><b>${escapeHtml(domain.title)} (${escapeHtml(domain.status.label)})</b> ${escapeHtml(action)}</li>`).join('')}</ol>` : `<p>${need}</p>`}
+      <p class="muted small">Une à trois actions suffisent. Testez-les sept jours, puis réévaluez dans 2 à 4 semaines.</p>
+    </div>
+    ${asks.length ? `<div class="bh-asks" id="r-asks" data-sub="Trois questions à emporter"><h2>${asks.length === 1 ? 'Une question' : `${asks.length === 2 ? 'Deux' : 'Trois'} questions`} à emporter</h2>
+      ${asks.map((d) => `<p><span>Pour vous · ${escapeHtml(d.title)}</span>${escapeHtml(d.ask)}</p>`).join('')}</div>` : ''}
+    <p class="bh-syn-next"><a class="btn primary" href="#plan" data-anchor="plan">Comprendre pas à pas · ${REPORT_SECTIONS.length - 1} étapes ↓</a></p>
+    ${opts.example ? '' : `<dl class="rep-meta">${[['Date', meta.date], ['Prénom ou initiales', meta.who], ['Version du questionnaire', cfg.version]].map(([l, v]) => `<div><dt>${l}</dt><dd>${v ? escapeHtml(v) : '<span class="blank">—</span>'}</dd></div>`).join('')}</dl>`}
   </section>
 
   <section class="rep-page" id="plan" data-label="À faire cette semaine">
@@ -64,18 +82,16 @@ export function reportHTML(cfg, state, meta) {
 
   <section class="rep-page" id="maintenir" data-label="À maintenir">
     <p class="eyebrow">Points forts</p>
-    <h2>À maintenir</h2>
+    <h2>Ce qui vous porte</h2>
     ${prot.length || cons.length ? `${prot.map((d) => `<div class="domain" id="maint-${d.id}" data-sub="${escapeHtml(d.title)}"><div class="domain-head"><h3>${escapeHtml(d.title)}</h3>${rPill(d)}</div><p>${escapeHtml(d.maintain)}</p></div>`).join('')}
       ${cons.map((d) => `<div class="domain" id="cons-${d.id}" data-sub="${escapeHtml(d.title)} (à consolider)"><div class="domain-head"><h3>${escapeHtml(d.title)}</h3><span class="pill lvl-1">à consolider</span></div><p>${escapeHtml(d.maintain)}</p></div>`).join('')}`
       : '<p class="muted">Les domaines à maintenir apparaissent dès qu’un domaine complet atteint un score protecteur.</p>'}
   </section>
 
-  <section class="rep-page" id="scores" data-label="Scores par domaine">
+  <section class="rep-page" id="scores" data-label="Tous les pétales">
     <p class="eyebrow">Vue d’ensemble</p>
-    <h2>Scores par domaine</h2>
-    <div class="table-wrap"><table class="rep-table bh-scores"><thead><tr><th>Domaine</th><th>Score</th><th>Zone</th><th>Réponses</th></tr></thead><tbody>
-    ${all.map((d) => `<tr class="${rLvl(d)}"><td>${escapeHtml(d.title)}</td><td class="num"><span class="bh-score"><i style="--s:${d.score === null ? 0 : (d.score / 4).toFixed(3)}"></i></span>${rScore(d)}</td><td>${rPill(d)}</td><td class="num">${d.skipped ? 'ignoré' : `${d.answered}/${d.total}`}</td></tr>`).join('')}
-    </tbody></table></div>
+    <h2>Tous les pétales</h2>
+    <ol class="bh-petals">${all.map((d) => `<li class="${rLvl(d)}"><span class="bh-petals-t">${escapeHtml(d.title)}</span><span class="bh-score"><i style="--s:${d.score === null ? 0 : (d.score / 4).toFixed(3)}"></i></span><span class="bh-petals-v">${rScore(d)}</span>${rPill(d)}<span class="bh-petals-n">${d.skipped ? 'ignoré' : `${d.answered}/${d.total} réponses`}</span></li>`).join('')}</ol>
   </section>
 
   <section class="rep-page" id="reponses" data-label="Vos réponses">
