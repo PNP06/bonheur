@@ -145,13 +145,15 @@ function sxArgent() {
 }
 
 function sxSommeil() {
-  const rows = [['Symptômes dépressifs', .63], ['Anxiété', .51], ['Rumination', .49], ['Stress', .42]];
-  const x = (g) => 200 + g * 380;
-  return sxFig('sommeil', sxSvg('Effet de l’amélioration du sommeil sur la santé mentale : dépression 0,63, anxiété 0,51, rumination 0,49, stress 0,42, sur une échelle où 0,2 est un petit effet, 0,5 moyen et 0,8 grand.',
-    `${[[.2, 'petit'], [.5, 'moyen'], [.8, 'grand']].map(([g, l]) => `<line class="sx-guide" x1="${x(g)}" y1="30" x2="${x(g)}" y2="196"/>${sxTxt(x(g), 22, `${l} (${String(g).replace('.', ',')})`, 'sx-note', 'middle')}`).join('')}
-    ${rows.map(([l, g], i) => { const y = 40 + i * 40; return `<g class="sx-row"><title>${l} : ${String(g).replace('.', ',')}</title>${sxTxt(190, y + 18, l, 'sx-lab', 'end')}<rect class="sx-fa" x="200" y="${y}" width="${g * 380}" height="24" rx="4"/>${sxTxt(206 + g * 380, y + 18, String(g).replace('.', ','), 'sx-k')}</g>`; }).join('')}
-    ${sxTxt(200, 222, 'Taille de l’effet (g de Hedges) · 65 essais, 8 608 personnes', 'sx-note')}`, 232),
-  'Scott et ses collègues (2021). La « taille d’effet » compare les groupes qui ont amélioré leur sommeil aux autres : 0,5, c’est un effet moyen, que l’on voit à l’œil nu dans une vie. Et plus le sommeil s’améliorait, plus la santé mentale suivait.', { schematique: false });
+  // g de Hedges traduit en « sur 100 personnes qui ont mieux dormi, combien vont mieux que la moyenne du groupe témoin » (U3 de Cohen = Φ(g)).
+  const rows = [['Symptômes dépressifs', .63, 74], ['Anxiété', .51, 69], ['Rumination', .49, 69], ['Stress', .42, 66]];
+  const x = (v) => 200 + (v - 50) * 6.4;
+  return sxFig('sommeil', sxSvg('Sur 100 personnes qui ont amélioré leur sommeil, combien vont mieux que la moyenne de celles qui n’ont rien changé ? Dépression 74, anxiété 69, rumination 69, stress 66. Sans effet, ce serait 50.',
+    `${sxTxt(20, 20, 'Sur 100 personnes qui ont mieux dormi, combien vont mieux', 'sx-k')}${sxTxt(20, 38, 'que la moyenne de celles qui n’ont rien changé ?', 'sx-k')}
+    ${rows.map(([l, g, u], i) => { const y = 54 + i * 38; return `<g class="sx-row"><title>${l} : ${u} sur 100 (taille d’effet ${String(g).replace('.', ',')})</title>${sxTxt(190, y + 18, l, 'sx-lab', 'end')}<rect class="sx-track" x="${x(50)}" y="${y}" width="${x(100) - x(50)}" height="24" rx="4"/><rect class="sx-fa" x="${x(50)}" y="${y}" width="${x(u) - x(50)}" height="24" rx="4"/>${sxTxt(x(u) + 6, y + 18, `${u} sur 100`, 'sx-k')}</g>`; }).join('')}
+    <line class="sx-guide" x1="${x(50)}" y1="48" x2="${x(50)}" y2="210"/>${sxTxt(x(50), 226, '50 = aucun effet (pile ou face)', 'sx-note', 'middle')}
+    ${sxTxt(x(100), 226, '100', 'sx-note', 'end')}`, 236),
+  'Scott et ses collègues (2021), 65 essais, 8 608 personnes. Oui, ça s’améliore : sans effet, les barres s’arrêteraient à 50, la ligne pointillée ; elles vont au-delà. Pour la dépression, 74 personnes sur 100 vont mieux que la moyenne du groupe qui n’a rien changé. Et plus le sommeil s’améliorait, plus la santé mentale suivait.', { schematique: false });
 }
 
 // ——— 4. Illusions ———
@@ -218,7 +220,7 @@ function sxStoiciens() {
     ${box(216, 33, 190, 'Interprétation 1', '« il ne me respecte pas »', 'sx-noeud sx-nb')}${box(216, 159, 190, 'Interprétation 2', '« il est débordé »', 'sx-noeud sx-na')}
     <line class="sx-lien" x1="406" y1="56" x2="428" y2="56"/><line class="sx-lien" x1="406" y1="182" x2="428" y2="182"/>
     ${box(428, 33, 120, 'Colère', 'rumination', 'sx-noeud sx-nb')}${box(428, 159, 120, 'Agacement', 'qui passe', 'sx-noeud sx-na')}`, 230),
-  'Épictète (Manuel, vers 125) : « Ce qui trouble les hommes, ce ne sont pas les choses, mais les jugements qu’ils portent sur les choses. » Les thérapies cognitives (Beck, Ellis) reposent sur la même idée : agir sur l’interprétation change l’émotion.');
+  'Le réflexe 1 des stoïciens en image. Épictète (Manuel, vers 125) : « Ce qui trouble les hommes, ce ne sont pas les choses, mais les jugements qu’ils portent sur les choses. » Les thérapies cognitives (Beck, Ellis) reposent sur la même idée : agir sur l’interprétation change l’émotion.');
 }
 
 function sxSens() {
@@ -242,23 +244,27 @@ function sxExposition() {
     <path class="sx-l sx-b" d="${poly(choc)}"/><path class="sx-l sx-a" d="${poly(chro)}"/>
     ${sxTxt(sxX(.16), sxY(.86), 'Une grosse dispute, réglée le lendemain', 'sx-k sx-kb')}
     ${sxTxt(SX_R - 4, sxY(.3), 'Une tension sourde, chaque jour', 'sx-k sx-ka', 'end')}`),
-  'Risque = exposition × vulnérabilité × durée. Le corps paie l’addition de tout ce qui dure : c’est la « charge allostatique » décrite par Bruce McEwen (1998).',
+  'Risque = intensité × durée × vulnérabilité. La dispute est intense mais brève ; la tension est faible mais dure. Sa surface, la charge cumulée, est la plus grande : le corps paie l’addition de tout ce qui dure, c’est la « charge allostatique » décrite par Bruce McEwen (1998).',
   { opts: ['L’intensité', 'La charge cumulée'], note: 'Regarde la hauteur : la dispute semble bien plus grave.' });
 }
 
+// Quatre boucles fréquentes : [nom, maillons, maillon facile, ce qu'on fait sur ce maillon].
 const SX_BOUCLE = [
-  ['Stress au travail', 'Sommeil réduit', 'Irritabilité', 'Moins de sport', 'Retrait', 'Moins de soutien'],
-  ['Réveil à heure fixe', 'Plus d’énergie', 'Une marche', 'Meilleur sommeil', 'Meilleure humeur', 'Relations plus faciles'],
+  ['Le stress', ['Stress au travail', 'Nuits plus courtes', 'Irritabilité', 'Moins de sport', 'Moins d’amis', 'Moins de soutien'], 1, 'Le maillon facile : <b>les nuits</b>. On ne change pas de travail en une semaine ; on peut fixer son heure de lever. Plus d’énergie, plus de patience, et la boucle repart dans l’autre sens.'],
+  ['La solitude', ['Se sentir seul', 'Devenir méfiant', 'Décliner les invitations', 'Voir moins de monde', 'Moins de soutien'], 2, 'Le maillon facile : <b>les invitations</b>. Dire oui à une seule, ou proposer un café à une personne fiable. Un bon moment rend la suivante plus facile.'],
+  ['L’argent', ['Une dette', 'L’angoisse', 'Ne plus ouvrir le courrier', 'Frais de retard', 'Dette plus grosse'], 2, 'Le maillon facile : <b>le courrier</b>. L’ouvrir, puis appeler le créancier ou un conseiller budget. L’angoisse baisse dès qu’on sait où l’on en est.'],
+  ['La tâche repoussée', ['Repousser', 'Culpabiliser', 'Se concentrer moins', 'La tâche grossit', 'La redouter plus'], 0, 'Le maillon facile : <b>repousser</b>. Dix minutes sur la tâche, minuteur en marche, sans viser de la finir. Commencer coûte plus que continuer.'],
 ];
 function sxBoucles() {
   const cx = 280, cy = 116, n = 6;
   const pos = Array.from({ length: n }, (_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * 190, cy + Math.sin(a) * 84]; });
-  return sxFig('boucles', sxSvg('Six maillons en boucle : chacun entraîne le suivant. La boucle peut descendre ou remonter.',
+  const [, m0, f0] = SX_BOUCLE[0];
+  return sxFig('boucles', sxSvg('Une boucle de maillons : chacun entraîne le suivant, et le dernier revient au premier. Quatre exemples : le stress, la solitude, l’argent, la tâche repoussée.',
     `<ellipse class="sx-orbite" cx="${cx}" cy="${cy}" rx="190" ry="84"/>
-    ${pos.map(([x, y], i) => `<g class="sx-noeud${i === 1 ? ' sx-facile' : ''}"><rect x="${x - 70}" y="${y - 15}" width="140" height="30" rx="15"/><text class="sx-note" data-sx-m="${i}" x="${x}" y="${y + 5}" text-anchor="middle">${sxEsc(SX_BOUCLE[0][i])}</text></g>`).join('')}
+    ${pos.map(([x, y], i) => `<g class="sx-noeud${i === f0 ? ' sx-facile' : ''}" data-sx-b="${i}"${i < m0.length ? '' : ' style="display:none"'}><rect x="${x - 78}" y="${y - 15}" width="156" height="30" rx="15"/><text class="sx-note" data-sx-m="${i}" x="${x}" y="${y + 5}" text-anchor="middle">${sxEsc(m0[i] || '')}</text></g>`).join('')}
     ${sxTxt(cx, cy + 2, 'chaque maillon', 'sx-note', 'middle')}${sxTxt(cx, cy + 18, 'entraîne le suivant ↻', 'sx-note', 'middle')}`, 226),
-  'Les domaines de la vie forment des boucles. On ne les casse pas toutes d’un coup : on choisit le maillon le plus facile (encadré).',
-  { opts: ['La boucle qui s’enfonce', 'La boucle qui remonte'], note: 'Le maillon le plus facile à casser ici : <b>le sommeil</b>. On ne change pas de travail en une semaine ; on peut fixer son heure de lever.' });
+  'Quatre boucles fréquentes. On ne les casse pas d’un coup : on choisit le maillon le plus facile (encadré), celui où un geste de quinze minutes suffit.',
+  { opts: SX_BOUCLE.map((b) => b[0]), note: SX_BOUCLE[0][3] });
 }
 
 function sxSignaux() {
@@ -281,12 +287,24 @@ function sxHabitude() {
   'Lally et ses collègues (2010) ont suivi 96 personnes qui installaient une nouvelle habitude (boire un verre d’eau au déjeuner, courir avant le dîner…). Les habitudes simples s’installaient plus vite. D’où le conseil : peu d’actions, simples, répétées.', { schematique: false });
 }
 
-function sxPreuve() {
+/** La pyramide des preuves, montrée dans l'introduction des racines (plus dans une notion). */
+export function preuveHTML() {
   const n = [['Méta-analyses d’essais', 'A', 'sx-t1', 160], ['Essais randomisés', 'A–B', 'sx-t1', 250], ['Études qui suivent des personnes', 'B–C', 'sx-t2', 340], ['Avis, témoignages, mécanismes', 'C–D', 'sx-t3', 430]];
   return sxFig('preuve', sxSvg('La pyramide des preuves : en bas les avis et témoignages, puis les études d’observation, les essais randomisés, et au sommet les méta-analyses d’essais.',
     n.map(([t, lv, cls, w], i) => { const y = 20 + i * 50; return `<rect class="${cls}" x="${280 - w / 2}" y="${y}" width="${w}" height="42" rx="8"/>${sxTxt(280, y + 26, t, 'sx-k' + (cls === 'sx-t1' ? ' sx-on' : ''), 'middle')}${sxTxt(280 + w / 2 + 10, y + 26, lv, 'sx-k')}`; }).join('')
     + sxTxt(20, 240, 'Plus on monte, moins le hasard et les biais peuvent expliquer le résultat.', 'sx-note'), 250),
-  'Les lettres A, B, C du guide suivent cette pyramide. Une marche quotidienne s’appuie sur le sommet ; beaucoup de compléments à la mode, sur la base.');
+  'Les lettres A, B, C, D du guide suivent cette pyramide. Une marche quotidienne contre la déprime s’appuie sur le sommet ; beaucoup de compléments à la mode, sur la base.');
+}
+
+function sxChoisir() {
+  const idees = [['Courir 1 h chaque matin', 1], ['Méditer 30 minutes', 1], ['Nouveau régime strict', 0], ['Marcher 15 min à midi', 3], ['Écrire à un ami', 3], ['Couper les notifications', 3], ['Apprendre le piano', 0]];
+  const filtres = [['Plusieurs', 'domaines ?'], ['Moins de', '15 min ?'], ['Même un', 'mauvais jour ?']];
+  const fx = (k) => 262 + k * 84;
+  return sxFig('choisir', sxSvg('Sept idées passent trois filtres : plusieurs domaines, moins de 15 minutes, faisable même un mauvais jour. Trois passent les trois : marcher à midi, écrire à un ami, couper les notifications.',
+    `${filtres.map(([a, b], k) => `${sxTxt(fx(k), 16, a, 'sx-note', 'middle')}${sxTxt(fx(k), 32, b, 'sx-note', 'middle')}`).join('')}
+    ${idees.map(([t, ok], i) => { const y = 42 + i * 28;
+      return `${sxTxt(226, y + 15, t, ok === 3 ? 'sx-k' : 'sx-note', 'end')}${filtres.map((_, k) => `<circle class="${k < ok ? 'sx-fa' : k === ok ? 'sx-fb' : 'sx-track'}" cx="${fx(k)}" cy="${y + 10}" r="8"/>${k === ok && ok < 3 ? sxTxt(fx(k), y + 14, '×', 'sx-k sx-on', 'middle') : ''}`).join('')}${ok === 3 ? sxTxt(fx(2) + 18, y + 15, '→ on garde', 'sx-k sx-ka') : ''}`; }).join('')}`, 246),
+  'Exemple fictif : la liste de Paul. Une idée s’arrête au premier filtre qu’elle ne passe pas (croix orange). Trois passent les trois ; Paul en garde deux pour commencer, et met le reste sur une liste « plus tard ».');
 }
 
 function sxArret() {
@@ -308,34 +326,46 @@ function sxDix() {
 }
 
 const SX_RESEAU = {
-  noeuds: [['Sommeil', 100, 86], ['Régulation émotionnelle', 300, 28], ['Relations', 490, 86], ['Activité physique', 210, 170], ['Humeur', 300, 124], ['Argent', 500, 174], ['Autonomie', 440, 236], ['Stress', 100, 236], ['Sens', 380, 180]],
-  liens: [[0, 1], [1, 2], [2, 0], [3, 0], [3, 4], [0, 4], [5, 6], [6, 7], [8, 4], [7, 0], [2, 4]],
+  noeuds: [['Sommeil', 95, 70], ['Régulation émotionnelle', 290, 28], ['Relations', 480, 70], ['Humeur', 290, 128], ['Activité physique', 95, 178], ['Stress', 290, 228], ['Autonomie', 470, 176], ['Argent', 470, 230], ['Sens', 180, 222]],
+  liens: [[0, 1], [0, 3], [1, 2], [2, 3], [2, 5], [2, 0], [4, 0], [4, 3], [7, 6], [6, 5], [5, 0], [8, 4], [8, 3]],
+  // [variable choisie, note] : les flèches directes s'allument en plein, les effets par ricochet en pointillé.
+  choix: [[0, '<b>Sommeil</b> → régulation émotionnelle et humeur, directement. Par ricochet, la régulation émotionnelle apaise les relations. Trois domaines bougent.'],
+    [4, '<b>Activité physique</b> → sommeil et humeur. Par ricochet, le sommeil agit sur la régulation émotionnelle. Un geste, quatre domaines.'],
+    [2, '<b>Relations fiables</b> → humeur, sommeil et stress (le soutien amortit). Par ricochet, moins de stress aide encore le sommeil. C’est le carrefour le plus large : la première des dix variables.'],
+    [7, '<b>Argent</b> → autonomie, qui allège le stress, qui pèse sur le sommeil. Une chaîne plus longue : l’effet est réel surtout quand l’argent manque.']],
 };
 function sxInteractions() {
-  const { noeuds, liens } = SX_RESEAU;
-  return sxFig('interactions', sxSvg('Réseau des variables : le sommeil influence la régulation émotionnelle, les relations et l’humeur ; l’activité physique influence le sommeil et l’humeur ; l’argent donne de l’autonomie, qui allège le stress.',
+  const { noeuds, liens, choix } = SX_RESEAU;
+  return sxFig('interactions', sxSvg('Réseau des variables. Le sommeil agit sur la régulation émotionnelle et l’humeur ; l’activité physique sur le sommeil et l’humeur ; les relations sur l’humeur, le sommeil et le stress ; l’argent sur l’autonomie, qui allège le stress ; le stress pèse sur le sommeil ; le sens donne l’élan de bouger.',
     `<defs><marker id="sx-pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="sx-pointe"/></marker></defs>
     ${liens.map(([a, b]) => { const [ta, x1, y1] = noeuds[a], [tb, x2, y2] = noeuds[b], dx = x2 - x1, dy = y2 - y1;
       // On part du bord de la pastille de départ et on s'arrête au bord de celle d'arrivée.
       const bord = (t) => { const hw = t.length * 3.6 + 16, hh = 18; return Math.min(hw / Math.abs(dx || 1e-9), hh / Math.abs(dy || 1e-9)); };
       const k1 = bord(ta), k2 = bord(tb);
-      return `<line class="sx-arc" data-sx-de="${a}" marker-end="url(#sx-pointe)" x1="${(x1 + dx * k1).toFixed(1)}" y1="${(y1 + dy * k1).toFixed(1)}" x2="${(x2 - dx * k2).toFixed(1)}" y2="${(y2 - dy * k2).toFixed(1)}"/>`; }).join('')}
+      return `<line class="sx-arc" data-sx-de="${a}" data-sx-vers="${b}" marker-end="url(#sx-pointe)" x1="${(x1 + dx * k1).toFixed(1)}" y1="${(y1 + dy * k1).toFixed(1)}" x2="${(x2 - dx * k2).toFixed(1)}" y2="${(y2 - dy * k2).toFixed(1)}"/>`; }).join('')}
     ${noeuds.map(([t, x, y], i) => `<g class="sx-noeud" data-sx-n="${i}"><rect x="${x - t.length * 3.6 - 12}" y="${y - 14}" width="${t.length * 7.2 + 24}" height="28" rx="14"/>${sxTxt(x, y + 5, t, 'sx-note', 'middle')}</g>`).join('')}`, 256),
-  'Les flèches viennent du chapitre 8. Choisis une variable : ses flèches s’allument. Le sommeil en a le plus ; c’est pour cela qu’il revient si souvent comme premier levier.',
-  { opts: ['Sommeil', 'Activité physique', 'Argent'], note: '<b>Sommeil</b> → régulation émotionnelle, humeur, relations : trois domaines d’un coup.' });
+  'Choisis une variable : ses effets directs s’allument en trait plein, ses effets par ricochet en pointillé. Les flèches résument le chapitre 8 et les études citées ; elles ne mesurent pas la force de chaque effet.',
+  { opts: choix.map(([n]) => noeuds[n][0]), note: choix[0][1], cles: [['c', 'Effet direct'], ['b', 'Effet par ricochet']] });
 }
 
-const SX_PROFILS = [['Isolement', 'Des relations fiables'], ['Sédentarité, humeur basse', 'L’activité physique'], ['Stress matériel', 'La sécurité financière'], ['Travail subi', 'L’autonomie'], ['Vide, « à quoi bon »', 'Le sens et la contribution']];
+const SX_PROFILS = [
+  ['Isolement', 'Des relations fiables', 'Proposer un café à une personne fiable cette semaine.'],
+  ['Sédentarité, humeur basse', 'L’activité physique', 'Marcher dix minutes dehors, quatre jours cette semaine.'],
+  ['Stress matériel', 'La sécurité financière', 'Lister les dépenses du mois et prendre rendez-vous avec un conseiller budget.'],
+  ['Travail subi', 'L’autonomie', 'Repérer une marge négociable (une plage horaire, une priorité) et la demander.'],
+  ['Rumination, conflits', 'La régulation émotionnelle', 'À la prochaine contrariété, écrire le fait, puis deux lectures possibles.'],
+  ['Vide, « à quoi bon »', 'Le sens et la contribution', 'Donner une heure à quelqu’un ou à une cause, cette semaine.'],
+];
 function sxProfil() {
   return `<figure class="sx sx-html" data-sx="profil"><div class="sx-opts" role="group" aria-label="Choisir un profil">${SX_PROFILS.map(([p], i) => `<button type="button" class="sx-opt" data-sx-opt="${i}" aria-pressed="${i ? 'false' : 'true'}">${sxEsc(p)}</button>`).join('')}</div>
-    <p class="sx-verdict" role="status"><span class="pre-label">La variable à améliorer d’abord</span><b>${sxEsc(SX_PROFILS[0][1])}</b></p>
-    <figcaption>La table du chapitre 8 : un profil, une variable. Choisis un profil.</figcaption></figure>`;
+    <p class="sx-verdict" role="status"><span class="pre-label">La variable à améliorer d’abord</span><b>${sxEsc(SX_PROFILS[0][1])}</b><span class="sx-geste"><span class="pre-label">Un premier geste</span>${sxEsc(SX_PROFILS[0][2])}</span></p>
+    <figcaption>La table du chapitre 8 : un profil, une variable, un premier geste. Choisis le profil qui te ressemble.</figcaption></figure>`;
 }
 
 const SX_FIGS = { plaisir: sxPlaisir, curseurs: sxCurseurs, tableau: sxTableau, vouloir: sxVouloir, serotonine: sxSerotonine, plasticite: sxPlasticite,
   liens: sxLiens, argent: sxArgent, sommeil: sxSommeil, adaptation: sxAdaptation, comparaison: sxComparaison, controle: sxControle,
   epicure: sxEpicure, stoiciens: sxStoiciens, sens: sxSens, exposition: sxExposition, boucles: sxBoucles, signaux: sxSignaux,
-  habitude: sxHabitude, preuve: sxPreuve, arret: sxArret, dix: sxDix, interactions: sxInteractions, profil: sxProfil };
+  habitude: sxHabitude, choisir: sxChoisir, arret: sxArret, dix: sxDix, interactions: sxInteractions, profil: sxProfil };
 
 export const SCHEMAS = Object.keys(SX_FIGS);
 export function schemaHTML(id) { return SX_FIGS[id] ? SX_FIGS[id]() : ''; }
@@ -351,10 +381,29 @@ const SX_ACTIONS = {
   comparaison: () => '',
   sens: (f, i) => ['Les quatre piliers tiennent : le sens peut porter l’effort.', 'Sans sommeil, le toit penche : le même projet, porteur hier, devient écrasant. Le sens ne remplace pas les conditions de base.'][i],
   exposition: (f, i) => ['Regarde la hauteur : la dispute semble bien plus grave.', 'Regarde maintenant la surface : la tension de chaque jour pèse <b>bien plus lourd</b> au total. C’est ce qui use le sommeil et l’humeur.'][i],
-  boucles: (f, i) => { f.querySelectorAll('[data-sx-m]').forEach((t) => { t.textContent = SX_BOUCLE[i][Number(t.dataset.sxM)]; }); return ['Le maillon le plus facile à casser ici : <b>le sommeil</b>. On ne change pas de travail en une semaine ; on peut fixer son heure de lever.', 'La même boucle, dans l’autre sens. Elle démarre souvent par un geste minuscule : <b>se lever à la même heure</b>.'][i]; },
-  interactions: (f, i) => { const n = [0, 3, 5][i]; f.querySelectorAll('[data-sx-de]').forEach((a) => a.classList.toggle('on', Number(a.dataset.sxDe) === n)); f.querySelectorAll('[data-sx-n]').forEach((g) => g.classList.toggle('on', Number(g.dataset.sxN) === n));
-    return ['<b>Sommeil</b> → régulation émotionnelle, humeur, relations : trois domaines d’un coup.', '<b>Activité physique</b> → sommeil et humeur : deux domaines, et le sommeil entraîne les autres.', '<b>Argent</b> → autonomie, qui allège le stress : surtout quand l’argent manque.'][i]; },
-  profil: (f, i) => { f.querySelector('.sx-verdict b').textContent = SX_PROFILS[i][1]; return null; },
+  boucles: (f, i) => {
+    const [, m, fac, note] = SX_BOUCLE[i], n = m.length, cx = 280, cy = 116;
+    f.querySelectorAll('[data-sx-b]').forEach((g) => {
+      const k = Number(g.dataset.sxB), a = -Math.PI / 2 + k * 2 * Math.PI / n, x = cx + Math.cos(a) * 190, y = cy + Math.sin(a) * 84;
+      g.style.display = k >= n ? 'none' : ''; g.classList.toggle('sx-facile', k === fac);
+      g.querySelector('rect').setAttribute('x', (x - 78).toFixed(1)); g.querySelector('rect').setAttribute('y', (y - 15).toFixed(1));
+      const t = g.querySelector('text'); t.setAttribute('x', x.toFixed(1)); t.setAttribute('y', (y + 5).toFixed(1)); t.textContent = m[k] || '';
+    });
+    return note;
+  },
+  interactions: (f, i) => {
+    const [n, note] = SX_RESEAU.choix[i];
+    const direct = new Set(SX_RESEAU.liens.filter(([a]) => a === n).map(([, b]) => b));
+    f.querySelectorAll('[data-sx-de]').forEach((l) => {
+      const a = Number(l.dataset.sxDe), b = Number(l.dataset.sxVers);
+      l.classList.toggle('on', a === n);
+      l.classList.toggle('on2', a !== n && direct.has(a) && b !== n && !direct.has(b));
+    });
+    const ricochet = new Set(SX_RESEAU.liens.filter(([a, b]) => direct.has(a) && b !== n && !direct.has(b)).map(([, b]) => b));
+    f.querySelectorAll('[data-sx-n]').forEach((g) => { const k = Number(g.dataset.sxN); g.classList.toggle('on', k === n || direct.has(k)); g.classList.toggle('on2', ricochet.has(k)); });
+    return note;
+  },
+  profil: (f, i) => { f.querySelector('.sx-verdict b').textContent = SX_PROFILS[i][1]; f.querySelector('.sx-geste').lastChild.textContent = SX_PROFILS[i][2]; return null; },
 };
 
 export function wireSchemas(root = document) {

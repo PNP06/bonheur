@@ -8,6 +8,7 @@
 import { CHAPTERS, ESSENTIEL, SUMMARY_ACTIONS, SUMMARY_ERRORS } from './content.js';
 import { escapeHtml, renderMarkdown, splitTitle, keyIdeaOf } from './markdown.js';
 import { OBJECTIF_GENERAL, TEMPS, exerciceHTML, quizHTML, cxSteps, liensQuestionnaire } from './formation.js';
+import { preuveHTML } from './schemas.js';
 import { PIECES, fleurEtape } from './exemple.js';
 import { chapitreFini, chapitresRestants, comprendreFini, diplomeActuel, diplomeOuvert } from './parcours.js';
 
@@ -91,8 +92,18 @@ function introHTML(docs) {
       <li><b>Point de départ</b><span>L’idée avec laquelle on arrive souvent, et ce que tu sauras faire à la fin.</span></li>
       <li><b>Trois notions, enseignées puis appliquées</b><span>Pour chacune : l’idée reçue de départ, ce qu’il faut savoir, un exemple concret, puis une situation où l’appliquer. En cas d’erreur, l’explication s’affiche et un autre exemple te permet de t’entraîner.</span></li>
       <li><b>La synthèse</b><span>Ce qu’il faut retenir, et la pièce que le chapitre ajoute à ta fleur.</span></li>
-      <li><b>La version longue</b><span>Le texte complet, ses tableaux et ses sources, replié : à ouvrir si tu veux aller plus loin.</span></li>
+      <li><b>La version longue</b><span>Sous le pas à pas, le texte complet, ses tableaux et ses sources, pour aller plus loin. Tu peux le replier.</span></li>
     </ol>
+    <h2 id="ch-intro-preuve" data-sub="Les niveaux de preuve">Lire les niveaux de preuve : A, B, C, D</h2>
+    <p>Dans chaque notion, « Ce que montrent les études » donne l’auteur, l’année, le résultat, et une lettre : le <b>niveau de preuve</b>. Il dit <b>à quel point on peut être sûr</b> que l’effet est réel, pas s’il est grand.</p>
+    <div class="bh-niveaux">
+      <div class="bh-niv"><span class="niv" aria-hidden="true">A</span><p><strong>Niveau A · Très solide.</strong> Plusieurs essais où l’on a tiré au sort qui reçoit l’action et qui ne la reçoit pas, réunis dans une méta-analyse. Le hasard et les biais n’expliquent pas le résultat.</p></div>
+      <div class="bh-niv"><span class="niv" aria-hidden="true">B</span><p><strong>Niveau B · Solide.</strong> Des études qui suivent beaucoup de personnes pendant des années, ou des essais moins nombreux. Le lien est net ; le sens de la cause est probable, pas certain.</p></div>
+      <div class="bh-niv"><span class="niv" aria-hidden="true">C</span><p><strong>Niveau C · À confirmer.</strong> Un lien observé, mais on ne sait pas bien qui entraîne quoi, ou les résultats varient d’une étude à l’autre. Une piste à tester avec prudence.</p></div>
+      <div class="bh-niv"><span class="niv" aria-hidden="true">D</span><p><strong>Niveau D · Hypothèse.</strong> Un mécanisme plausible, des premiers résultats, des études sur l’animal. Intéressant, pas encore utilisable seul.</p></div>
+    </div>
+    <p class="muted small">Deux lettres (par exemple A-B) : le niveau se situe entre les deux, selon les études. Un témoignage, même enthousiaste, n’a pas de lettre : il dit qu’une personne va mieux, pas pourquoi.</p>
+    ${preuveHTML()}
     <p class="pre-entree-fil">Tu entres avec une idée du bonheur. <b>Tu sors avec de quoi lire une fleur.</b> À chaque chapitre, une pièce de ta fleur se met en place : les pétales, le cœur, leur longueur, leur contour, ce qui te porte, les couleurs, le plan, les liens.</p>
     <figure class="cx-intro-fleur">${fleurEtape(PIECES.length, cfgOf())}<figcaption>La fleur complète, telle que tu sauras la lire à la fin (ici, celle de Camille, un exemple fictif).</figcaption></figure>
     <ul class="pre-contrat">
@@ -100,7 +111,7 @@ function introHTML(docs) {
       <li><b>Un chapitre est terminé</b> quand ses trois notions sont appliquées. On peut se tromper : l’explication s’affiche, et un autre exemple permet de réessayer.</li>
       <li>À la fin, <b>dix actions à garder</b> et un <b>test final</b>, qui te donne <b>ton diplôme</b> : c’est lui qui <b>ouvre le test</b>. On répond mieux, et surtout on lit mieux sa fleur, après avoir compris ce qu’elle montre.</li>
       <li><b>À ton rythme.</b> Ta progression reste dans ce navigateur, rien n’est envoyé. « Enregistrer ma progression » télécharge un petit fichier pour reprendre ailleurs.</li>
-      <li><b>Un niveau de preuve</b> (A à D) dans chaque version longue, pour distinguer le solide du discuté.</li>
+      <li><b>Un niveau de preuve</b> (A à D, expliqué ci-dessus) pour chaque étude citée, pour distinguer le solide du discuté.</li>
     </ul>
     ${etatHTML()}
     <section class="pre-ess" aria-labelledby="ch-intro-ess">
@@ -145,7 +156,7 @@ function chapterHTML(docs, resolveDoc, domains, id) {
       next,
       done: chapitreFini(c.id),
     })}
-    <details class="cx-long" id="ch-${c.id}-long"><summary><span>Le chapitre complet, version longue</span><span class="muted small">environ ${readingMinutes(md)} minutes · sources et niveaux de preuve</span></summary><div class="prose">${html}</div></details>
+    <details class="cx-long" id="ch-${c.id}-long" open><summary><span>Le chapitre complet, version longue</span><span class="muted small">environ ${readingMinutes(md)} minutes · sources et niveaux de preuve</span></summary><div class="prose">${html}</div></details>
   </section>`;
 }
 
