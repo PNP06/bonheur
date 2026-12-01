@@ -17,8 +17,11 @@ export function fingerprint(cfg) {
 
 export const answerLabel = (cfg, v) => (Number.isInteger(v) ? `${v} · ${cfg.scale[v].label}` : '(pas encore répondu)');
 
-/** Contenu du fichier .txt. state = { answers, skipped }, screen = partie en cours. */
-export function serialize(cfg, state, screen = 0, now = new Date()) {
+/**
+ * Contenu du fichier .txt. state = { answers, skipped }, screen = partie en cours,
+ * parcours = où l'on en est dans Comprendre (app/parcours.js, parcoursCode : un chiffre par chapitre, « q » si test fini).
+ */
+export function serialize(cfg, state, screen = 0, now = new Date(), parcours = '') {
   const lines = [
     'GUIDE OPÉRATIONNEL DU BONHEUR - Fichier de reprise du questionnaire',
     '',
@@ -28,6 +31,11 @@ export function serialize(cfg, state, screen = 0, now = new Date()) {
     'Pour reprendre : ouvrez bonheur.ddlab.fr, page « Le questionnaire », puis « Reprendre grâce à mon fichier ».',
     '',
   ];
+  if (parcours) {
+    const [ch, dip] = parcours.split(':'), bits = ch.replace('q', '');
+    const faits = [...bits].filter((x) => x === '1').length;
+    lines.push(`Comprendre : ${faits} chapitre${faits > 1 ? 's' : ''} terminé${faits > 1 ? 's' : ''} sur ${bits.length}${ch.endsWith('q') ? ', test final terminé' : ''}${dip ? ', diplôme obtenu' : ''}`, '');
+  }
   let answered = 0;
   for (const d of cfg.domains) {
     lines.push(`== ${d.title}${state.skipped[d.id] ? ' (ignoré)' : ''} ==`);
@@ -43,11 +51,11 @@ export function serialize(cfg, state, screen = 0, now = new Date()) {
     const v = state.answers[d.id]?.[i];
     return Number.isInteger(v) ? String(v) : '.';
   }).join('')).join('-');
-  lines.push(R_BEGIN, `v=1;cfg=${cfg.version};fp=${fingerprint(cfg)};ecran=${screen}`, `r=${codes}`, R_END, '');
+  lines.push(R_BEGIN, `v=1;cfg=${cfg.version};fp=${fingerprint(cfg)};ecran=${screen}${parcours ? `;c=${parcours}` : ''}`, `r=${codes}`, R_END, '');
   return lines.join('\r\n');
 }
 
-/** Relit un fichier de reprise : { state, screen, warnings }, ou une erreur compréhensible. */
+/** Relit un fichier de reprise : { state, screen, warnings, parcours }, ou une erreur compréhensible. */
 export function parse(cfg, text) {
   const start = text.indexOf(R_BEGIN), end = text.indexOf(R_END);
   if (start < 0 || end < start) throw new Error('Ce fichier ne ressemble pas à un fichier de reprise du questionnaire (bloc technique introuvable).');
@@ -68,5 +76,6 @@ export function parse(cfg, text) {
     raw.answers[d.id] = [...p.replace(/^x/, '')].map((c) => (c === '.' ? null : Number(c)));
   });
   const screen = Math.min(Math.max(0, parseInt(meta.ecran, 10) || 0), cfg.domains.length - 1);
-  return { state: normalizeState(cfg, raw), screen, warnings };
+  const parcours = /^[01]*q?(:\d{4}-\d{2}-\d{2}\.\d{0,2}\.[0-9A-Z]{4})?$/.test(meta.c || '') ? (meta.c || '') : '';
+  return { state: normalizeState(cfg, raw), screen, warnings, parcours };
 }

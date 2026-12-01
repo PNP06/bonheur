@@ -45,6 +45,7 @@
         "Couper les notifications et les écrans les plus stimulants 45 minutes avant le coucher."
       ],
       "maintain": "Conserver les mêmes repères de réveil, lumière du matin et routine du soir pendant les semaines chargées.",
+      "ask": "Qu’est-ce qui, le soir, repousse mon coucher : un écran, une tâche, une rumination ?",
       "questions": [
         "Sur les 7 derniers jours, vos nuits vous ont-elles réellement permis de récupérer ?",
         "Votre heure de réveil est-elle restée stable, même les jours sans contrainte ?",
@@ -85,6 +86,7 @@
         "Demander ou proposer une aide simple plutôt que rester dans un échange superficiel."
       ],
       "maintain": "Préserver la régularité des contacts et éviter de sacrifier les liens fiables lors des périodes de charge.",
+      "ask": "Avec qui ai-je eu un vrai échange cette semaine, et avec qui aimerais-je en avoir un ?",
       "questions": [
         "Avez-vous au moins deux personnes avec qui parler franchement sans devoir jouer un rôle ?",
         "Cette semaine, avez-vous eu au moins deux échanges qui vous ont réellement relié à quelqu’un ?",
@@ -125,6 +127,7 @@
         "Ajouter une courte séance de renforcement ou mobilité, adaptée à votre état physique."
       ],
       "maintain": "Garder une dose minimale de mouvement même quand la motivation baisse : marche courte, mobilité ou trajet actif.",
+      "ask": "Quel mouvement facile pourrais-je répéter quatre jours cette semaine ?",
       "questions": [
         "Sur les 7 derniers jours, avez-vous bougé au moins 20 minutes lors de 4 journées ou plus ?",
         "Votre volume d’activité se rapproche-t-il de 150 minutes modérées par semaine ?",
@@ -164,6 +167,7 @@
         "Réduire une compensation qui dégrade sommeil, santé ou relations."
       ],
       "maintain": "Conserver les soins, pauses et limites qui évitent que la fatigue ou la douleur ne redeviennent centrales.",
+      "ask": "Quelle fatigue ou quel symptôme je laisse traîner sans en parler à un médecin ?",
       "questions": [
         "Les douleurs, symptômes ou difficultés persistantes sont-ils pris au sérieux et suivis de manière adaptée ?",
         "Votre fatigue vous laisse-t-elle assez de marge pour vos obligations ordinaires ?",
@@ -204,6 +208,7 @@
         "Bloquer un créneau hebdomadaire qui dépend vraiment de votre choix."
       ],
       "maintain": "Protéger les marges de choix déjà acquises et éviter de les remplir automatiquement par de nouvelles obligations.",
+      "ask": "Sur quoi ai-je réellement le choix cette semaine, même en petit ?",
       "questions": [
         "Dans une semaine ordinaire, avez-vous une vraie marge de décision sur votre temps ou vos priorités ?",
         "Votre agenda contient-il des choix volontaires, pas seulement des réponses aux demandes des autres ?",
@@ -241,6 +246,7 @@
         "Travailler une compétence en deux blocs courts plutôt qu’attendre une grande session parfaite."
       ],
       "maintain": "Garder des objectifs mesurables et éviter que l’exigence de progrès ne devienne perfectionnisme.",
+      "ask": "Dans quoi ai-je progressé récemment, et qu’est-ce que j’aimerais apprendre ?",
       "questions": [
         "Cette semaine, avez-vous amélioré quelque chose de concret, même petit ?",
         "Vos objectifs de progression sont-ils assez précis pour savoir si vous avancez ?",
@@ -278,6 +284,7 @@
         "Supprimer ou réduire un engagement qui consomme de l’énergie sans cohérence avec vos priorités."
       ],
       "maintain": "Garder le sens relié à des actions concrètes, sans transformer la contribution en sacrifice chronique.",
+      "ask": "Qu’ai-je fait cette semaine qui comptait vraiment, pour moi ou pour quelqu’un ?",
       "questions": [
         "Pouvez-vous expliquer simplement pourquoi vos efforts actuels valent quelque chose pour vous ?",
         "Votre semaine contient-elle au moins une action alignée avec vos valeurs plutôt qu’avec l’inertie ?",
@@ -316,6 +323,7 @@
         "Définir la prochaine étape sur une dette coûteuse ou une épargne de sécurité."
       ],
       "maintain": "Conserver la clarté budgétaire et éviter que les achats de compensation ne grignotent la sécurité acquise.",
+      "ask": "Quelle dépense ou quelle dette me pèse le plus, et quelle première étape est possible ?",
       "questions": [
         "Connaissez-vous clairement vos charges fixes, dettes, revenus et marge mensuelle ?",
         "Votre logement, votre alimentation et vos soins de base sont-ils suffisamment sécurisés ?",
@@ -356,6 +364,7 @@
         "Retirer ou masquer trois sources de comparaison sociale inutile."
       ],
       "maintain": "Maintenir des plages sans interruption et réauditer régulièrement les sources de comparaison.",
+      "ask": "Quelle application me prend le plus d’attention sans rien m’apporter ?",
       "questions": [
         "Vos notifications sont-elles limitées aux personnes et obligations réellement utiles ?",
         "Votre usage des réseaux sociaux vous relie-t-il plus qu’il ne vous compare ?",
@@ -397,6 +406,7 @@
         "Négocier une petite marge d’autonomie ou supprimer une tâche à faible valeur."
       ],
       "maintain": "Préserver les marges d’autonomie, les temps de récupération et les limites qui rendent le travail soutenable.",
+      "ask": "Quand ai-je vraiment récupéré après le travail cette semaine ?",
       "questions": [
         "Votre charge de travail reste-t-elle compatible avec votre sommeil et votre santé ?",
         "Avez-vous une marge d’autonomie suffisante sur vos priorités, méthodes ou horaires ?",
@@ -437,6 +447,7 @@
         "Protéger une limite liée au sommeil, à la santé, à l’autonomie ou à la sécurité relationnelle."
       ],
       "maintain": "Préserver les rituels de coopération, de réparation après conflit et de respect des limites.",
+      "ask": "Quand avons-nous passé un moment à deux qui n’était pas de l’organisation ?",
       "questions": [
         "La relation est-elle globalement sûre, respectueuse et coopérative ?",
         "Après un conflit, arrivez-vous à réparer plutôt qu’à accumuler rancœur ou évitement ?",
@@ -476,6 +487,7 @@
         "Réduire une source de bruit, désordre ou interruption qui fatigue inutilement."
       ],
       "maintain": "Conserver les aménagements qui rendent les bons comportements faciles sans demander de motivation.",
+      "ask": "Où et quand ai-je passé du temps dehors, ou dans un lieu qui me repose ?",
       "questions": [
         "Votre environnement quotidien facilite-t-il sommeil, concentration et récupération ?",
         "Avez-vous accès à la lumière, à la nature ou à un espace de marche plusieurs fois par semaine ?",
