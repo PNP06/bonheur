@@ -720,3 +720,98 @@ dialog.start-dialog { max-width: min(600px, calc(100vw - 24px)); max-height: cal
 .bh-preuves span { font-size: 14.5px; line-height: 1.4; opacity: .92; }
 @media (max-width: 720px) { .bh-preuves { grid-template-columns: 1fr; } }
 .pre-racines { margin: 6px 0 0; font-size: 17px; font-style: italic; color: var(--muted); }
+
+/* Schémas et courbes de Comprendre (app/schemas.js). Deux séries au plus : --brand (ce qui se passe) et --hot (ce qu'on imagine, ce qui coûte). */
+.sx { margin: 0; padding: 14px 14px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); }
+.sx { min-width: 0; }
+.sx-art { overflow: hidden; min-width: 0; }
+.sx-svg { display: block; width: 100%; height: auto; color: var(--fg); font-family: var(--font); }
+.sx figcaption { margin-top: 8px; font-size: 14.5px; color: var(--muted); line-height: 1.5; }
+.sx-tag { display: inline-block; margin-left: 4px; padding: 0 8px; border-radius: 999px; background: var(--bg-sunk); font-size: 12px; }
+.sx-dyn { margin: 8px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); font-size: 15.5px; }
+.sx-opts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.sx-opt { font: 600 14px var(--font); padding: 7px 12px; min-height: 36px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--fg); cursor: pointer; }
+.sx-opt[aria-pressed="true"] { background: var(--sel-bg); color: var(--sel-fg); border-color: var(--sel-bg); }
+.sx-opt:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
+.sx-axe line { stroke: var(--line-strong); stroke-width: 1.5; }
+.sx-lab { fill: var(--muted); font-size: 13px; }
+.sx-vert { writing-mode: initial; }
+.sx-note { fill: var(--muted); font-size: 12.5px; }
+.sx-k { fill: var(--fg); font: 600 13.5px var(--font); }
+.sx-ka { fill: var(--brand); } .sx-kb { fill: var(--hot-ink); }
+.sx-on { fill: var(--on-accent); }
+.sx-l { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: d .5s var(--ease); }
+.sx-a { stroke: var(--brand); } .sx-b { stroke: var(--hot); }
+.sx-tir { stroke-dasharray: 7 6; }
+.sx-base { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.sx-guide { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 4 4; }
+.sx-gap { fill: var(--hot); opacity: .14; stroke: none; }
+.sx-track { fill: var(--bg-sunk); }
+.sx-fa { fill: var(--brand); } .sx-fb { fill: var(--hot); } .sx-fn { fill: var(--muted); opacity: .55; }
+.sx-aire { stroke: none; } .sx-aa { fill: var(--brand); opacity: .22; } .sx-ab { fill: var(--hot); opacity: .22; }
+.sx-croix { stroke: var(--hot); stroke-width: 3; stroke-linecap: round; opacity: .8; }
+.sx-lien, .sx-arc { stroke: var(--line-strong); stroke-width: 1.5; fill: none; }
+.sx-arc { transition: stroke .2s, stroke-width .2s; }
+.sx-arc.on { stroke: var(--hot); stroke-width: 3; }
+.sx-pointe { fill: var(--line-strong); }
+.sx-noeud rect { fill: var(--card); stroke: var(--line-strong); stroke-width: 1.2; }
+.sx-noeud.on rect, .sx-facile rect { stroke: var(--hot); stroke-width: 2.5; }
+.sx-na rect { stroke: var(--brand); stroke-width: 2; } .sx-nb rect { stroke: var(--hot); stroke-width: 2; }
+.sx-centre { fill: var(--brand); }
+.sx-orbite { fill: none; stroke: var(--line-strong); stroke-dasharray: 5 5; }
+.sx-pt { fill: var(--hot); stroke: var(--card); stroke-width: 2; }
+.sx-fleche { stroke: var(--hot); stroke-width: 4; stroke-linecap: round; }
+.sx-q rect { fill: var(--bg-sunk); stroke: var(--card); stroke-width: 4; transition: fill .2s; }
+.sx-qa rect { fill: var(--accent-soft); }
+.sx-q.on rect { fill: var(--hot); opacity: .35; }
+.sx-jour { fill: var(--bg-sunk); stroke: var(--line); }
+.sx-top { fill: var(--hot); stroke: none; }
+.sx-c3 { fill: var(--bg-sunk); } .sx-c2 { fill: var(--accent-soft); stroke: var(--line-strong); } .sx-c1 { fill: var(--brand); }
+.sx-t1 { fill: var(--brand); } .sx-t2 { fill: var(--accent-soft); stroke: var(--line-strong); } .sx-t3 { fill: var(--bg-sunk); stroke: var(--line); }
+.sx-toit, .sx-pilier { transition: transform .5s var(--ease), opacity .3s; transform-box: view-box; transform-origin: 280px 200px; }
+.sx[data-sx-vue="1"] .sx-toit { transform: rotate(-8deg); }
+.sx[data-sx-vue="1"] .sx-p0 { opacity: .15; }
+.sx:not([data-sx-vue="1"]) .sx-vue1, .sx[data-sx-vue="1"] .sx-vue0 { display: none; }
+.sx-grid { display: grid; gap: 6px; }
+.sx-gh, .sx-gr { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 6px; align-items: center; }
+.sx-gh span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.sx-voyant { padding: 6px 10px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); font-size: 14px; font-weight: 600; }
+.sx-voyant::before { content: "● "; color: var(--hot); }
+.sx-levier { font-weight: 700; color: var(--brand); }
+.sx-dix { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sx-dix li { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 10px;
+  background: color-mix(in srgb, var(--brand) calc(var(--r) * 22%), var(--card)); }
+.sx-dix b { font: 800 16px var(--title); color: var(--brand); }
+.sx-dix small { color: var(--muted); }
+.sx-verdict { margin: 4px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--accent-soft); }
+.sx-verdict b { display: block; font: 700 20px var(--title); color: var(--brand); }
+@media (max-width: 560px) { .sx-gh, .sx-gr { grid-template-columns: 1fr 1fr; } .sx-gr .sx-levier { grid-column: 1 / -1; } .sx-dix small { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sx-l, .sx-toit, .sx-pilier, .sx-arc { transition: none; } }
+
+/* Notion enrichie : vécu, détail, études, essai */
+.cx-vecu { margin: 0; padding: 14px 18px; border-radius: 12px; background: var(--accent-soft); font-size: 17px; }
+.cx-vecu .pre-label { display: block; margin-bottom: 4px; }
+.cx-detail h3 { margin: 14px 0 4px; font: 700 17px var(--title); }
+.cx-detail p { margin: 0 0 6px; }
+.cx-etudes { display: grid; gap: 8px; }
+.cx-etudes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cx-etude { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding: 10px 14px; border-left: 4px solid var(--brand); border-radius: 0 10px 10px 0; background: var(--bg-sunk); }
+.cx-etude cite { font-style: normal; font-weight: 700; }
+.cx-etude .cx-niv { justify-self: end; grid-row: 1; grid-column: 2; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--card); border: 1px solid var(--line-strong); }
+.cx-etude p { grid-column: 1 / -1; margin: 0; }
+.cx-essai { padding: 14px 18px; border-radius: 12px; border: 2px dashed var(--hot); }
+.cx-essai .pre-label { color: var(--hot-ink); }
+.cx-essai p { margin: 0; }
+.sx-cles { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+.sx-cles span { display: inline-flex; align-items: center; gap: 8px; }
+.sx-cle { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--brand); }
+.sx-cle-b { border-top: 3px dashed var(--hot); }
+.sx-cle-c { border-top: 3px solid var(--hot); }
+.sx-s { font-size: 12.5px; }
+/* Petit écran : la figure déborde un peu du cadre et défile à l'intérieur plutôt que de rétrécir jusqu'à l'illisible. */
+@media (max-width: 560px) {
+  .sx { margin-inline: -14px; padding: 12px 10px 10px; border-radius: 10px; min-width: 0; max-width: none; }
+  .cx-sit { min-width: 0; }
+  .sx-art { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .sx-art .sx-svg { min-width: 460px; }
+}

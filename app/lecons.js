@@ -7,6 +7,11 @@
 // Chaque leçon : nom (onglet), titre (question du chapitre), recu (idée reçue), key [idée forte, explication HTML],
 // exemple (HTML), plus [titre, HTML] ou null, retry [situation, réponses, index de la bonne].
 
+// Enrichissement (retour de David, 1er décembre 2026 : « ça manque de détail, de schéma, de courbe ; il faut expliquer plus
+// et citer plus les sources ») : chaque notion a aussi vecu (ce qu'on a sûrement ressenti, pour entrer par le vécu),
+// fig (une figure de app/schemas.js), detail [[sous-titre, HTML], …] (comprendre en détail), etudes [[auteurs, année,
+// ce qu'ils ont montré, niveau de preuve], …] et essai (un petit exercice à faire sur soi). Niveaux comme docs/references-top-50.md.
+
 export const LECONS = {
  "definir": [
   {
@@ -30,7 +35,40 @@ export const LECONS = {
      "Qu’il ne pourra jamais être heureux, faute de gaieté."
     ],
     0
-   ]
+   ],
+   "vecu": "Vous avez sûrement déjà vécu ce décalage : une super soirée, des rires, et pourtant, en rentrant, une petite voix qui dit « ma vie ne va pas là où je voudrais ». Ou l’inverse : une semaine épuisante, et la certitude tranquille d’être à la bonne place. Ce n’est pas contradictoire : vous avez senti deux choses différentes.",
+   "fig": "plaisir",
+   "detail": [
+    [
+     "Trois mesures, pas une",
+     "Ed Diener a proposé dès 1984 de décrire le « bien-être subjectif » avec trois mesures : ce que l’on <b>juge</b> de sa vie quand on prend du recul, la fréquence des <b>émotions agréables</b>, et la rareté des <b>émotions désagréables</b>. Les trois sont liées, mais pas collées : on peut progresser sur l’une sans que les autres bougent."
+    ],
+    [
+     "Pourquoi c’est utile au quotidien",
+     "Si vous cherchez le plaisir alors que c’est votre jugement sur votre vie qui est bas, vous risquez d’empiler les bons moments sans que rien ne change vraiment. À l’inverse, une période dure n’est pas forcément le signe d’une vie qui va mal. Savoir laquelle des trois mesures est en baisse oriente vers le bon levier."
+    ]
+   ],
+   "etudes": [
+    [
+     "Diener",
+     "1984",
+     "Définit le bien-être subjectif par trois composantes : satisfaction de vie, émotions agréables, émotions désagréables. C’est encore la base de la plupart des enquêtes.",
+     "A-B"
+    ],
+    [
+     "Kahneman et ses collègues",
+     "2004",
+     "Ont demandé à 909 femmes actives de reconstituer leur journée heure par heure. Le trajet domicile-travail était parmi les moments les moins agréables, les moments avec les proches parmi les meilleurs : le plaisir se mesure moment par moment.",
+     "B"
+    ],
+    [
+     "Ryan et Deci",
+     "2001",
+     "Distinguent la tradition « hédonique » (se sentir bien) et la tradition « eudémonique » (bien fonctionner, se développer). Les deux mesurent des choses réelles et différentes.",
+     "A-B"
+    ]
+   ],
+   "essai": "Notez deux chiffres sur 10. D’abord : « Comment je me sens, là, maintenant ? » Ensuite : « Quand je pense à ma vie dans son ensemble, à quel point est-elle celle que je veux ? » S’ils sont différents, vous venez de mesurer vous-même la distinction."
   },
   {
    "nom": "Deux curseurs",
@@ -53,7 +91,40 @@ export const LECONS = {
      "Son traitement montre qu’elle languit."
     ],
     1
-   ]
+   ],
+   "vecu": "Vous connaissez peut-être cette sensation grise : rien ne va vraiment mal, on dort, on travaille, on n’est pas malade… et pourtant les journées se ressemblent, sans élan ni envie. On ne se sent pas le droit de se plaindre. C’est exactement ce que les chercheurs appellent « languir ».",
+   "fig": "curseurs",
+   "detail": [
+    [
+     "Deux curseurs, pas un seul",
+     "Pendant longtemps, la santé mentale a été pensée comme une ligne : malade d’un côté, en bonne santé de l’autre. Corey Keyes a montré qu’il faut <b>deux axes</b> : la présence ou non d’un trouble, et le niveau de santé mentale positive (émotions agréables, sens, liens, sentiment d’être utile). Les deux sont liés, mais une personne peut être haut sur l’un et bas sur l’autre."
+    ],
+    [
+     "Languir n’est pas anodin",
+     "Dans ses enquêtes, les personnes qui languissent sans trouble ont plus de jours d’activité réduite et un risque plus élevé de développer un trouble dans les années qui suivent que celles qui s’épanouissent. Le languissement est donc un signal à prendre au sérieux, même sans diagnostic."
+    ]
+   ],
+   "etudes": [
+    [
+     "Keyes",
+     "2002",
+     "Sur 3 032 adultes américains de 25 à 74 ans : environ 17 % « s’épanouissent », environ 12 % « languissent » sans être déprimés. La majorité est entre les deux.",
+     "B"
+    ],
+    [
+     "Keyes",
+     "2005",
+     "Confirme statistiquement que santé mentale positive et troubles sont deux dimensions distinctes, et non les deux bouts d’une même ligne.",
+     "B"
+    ],
+    [
+     "Organisation mondiale de la santé",
+     "2022",
+     "Définit la santé mentale comme un état qui permet de faire face au stress, de réaliser son potentiel, de bien apprendre et travailler, et de contribuer à sa communauté : pas seulement l’absence de trouble.",
+     "B"
+    ]
+   ],
+   "essai": "Sur la semaine passée, combien de jours avez-vous ressenti au moins un moment d’intérêt réel, ou le sentiment d’être utile à quelqu’un ? Si la réponse est « presque aucun », même sans rien de grave, c’est une information utile."
   },
   {
    "nom": "Plusieurs indicateurs",
@@ -76,7 +147,40 @@ export const LECONS = {
      "L’humeur ne dit pas tout : le sommeil compte aussi."
     ],
     2
-   ]
+   ],
+   "vecu": "Quand quelqu’un vous demande « ça va ? », vous répondez souvent « oui » sans réfléchir. Mais si on vous demandait « tu dors bien ? », « tu vois tes amis ? », « ton travail a du sens ? », les réponses ne seraient peut-être pas toutes au même niveau. Vous sentez la différence entre une note globale et un vrai bilan.",
+   "fig": "tableau",
+   "detail": [
+    [
+     "Pourquoi plusieurs indicateurs",
+     "Les dimensions du bien-être ne bougent pas ensemble et ne réagissent pas aux mêmes leviers. Le sommeil peut se dégrader des semaines avant l’humeur. Le sens peut rester haut pendant une période difficile. Une seule note mélange tout et cache ce qui décroche, comme une moyenne de classe qui cache l’élève en difficulté."
+    ],
+    [
+     "Trois besoins de base",
+     "La théorie de l’autodétermination (Deci et Ryan) décrit trois besoins psychologiques : l’<b>autonomie</b> (agir en accord avec soi), la <b>compétence</b> (se sentir capable, progresser) et la <b>relation</b> (être lié aux autres). Quand l’un manque durablement, le bien-être baisse, quelle que soit l’humeur du jour."
+    ]
+   ],
+   "etudes": [
+    [
+     "Ryff",
+     "1989",
+     "Propose six dimensions du bien-être psychologique : acceptation de soi, relations positives, autonomie, maîtrise de son environnement, but dans la vie, développement personnel.",
+     "B"
+    ],
+    [
+     "Seligman",
+     "2011",
+     "Le modèle PERMA : émotions positives, engagement, relations, sens, accomplissement. Une grille de lecture utile, plus qu’une loi démontrée.",
+     "C"
+    ],
+    [
+     "Martela et ses collègues",
+     "2023",
+     "Dans 27 pays européens, la satisfaction des besoins d’autonomie, de compétence et de relation est liée au bien-être partout, malgré les différences culturelles.",
+     "B"
+    ]
+   ],
+   "essai": "Notez de 0 à 10 : humeur, sommeil, relations, activité, sens. Regardez l’écart entre le plus haut et le plus bas. Plus il est grand, plus une note unique vous aurait trompé."
   }
  ],
  "neuroscience": [
@@ -101,7 +205,40 @@ export const LECONS = {
      "C’est le signe qu’il est heureux, puisqu’il y revient."
     ],
     1
-   ]
+   ],
+   "vecu": "Vous avez déjà ouvert votre téléphone sans savoir pourquoi, fait défiler, refermé, puis rouvert deux minutes après. L’envie est là, presque physique, mais le plaisir, lui, est faible, parfois même un peu désagréable. Ce tiraillement, vous le sentez : c’est le « vouloir » qui tourne sans l’« aimer ».",
+   "fig": "vouloir",
+   "detail": [
+    [
+     "Ce que fait vraiment la dopamine",
+     "Les neurones à dopamine s’activent surtout quand une récompense est <b>attendue</b> ou plus grande que prévu. Wolfram Schultz l’a montré chez le singe : au début, ils réagissent au jus de fruit ; une fois que le singe a appris qu’un signal annonce le jus, ils réagissent au signal, et plus au jus. La dopamine sert à prédire et à motiver, pas à savourer."
+    ],
+    [
+     "Pourquoi les applications nous accrochent",
+     "Une récompense imprévisible (un message, un « j’aime », une vidéo drôle de temps en temps) entretient l’envie bien mieux qu’une récompense régulière. C’est le principe des machines à sous. L’envie peut alors grandir avec la répétition, même quand le plaisir diminue."
+    ]
+   ],
+   "etudes": [
+    [
+     "Berridge et Robinson",
+     "1998",
+     "Des rats privés de dopamine ne cherchent plus le sucre, mais montrent toujours les mêmes mimiques de plaisir quand on leur en met dans la bouche : le plaisir reste, l’envie disparaît.",
+     "A pour la récompense"
+    ],
+    [
+     "Schultz, Dayan et Montague",
+     "1997",
+     "Les neurones à dopamine codent l’écart entre la récompense attendue et la récompense reçue (« erreur de prédiction ») : un signal d’apprentissage.",
+     "A pour la récompense"
+    ],
+    [
+     "Robinson et Berridge",
+     "1993",
+     "Théorie de la « sensibilisation » : la répétition peut augmenter l’envie sans augmenter le plaisir. Elle éclaire les addictions.",
+     "B"
+    ]
+   ],
+   "essai": "La prochaine fois que vous avez envie d’ouvrir une application, notez l’envie sur 10. Après dix minutes, notez le plaisir que vous en avez tiré sur 10. Faites-le trois fois : vous verrez votre propre écart entre vouloir et aimer."
   },
   {
    "nom": "Sérotonine",
@@ -124,7 +261,40 @@ export const LECONS = {
      "Une théorie peut tomber sans que le traitement soit inefficace : on en parle d’abord à son médecin."
     ],
     2
-   ]
+   ],
+   "vecu": "Vous avez peut-être entendu, au détour d’un article ou d’une conversation, « la dépression, c’est un manque de sérotonine ». C’est rassurant, simple, presque mécanique : il suffirait de faire le plein. Puis vous lisez que c’est faux, et vous ne savez plus quoi penser. Ce flottement est normal ; voici de quoi le dissiper.",
+   "fig": "serotonine",
+   "detail": [
+    [
+     "Ce que dit la revue de 2022",
+     "Joanna Moncrieff et ses collègues ont rassemblé les principales études qui cherchaient un lien direct entre sérotonine et dépression. Elles n’ont pas trouvé de preuve solide qu’un simple manque de sérotonine cause la dépression. Cela remet en cause un slogan, pas la réalité de la dépression ni l’intérêt de la soigner."
+    ],
+    [
+     "Ce que cela ne dit pas",
+     "Une grande méta-analyse (Cipriani et ses collègues, 2018 : 522 essais, plus de 116 000 personnes) montre que les antidépresseurs étudiés sont, en moyenne, plus efficaces qu’un placebo dans la dépression de l’adulte, avec des effets modestes. Un traitement peut aider sans que la cause soit « un réservoir vide ». La dépression mêle sommeil, stress durable, isolement, histoire de vie, gènes, santé physique et façons de penser."
+    ]
+   ],
+   "etudes": [
+    [
+     "Moncrieff et ses collègues",
+     "2022",
+     "Revue de revues : pas de preuve solide d’un lien simple « dépression = manque de sérotonine ».",
+     "A"
+    ],
+    [
+     "Cipriani et ses collègues",
+     "2018",
+     "522 essais, 21 antidépresseurs : tous plus efficaces qu’un placebo en moyenne dans la dépression de l’adulte, avec des différences entre molécules.",
+     "A"
+    ],
+    [
+     "Bartz et ses collègues",
+     "2011",
+     "Les effets de l’ocytocine dépendent fortement de la personne et du contexte : pas une « hormone de l’amour » universelle.",
+     "B-C"
+    ]
+   ],
+   "essai": "Si vous prenez un traitement, notez une question à poser à votre médecin plutôt que de décider seul à partir d’un article. C’est le réflexe qui protège : s’informer, puis en parler."
   },
   {
    "nom": "Changer son cerveau",
@@ -147,7 +317,40 @@ export const LECONS = {
      "C’est impossible : le cerveau adulte ne change plus du tout."
     ],
     0
-   ]
+   ],
+   "vecu": "Vous avez peut-être suivi un stage, une retraite ou un programme « qui change la vie ». En rentrant, vous vous sentiez différent, plein d’énergie. Trois semaines plus tard, les vieilles habitudes étaient revenues. Ce n’était pas un manque de volonté : c’est comme ça que le cerveau apprend.",
+   "fig": "plasticite",
+   "detail": [
+    [
+     "Le cerveau change toute la vie",
+     "Les connexions entre neurones se renforcent quand elles sont utilisées souvent, et s’affaiblissent quand elles ne le sont plus. C’est la <b>neuroplasticité</b>. Elle explique qu’on puisse apprendre à tout âge, mais aussi que ce qui n’est pas répété s’efface."
+    ],
+    [
+     "Lentement, et dans les deux sens",
+     "Le changement suit la répétition : quelques minutes chaque jour valent mieux qu’une grande dose d’un coup. Et la plasticité joue aussi contre nous : le stress chronique, le manque de sommeil ou l’isolement modifient eux aussi le cerveau, dans le mauvais sens. Il n’y a pas non plus de « centre du bonheur » à stimuler : le bien-être engage des réseaux répartis."
+    ]
+   ],
+   "etudes": [
+    [
+     "Draganski et ses collègues",
+     "2004",
+     "Après trois mois d’apprentissage du jonglage, une zone du cerveau liée à la perception du mouvement s’épaissit. Trois mois après l’arrêt, elle a en partie régressé.",
+     "B"
+    ],
+    [
+     "Maguire et ses collègues",
+     "2000",
+     "Les chauffeurs de taxi londoniens, qui mémorisent des milliers de rues, ont une partie de l’hippocampe plus développée, d’autant plus qu’ils exercent depuis longtemps.",
+     "B-C"
+    ],
+    [
+     "King",
+     "2019",
+     "Revue des études d’imagerie sur le bien-être : des associations avec plusieurs réseaux, pas de « centre du bonheur », et beaucoup de prudence sur les causes.",
+     "C-D"
+    ]
+   ],
+   "essai": "Choisissez un geste minuscule (une marche de 5 minutes, trois respirations lentes avant le café) et faites-le chaque jour pendant deux semaines, au même moment. C’est la répétition qui compte, pas la taille."
   }
  ],
  "determinants": [
@@ -172,7 +375,40 @@ export const LECONS = {
      "Il a une vraie protection : des liens fiables et réguliers."
     ],
     2
-   ]
+   ],
+   "vecu": "Repensez à la dernière fois où vous avez reçu une mauvaise nouvelle. À qui avez-vous pensé en premier ? Ce nom-là, et la sensation de soulagement quand cette personne a répondu, en disent plus sur votre protection que le nombre de vos contacts.",
+   "fig": "liens",
+   "detail": [
+    [
+     "Pourquoi les liens arrivent en tête",
+     "Une relation proche agit sur beaucoup de choses à la fois : elle apaise le stress (le corps se calme plus vite en présence d’un proche), aide concrètement (un prêt, un trajet, un repas), pousse à prendre soin de sa santé, et donne une place et un sens. Aucun autre facteur ne touche autant de domaines en même temps."
+    ],
+    [
+     "La solitude n’est pas l’isolement",
+     "On peut vivre entouré et se sentir seul, ou vivre seul et se sentir très lié. Ce qui pèse, c’est l’écart entre les liens qu’on a et ceux dont on a besoin. La solitude rend aussi plus méfiant et plus attentif aux signes de rejet, ce qui pousse au retrait : un cercle vicieux qui s’entretient."
+    ]
+   ],
+   "etudes": [
+    [
+     "Holt-Lunstad, Smith et Layton",
+     "2010",
+     "148 études, plus de 300 000 personnes : des liens sociaux solides augmentent d’environ 50 % les chances de survie pendant la période étudiée. Un effet comparable à celui du tabac, dans l’autre sens.",
+     "A-B"
+    ],
+    [
+     "Waldinger et Schulz",
+     "2023",
+     "L’étude de Harvard sur le développement adulte suit des hommes depuis 1938, puis leurs familles. La satisfaction dans les relations à 50 ans prédisait mieux la santé à 80 ans que le taux de cholestérol.",
+     "B"
+    ],
+    [
+     "Diener et Seligman",
+     "2002",
+     "Parmi 222 étudiants, les 10 % les plus heureux avaient tous des relations proches solides. Les relations semblent nécessaires, sans être suffisantes.",
+     "B"
+    ]
+   ],
+   "essai": "Écrivez le nom des personnes que vous pourriez appeler à 2 h du matin. S’il y en a moins de deux, ou si vous ne leur avez pas parlé depuis un mois, écrivez-leur un message aujourd’hui, même court."
   },
   {
    "nom": "L’argent",
@@ -195,7 +431,40 @@ export const LECONS = {
      "n’aurait d’effet que sur ses loisirs."
     ],
     0
-   ]
+   ],
+   "vecu": "Vous avez peut-être connu des fins de mois où chaque dépense imprévue serre le ventre : une facture, un pneu crevé, un dentiste. Ce poids ne se voit pas, mais il occupe l’esprit en permanence. Et vous avez peut-être aussi connu une augmentation dont, six mois plus tard, vous ne sentiez plus rien. Les deux expériences disent la même chose.",
+   "fig": "argent",
+   "detail": [
+    [
+     "Pourquoi l’effet diminue",
+     "Le bien-être suit à peu près le <b>logarithme</b> du revenu : chaque doublement apporte un gain comparable. Passer de 1 000 à 2 000 € compte à peu près autant que passer de 5 000 à 10 000 €. Autrement dit, un même billet de 100 € pèse beaucoup quand on en a peu, et presque rien quand on en a beaucoup."
+    ],
+    [
+     "Ce que l’argent achète vraiment",
+     "Au-delà des besoins, l’argent compte surtout par ce qu’il permet : du <b>temps</b> (moins de trajet, des tâches déléguées), de la <b>marge de choix</b>, des expériences partagées, et la possibilité de donner. Les études montrent qu’acheter du temps ou dépenser pour les autres rend plus heureux qu’acheter un objet de plus."
+    ]
+   ],
+   "etudes": [
+    [
+     "Kahneman et Deaton",
+     "2010",
+     "Sur 450 000 réponses aux États-Unis : le jugement sur sa vie monte avec le revenu ; les émotions du quotidien semblaient plafonner vers 75 000 $ par an.",
+     "B"
+    ],
+    [
+     "Killingsworth, Kahneman et Mellers",
+     "2023",
+     "Collaboration entre chercheurs en désaccord : chez la plupart des gens, le bien-être continue de monter avec le revenu ; il ne plafonne que chez les personnes les moins heureuses, pour qui d’autres soucis dominent.",
+     "B"
+    ],
+    [
+     "Dunn, Aknin et Norton",
+     "2008",
+     "Des participants recevant 5 ou 20 $ à dépenser dans la journée étaient plus heureux le soir s’ils l’avaient dépensé pour quelqu’un d’autre que pour eux-mêmes.",
+     "B"
+    ]
+   ],
+   "essai": "Regardez vos trois plus grosses dépenses non obligatoires du mois. Pour chacune : vous a-t-elle acheté du temps, un moment avec quelqu’un, ou un objet auquel vous ne pensez déjà plus ?"
   },
   {
    "nom": "Le sommeil",
@@ -218,7 +487,40 @@ export const LECONS = {
      "Rien : la fatigue finira bien par passer seule."
     ],
     1
-   ]
+   ],
+   "vecu": "Après une mauvaise nuit, vous l’avez sûrement senti : tout agace plus vite, un mail banal paraît agressif, on n’a pas envie de voir du monde, et le moindre problème semble insurmontable. Ce n’est pas votre caractère qui a changé pendant la nuit. C’est votre cerveau, privé de sommeil, qui réagit plus fort.",
+   "fig": "sommeil",
+   "detail": [
+    [
+     "Pourquoi le sommeil agit si vite",
+     "Pendant le sommeil, le cerveau « trie » les émotions de la journée. Privé de sommeil, il réagit plus fort aux contrariétés et se calme moins bien : une étude d’imagerie a mesuré une réaction de l’amygdale, une zone qui détecte les menaces, environ 60 % plus forte après une nuit blanche. D’où l’irritabilité, l’anxiété et le pessimisme du lendemain."
+    ],
+    [
+     "Comment lire une « taille d’effet »",
+     "Les chercheurs comparent les groupes avec une mesure standard, la taille d’effet. Par convention, 0,2 est un petit effet (perceptible en moyenne, pas toujours dans une vie), 0,5 un effet moyen (visible), 0,8 un grand effet. L’amélioration du sommeil atteint 0,63 sur les symptômes dépressifs : c’est beaucoup pour un levier aussi accessible."
+    ]
+   ],
+   "etudes": [
+    [
+     "Scott et ses collègues",
+     "2021",
+     "65 essais randomisés, 8 608 personnes : améliorer le sommeil réduit la dépression, l’anxiété et le stress. Plus le sommeil s’améliore, plus l’effet est grand.",
+     "A"
+    ],
+    [
+     "Yoo et ses collègues",
+     "2007",
+     "Après une nuit blanche, l’amygdale réagit environ 60 % plus fort à des images désagréables, et elle est moins bien « freinée » par le cortex préfrontal.",
+     "B"
+    ],
+    [
+     "Qaseem et ses collègues (American College of Physicians)",
+     "2016",
+     "Recommandent la thérapie cognitive et comportementale de l’insomnie comme traitement de première intention, avant les somnifères.",
+     "A"
+    ]
+   ],
+   "essai": "Pendant une semaine, levez-vous à la même heure tous les jours, week-end compris, à 30 minutes près. Notez chaque matin votre énergie sur 10. C’est le geste le mieux soutenu pour stabiliser le sommeil."
   }
  ],
  "illusions": [
@@ -243,7 +545,50 @@ export const LECONS = {
      "« Qu’en penseront mes collègues ? »"
     ],
     0
-   ]
+   ],
+   "vecu": "Souvenez-vous d’un achat ou d’un événement que vous avez attendu longtemps : un téléphone, un appartement, un poste. Les premiers jours, vous le sentiez à chaque fois, un petit frisson. Et puis, un matin, vous ne l’avez plus remarqué. Il était devenu le décor. Vous venez de revivre l’adaptation hédonique.",
+   "fig": "adaptation",
+   "detail": [
+    [
+     "Un niveau de base, et des écarts",
+     "Chacun a un niveau de bien-être habituel, en partie lié au tempérament. Les événements le font monter ou descendre, puis, avec le temps, on tend à revenir vers lui : on « s’habitue ». C’est ce que montre la courbe. Ce mécanisme protège dans les épreuves (on se relève souvent mieux qu’on ne le croit) mais il use aussi les bonnes nouvelles."
+    ],
+    [
+     "Pas pour tout, pas pour tous",
+     "L’adaptation est rapide pour les biens et les gains matériels, plus lente et parfois incomplète pour le chômage, le deuil, le handicap ou un bruit permanent. Le niveau de base lui-même n’est pas figé : il peut bouger durablement, dans un sens ou dans l’autre. C’est ce qui rend les choix de vie importants."
+    ],
+    [
+     "L’erreur de prévision",
+     "On imagine l’avenir à partir de l’événement, pas du quotidien qui suivra. On voit la remise des clés, pas les trajets du lundi. Les psychologues parlent de <b>prévision affective</b> : on surestime l’intensité et surtout la durée de ce qu’on ressentira."
+    ]
+   ],
+   "etudes": [
+    [
+     "Brickman, Coates et Janoff-Bulman",
+     "1978",
+     "22 gagnants de la loterie n’étaient pas plus heureux que des voisins sans gain, et prenaient moins de plaisir aux petites choses. Des personnes paralysées après un accident l’étaient moins, mais bien moins qu’on ne l’imagine.",
+     "C"
+    ],
+    [
+     "Luhmann et ses collègues",
+     "2012",
+     "Méta-analyse de 313 échantillons : retour fréquent vers le niveau de base après un mariage ou une naissance, retour lent ou incomplet après un chômage ou un veuvage.",
+     "B"
+    ],
+    [
+     "Gilbert et ses collègues",
+     "1998",
+     "Des enseignants-chercheurs prévoyaient d’être malheureux des années s’ils n’obtenaient pas leur titularisation. Ceux qui l’ont ratée n’étaient pas plus malheureux que les autres quelques années après.",
+     "B"
+    ],
+    [
+     "Stutzer et Frey",
+     "2008",
+     "Les personnes qui ont un long trajet domicile-travail sont moins satisfaites de leur vie, sans que le salaire ou le logement ne compensent : on ne s’habitue pas à ce qui revient chaque jour.",
+     "B-C"
+    ]
+   ],
+   "essai": "Pensez à un achat récent qui vous avait réjoui. Sur 10, combien de plaisir le premier jour ? Et aujourd’hui ? Puis pensez à une chose qui revient chaque jour (un trajet, un bruit, une tâche) : vous y êtes-vous habitué autant ?"
   },
   {
    "nom": "Se comparer",
@@ -266,7 +611,40 @@ export const LECONS = {
      "L’adaptation hédonique."
     ],
     1
-   ]
+   ],
+   "vecu": "Vous rentrez d’une journée correcte, vous ouvrez un réseau social, et dix minutes plus tard votre vie vous paraît plus petite. Rien n’a changé chez vous. Vous l’avez sûrement senti, ce léger pincement, cette impression d’être en retard sur les autres. C’est la comparaison qui a travaillé.",
+   "fig": "comparaison",
+   "detail": [
+    [
+     "On juge en comparant",
+     "Leon Festinger l’a décrit dès 1954 : pour savoir où l’on en est, on se compare aux autres. Comparer vers le bas rassure ; comparer vers le haut motive parfois, mais rend souvent insatisfait. Le problème moderne, c’est l’échelle : on se compare à des centaines de personnes, et seulement à leurs meilleurs moments."
+    ],
+    [
+     "Le relatif compte autant que l’absolu",
+     "Dans une étude célèbre, environ la moitié des personnes interrogées préféraient gagner 50 000 $ quand les autres gagnent 25 000 $, plutôt que 100 000 $ quand les autres gagnent 200 000 $. Avoir moins, mais plus que les voisins : la comparaison peut rendre irrationnel."
+    ]
+   ],
+   "etudes": [
+    [
+     "Solnick et Hemenway",
+     "1998",
+     "Environ la moitié des participants préféraient un revenu plus faible mais supérieur à celui des autres.",
+     "C"
+    ],
+    [
+     "Verduyn et ses collègues",
+     "2015",
+     "Utiliser Facebook passivement (faire défiler sans interagir) baissait l’humeur au fil de la journée ; l’usage actif, non. L’envie expliquait en partie l’effet.",
+     "B-C"
+    ],
+    [
+     "Hunt et ses collègues",
+     "2018",
+     "143 étudiants : limiter les réseaux sociaux à 10 minutes par application et par jour pendant trois semaines a réduit le sentiment de solitude et les symptômes dépressifs.",
+     "B-C"
+    ]
+   ],
+   "essai": "Ce soir, après avoir fait défiler un réseau social, notez votre humeur sur 10, puis comparez avec un soir où vous ne l’avez pas ouvert. Une seule comparaison ne prouve rien ; cinq commencent à vous dire quelque chose."
   },
   {
    "nom": "Contrôle",
@@ -289,7 +667,40 @@ export const LECONS = {
      "La grève ne dépendait pas d’elle : elle peut agir sur la suite."
     ],
     2
-   ]
+   ],
+   "vecu": "Quand quelque chose rate, vous vous êtes peut-être surpris à le rejouer en boucle : « si j’avais pris la route plus tôt », « si j’avais vérifié ». Cette rumination donne l’impression de reprendre la main. En réalité, elle épuise, parce qu’elle s’acharne sur ce qui ne dépendait pas de vous.",
+   "fig": "controle",
+   "detail": [
+    [
+     "Une illusion qui a deux faces",
+     "Ellen Langer l’a montré en 1975 : on se sent plus de prise sur le hasard dès qu’on fait un choix, qu’on s’entraîne ou qu’on connaît bien la situation. D’un côté, cela pousse à se reprocher ce qu’on ne pouvait pas empêcher. De l’autre, cela rassure à tort face à certains risques."
+    ],
+    [
+     "Mais le vrai contrôle fait du bien",
+     "Attention à ne pas tout jeter : avoir une prise <b>réelle</b> sur sa vie est un puissant facteur de bien-être. Dans une maison de retraite, des résidents à qui l’on confiait des choix (s’occuper d’une plante, choisir le soir du film) étaient plus actifs et plus heureux que les autres. Le but est de mettre son énergie là où elle a de l’effet."
+    ]
+   ],
+   "etudes": [
+    [
+     "Langer",
+     "1975",
+     "Ceux qui avaient choisi leur billet de loterie demandaient en moyenne 8,67 $ pour le revendre, contre 1,96 $ pour ceux à qui on l’avait attribué : choisir donnait l’illusion d’augmenter ses chances.",
+     "C"
+    ],
+    [
+     "Langer et Rodin",
+     "1976",
+     "Des résidents de maison de retraite à qui l’on donnait des choix et une plante à soigner étaient plus actifs et plus heureux que ceux dont on s’occupait de tout.",
+     "B-C"
+    ],
+    [
+     "Épictète",
+     "vers 125",
+     "« Il y a ce qui dépend de nous et ce qui ne dépend pas de nous. » La distinction est reprise aujourd’hui dans les thérapies cognitives et d’acceptation.",
+     "Philosophie"
+    ]
+   ],
+   "essai": "Prenez un souci actuel. Écrivez-le au milieu d’une feuille, puis trois colonnes : ce que je contrôle, ce que j’influence, ce que je subis. Choisissez une seule action dans la première colonne pour cette semaine."
   }
  ],
  "philosophies": [
@@ -314,7 +725,40 @@ export const LECONS = {
      "Aucune donnée ne permet de dire quoi que ce soit là-dessus."
     ],
     1
-   ]
+   ],
+   "vecu": "Vous avez peut-être remarqué que les soirées dont vous vous souvenez le mieux n’étaient pas les plus chères. Un repas simple, des amis, une conversation qui dure : ce plaisir-là ne s’use pas. Épicure, il y a 2 300 ans, avait parié exactement là-dessus.",
+   "fig": "epicure",
+   "detail": [
+    [
+     "Un malentendu de 2 000 ans",
+     "Le mot « épicurien » évoque aujourd’hui la bonne chère et l’excès. Épicure disait presque l’inverse : le plaisir le plus sûr est l’<b>absence de trouble</b> (du corps et de l’esprit), obtenue en satisfaisant d’abord les désirs simples et en se méfiant des désirs sans fin. Il vivait frugalement, dans un jardin, entouré d’amis."
+    ],
+    [
+     "Pourquoi les désirs vains coûtent cher",
+     "Un désir de statut ou de richesse n’a pas de point d’arrivée : chaque palier atteint devient la nouvelle normale (adaptation hédonique) et révèle un palier au-dessus (comparaison). Les désirs naturels, eux, se satisfont : on a mangé, on a dormi, on a vu un ami. C’est ce que les études sur le matérialisme retrouvent aujourd’hui."
+    ]
+   ],
+   "etudes": [
+    [
+     "Épicure, Lettre à Ménécée",
+     "vers 300 av. notre ère",
+     "Distingue les désirs naturels et nécessaires, naturels non nécessaires, et vains ; place l’amitié au premier rang des biens.",
+     "Philosophie"
+    ],
+    [
+     "Dittmar et ses collègues",
+     "2014",
+     "Méta-analyse de 259 échantillons : plus les valeurs matérialistes sont fortes, plus le bien-être est faible, de façon modeste mais constante.",
+     "A-B"
+    ],
+    [
+     "Van Boven et Gilovich",
+     "2003",
+     "Les achats d’expériences (un voyage, un concert) rendent plus heureux après coup que les achats d’objets de même prix : on les partage, on s’y compare moins, on les raconte.",
+     "B"
+    ]
+   ],
+   "essai": "Classez vos dernières envies dans les trois étages de la pyramide. Pour un désir « vain », demandez-vous : qu’est-ce que j’attends vraiment de lui ? Souvent, la réponse est un désir naturel (être reconnu, être en lien) qui peut être satisfait autrement."
   },
   {
    "nom": "Les stoïciens",
@@ -337,7 +781,40 @@ export const LECONS = {
      "Nier ce qu’il ressent est un risque : mieux vaut agir sur ce qui dépend de lui."
     ],
     2
-   ]
+   ],
+   "vecu": "Pensez à une contrariété récente : un message sec, un rendez-vous annulé. Vous avez sûrement senti l’émotion monter avant même d’avoir réfléchi. Puis, en y repensant, une autre lecture est apparue (« il était peut-être débordé »), et l’émotion a changé. Ce passage d’une lecture à l’autre, les stoïciens en avaient fait un exercice.",
+   "fig": "stoiciens",
+   "detail": [
+    [
+     "Ce qui est utile chez les stoïciens",
+     "Épictète, Sénèque et Marc Aurèle proposent de séparer le <b>fait</b> du <b>jugement</b> qu’on porte sur lui, et de concentrer son effort sur ce qui dépend de soi. Les thérapies cognitives du XXe siècle (Aaron Beck, Albert Ellis) ont repris cette idée : changer l’interprétation change l’émotion. Leur efficacité est bien établie dans l’anxiété et la dépression."
+    ],
+    [
+     "Ce qui est risqué",
+     "La caricature stoïcienne (« ne rien ressentir ») est l’inverse de ce qui aide. Réprimer une émotion la laisse active dans le corps et abîme les relations, parce que les autres sentent qu’on se ferme. Les émotions ont une fonction : la tristesse signale une perte, la colère une injustice. On peut les accueillir, puis choisir quoi faire."
+    ]
+   ],
+   "etudes": [
+    [
+     "Gross et John",
+     "2003",
+     "Réinterpréter une situation est associé à plus d’émotions agréables et de meilleures relations ; réprimer ses émotions, à moins de bien-être et à des relations plus distantes.",
+     "B"
+    ],
+    [
+     "Hofmann et ses collègues",
+     "2012",
+     "Revue de 269 méta-analyses : les thérapies cognitives et comportementales sont efficaces dans de nombreux troubles, en particulier les troubles anxieux.",
+     "A"
+    ],
+    [
+     "Goyal et ses collègues",
+     "2014",
+     "47 essais : la méditation de pleine conscience réduit modérément l’anxiété, la dépression et la douleur. Pas pour tout le monde, ni dans toutes les conditions.",
+     "A-B"
+    ]
+   ],
+   "essai": "Prenez une contrariété du jour. Écrivez : le fait (ce qu’une caméra aurait filmé), puis votre interprétation, puis une autre interprétation possible. Notez si l’émotion change d’intensité."
   },
   {
    "nom": "Le sens",
@@ -360,7 +837,40 @@ export const LECONS = {
      "Le sens n’a aucun effet mesurable sur la façon dont on tient."
     ],
     0
-   ]
+   ],
+   "vecu": "Vous avez peut-être vécu une période épuisante mais qui avait du sens : un proche à soutenir, un projet qui vous tenait à cœur, un bébé. La fatigue était là, mais quelque chose tenait. Et vous avez peut-être aussi senti le moment où ce sens ne suffisait plus, parce que le corps lâchait.",
+   "fig": "sens",
+   "detail": [
+    [
+     "Ce que le sens apporte",
+     "Viktor Frankl, psychiatre déporté, a observé que ceux qui gardaient une raison de vivre (un proche à retrouver, une œuvre à finir) résistaient mieux. Les études actuelles confirment que le <b>but dans la vie</b> est lié à une meilleure santé, plus de persévérance et une vie plus longue. Le sens transforme un effort subi en effort choisi."
+    ],
+    [
+     "Ce qu’il ne fait pas",
+     "Le sens ne remplace ni le sommeil, ni les liens, ni la sécurité. Il peut même devenir un piège : « c’est important, donc je n’ai pas le droit de m’arrêter ». Beaucoup d’épuisements professionnels touchent des personnes très engagées. Un sens durable a besoin de récupération."
+    ]
+   ],
+   "etudes": [
+    [
+     "Frankl",
+     "1946",
+     "Découvrir un sens à sa vie : le sens comme ressource face à l’adversité, à partir de son expérience des camps.",
+     "Témoignage"
+    ],
+    [
+     "Hill et Turiano",
+     "2014",
+     "Sur 6 163 adultes suivis 14 ans, ceux qui déclaraient un but dans la vie avaient un risque de décès plus faible, quel que soit leur âge.",
+     "B"
+    ],
+    [
+     "Czekierda et ses collègues",
+     "2017",
+     "Méta-analyse : le sens de la vie est associé à une meilleure santé physique, de façon modeste.",
+     "B"
+    ]
+   ],
+   "essai": "Complétez la phrase : « Cette semaine, ce que je fais compte parce que… » Puis vérifiez : est-ce que les quatre piliers (sommeil, liens, santé, sécurité) tiennent ? Si l’un manque, c’est lui qu’il faut renforcer d’abord."
   }
  ],
  "systeme": [
@@ -385,7 +895,40 @@ export const LECONS = {
      "Une exposition chronique, qui compte par sa durée."
     ],
     2
-   ]
+   ],
+   "vecu": "Vous avez peut-être un petit souci qui revient chaque jour : un voisin bruyant, un mail redouté, une dette qui traîne. Pris un jour à la fois, ce n’est « rien ». Mais vous sentez peut-être qu’il ne vous lâche jamais vraiment, qu’il est là au réveil et au coucher. C’est cette présence continue qui use.",
+   "fig": "exposition",
+   "detail": [
+    [
+     "Pourquoi la durée compte",
+     "Face à un stress, le corps se mobilise (cœur, hormones, vigilance), puis récupère. Un choc bref laisse le temps de récupérer. Un stress faible mais permanent, non : le corps reste en alerte basse, jour après jour. Bruce McEwen a appelé ce coût cumulé la <b>charge allostatique</b>. Elle se voit dans le sommeil, l’immunité, la tension, l’humeur."
+    ],
+    [
+     "Penser en gestionnaire de risques",
+     "Le chapitre propose une formule simple : <b>risque = exposition × vulnérabilité × durée</b>. On peut agir sur chacun des trois : réduire l’exposition (couper une source), réduire la vulnérabilité (mieux dormir, être soutenu), ou réduire la durée (traiter le problème plutôt que le supporter)."
+    ]
+   ],
+   "etudes": [
+    [
+     "McEwen",
+     "1998",
+     "Décrit la charge allostatique : le prix que paie le corps à force de s’adapter à un stress répété ou prolongé.",
+     "B"
+    ],
+    [
+     "Cohen et ses collègues",
+     "1998",
+     "Exposées volontairement à un virus du rhume, les personnes qui vivaient un stress durable (plus d’un mois) tombaient plus souvent malades ; un stress bref n’avait pas cet effet.",
+     "B"
+    ],
+    [
+     "Richardson, Elliott et Roberts",
+     "2013",
+     "Méta-analyse : les dettes sont nettement associées à la dépression et aux autres troubles psychiques.",
+     "B"
+    ]
+   ],
+   "essai": "Listez trois petites expositions qui reviennent chaque semaine (une source d’inquiétude, de comparaison ou de conflit). Pour la plus fréquente, choisissez un geste qui en réduit la durée : un appel, une limite, un rendez-vous."
   },
   {
    "nom": "Les boucles",
@@ -408,7 +951,40 @@ export const LECONS = {
      "Attendre que tout s’arrange de lui-même, en même temps."
     ],
     0
-   ]
+   ],
+   "vecu": "Vous l’avez peut-être déjà vécu : une semaine où tout s’enchaîne mal. On dort moins, on s’énerve plus, on annule le sport, on voit moins les amis, et le stress grimpe encore. On a l’impression de glisser. L’inverse existe aussi : une bonne nuit, une marche, et la journée suivante paraît plus légère.",
+   "fig": "boucles",
+   "detail": [
+    [
+     "Les boucles se renforcent",
+     "Chaque domaine de la vie en influence d’autres, qui en retour l’influencent. Un mauvais sommeil rend plus irritable ; l’irritabilité crée des tensions ; les tensions empêchent de dormir. Ces <b>boucles</b> expliquent qu’un problème isolé puisse finir par toucher toute la vie, et qu’un petit changement puisse avoir de grands effets."
+    ],
+    [
+     "Agir avant d’avoir envie",
+     "Quand le moral est bas, on attend souvent l’envie pour agir. Les thérapies d’<b>activation comportementale</b> font l’inverse : on programme une petite activité agréable ou utile, et l’humeur suit. Elles sont aussi efficaces que des thérapies plus complexes contre la dépression. Le maillon facile se casse par l’action, pas par la réflexion."
+    ]
+   ],
+   "etudes": [
+    [
+     "Ekers et ses collègues",
+     "2014",
+     "Méta-analyse de 26 essais : l’activation comportementale réduit la dépression aussi bien que les thérapies cognitives.",
+     "A"
+    ],
+    [
+     "Kredlow et ses collègues",
+     "2015",
+     "L’activité physique régulière améliore la qualité du sommeil, avec des effets faibles à moyens : un maillon qui entraîne le suivant.",
+     "A-B"
+    ],
+    [
+     "Gordon et Chen",
+     "2014",
+     "Après une mauvaise nuit, les couples se disputent plus et règlent moins bien leurs conflits.",
+     "B-C"
+    ]
+   ],
+   "essai": "Dessinez votre propre boucle en quatre ou cinq maillons (ce qui entraîne quoi). Entourez celui que vous pourriez changer demain matin en moins de 15 minutes."
   },
   {
    "nom": "Lire les signaux",
@@ -431,7 +1007,40 @@ export const LECONS = {
      "Changer de téléphone pour rester connectée plus souvent."
     ],
     1
-   ]
+   ],
+   "vecu": "Vous avez peut-être déjà senti que « ça ne va pas », sans savoir dire quoi. C’est flou, diffus, et ce flou décourage d’agir. Pourtant, en regardant de près, deux ou trois signaux sont souvent là : on dort mal et on s’isole, ou on stresse et on n’a plus de marge. Ensemble, ils parlent clairement.",
+   "fig": "signaux",
+   "detail": [
+    [
+     "Deux voyants valent mieux qu’un",
+     "Un signal isolé peut avoir mille causes. Deux signaux qui s’allument ensemble réduisent les possibilités, comme un médecin qui croise les symptômes. Humeur basse et sommeil bas : on commence par le sommeil, qui entraîne souvent l’humeur. Humeur basse et relations basses : le risque est l’isolement, on commence par un contact."
+    ],
+    [
+     "Les signaux précoces",
+     "Certains signes apparaissent avant que la satisfaction de vie ne baisse : irritabilité, envie d’éviter les gens, procrastination, réveils nocturnes, achats compulsifs, cynisme. Les repérer tôt permet d’agir quand le levier est encore petit. Si plusieurs signaux durent plus de deux semaines, ou s’il y a des idées noires, il faut en parler à un professionnel."
+    ]
+   ],
+   "etudes": [
+    [
+     "Cacioppo et Hawkley",
+     "2009",
+     "La solitude rend plus attentif aux signes de rejet, ce qui pousse au retrait et entretient la solitude : d’où l’intérêt d’agir par un contact planifié plutôt que d’attendre l’envie.",
+     "B"
+    ],
+    [
+     "Scott et ses collègues",
+     "2021",
+     "Le sommeil est l’un des rares leviers dont l’effet sur l’humeur est démontré par des essais : quand les deux voyants sont allumés, c’est par lui qu’on commence.",
+     "A"
+    ],
+    [
+     "Karasek",
+     "1979",
+     "Le stress au travail est le plus nocif quand la demande est forte et la marge de décision faible : négocier de la marge agit sur le stress.",
+     "B"
+    ]
+   ],
+   "essai": "Regardez votre dernière semaine et cochez les signaux allumés : humeur, sommeil, relations, sens, stress, autonomie, finances. Si deux le sont, lisez la ligne correspondante dans la table : c’est votre premier levier."
   }
  ],
  "plan-action": [
@@ -456,7 +1065,40 @@ export const LECONS = {
      "Attendre janvier pour commencer."
     ],
     0
-   ]
+   ],
+   "vecu": "Vous connaissez sûrement l’élan du lundi ou du 1er janvier : cette fois, on change tout. Sport, régime, coucher tôt, méditation. Et vous connaissez peut-être aussi le jeudi suivant, où tout s’effondre d’un coup, avec la petite voix qui dit « tu vois, tu n’y arrives jamais ». Ce n’était pas la volonté qui manquait, mais la taille du plan.",
+   "fig": "habitude",
+   "detail": [
+    [
+     "Pourquoi peu d’actions",
+     "Chaque nouvelle habitude demande de l’attention et de l’effort tant qu’elle n’est pas automatique. En lancer cinq à la fois, c’est multiplier les occasions de rater, et un échec en entraîne souvent d’autres. Une à trois actions, bien choisies, laissent le temps à chacune de devenir automatique."
+    ],
+    [
+     "Le « si… alors… »",
+     "Une action tient mieux quand elle est accrochée à un moment précis : « <b>si</b> je finis mon café du matin, <b>alors</b> je marche 10 minutes ». Les psychologues parlent d’<b>intention de mise en œuvre</b>. Elle évite d’avoir à décider chaque jour, et c’est la décision qui coûte."
+    ]
+   ],
+   "etudes": [
+    [
+     "Lally et ses collègues",
+     "2010",
+     "96 personnes : une habitude devenait automatique en 66 jours en médiane (de 18 à 254 selon les personnes et les gestes). Rater un jour ne changeait pas la courbe.",
+     "B"
+    ],
+    [
+     "Gollwitzer et Sheeran",
+     "2006",
+     "Méta-analyse de 94 études : formuler un « si… alors… » augmente nettement les chances de passer à l’action.",
+     "A-B"
+    ],
+    [
+     "Singh et ses collègues",
+     "2023",
+     "Revue de 97 revues : l’activité physique, même modérée comme la marche, réduit la dépression, l’anxiété et la détresse.",
+     "A"
+    ]
+   ],
+   "essai": "Écrivez une seule phrase « si… alors… » pour demain, avec un moment qui existe déjà dans votre journée (le café, le déjeuner, le retour du travail) et un geste de moins de 10 minutes."
   },
   {
    "nom": "Niveau de preuve",
@@ -479,7 +1121,40 @@ export const LECONS = {
      "Les deux se valent forcément, c’est une affaire de goût."
     ],
     1
-   ]
+   ],
+   "vecu": "Vous avez peut-être déjà acheté un complément, une application ou un programme parce qu’il promettait beaucoup, avec des mots savants et des témoignages enthousiastes. Et vous avez peut-être senti, après quelques semaines, que rien n’avait vraiment changé. Ce n’est pas vous : la promesse ne reposait sur rien de solide.",
+   "fig": "preuve",
+   "detail": [
+    [
+     "Pourquoi un essai vaut mieux qu’un témoignage",
+     "Un témoignage dit qu’une personne va mieux, pas pourquoi. Peut-être allait-elle mieux de toute façon, ou faisait-elle autre chose en même temps. Une étude d’observation montre un lien (« les gens qui font X vont mieux ») sans dire qui entraîne quoi. Un <b>essai randomisé</b> tire au sort qui fait X : si ce groupe va mieux, c’est bien X qui a agi. Une <b>méta-analyse</b> rassemble tous les essais."
+    ],
+    [
+     "Le piège de la corrélation",
+     "Les personnes qui font du bénévolat sont plus heureuses. Mais les personnes heureuses font aussi plus de bénévolat. Sans essai, impossible de savoir dans quel sens va l’effet. C’est pour cela que le guide signale le niveau de preuve de chaque action : A, B ou C."
+    ]
+   ],
+   "etudes": [
+    [
+     "Scott et ses collègues",
+     "2021",
+     "Exemple de niveau A : 65 essais randomisés réunis sur le sommeil et la santé mentale.",
+     "A"
+    ],
+    [
+     "Bolier et ses collègues",
+     "2013",
+     "39 essais d’interventions de psychologie positive (gratitude, forces…) : des effets réels mais petits, plus faibles dans les essais les plus rigoureux.",
+     "A-B"
+    ],
+    [
+     "Wilkie et ses collègues",
+     "2026",
+     "Méta-analyse « en réseau » : elle compare dans une même analyse pleine conscience, compassion, exercice et yoga pour le bien-être mental, au lieu de les juger chacun séparément.",
+     "A"
+    ]
+   ],
+   "essai": "Pensez à un conseil bien-être que vous suivez ou que vous avez lu récemment. Sur quoi repose-t-il : un témoignage, une étude d’observation, ou des essais ? Si vous ne savez pas, c’est déjà une réponse."
   },
   {
    "nom": "Règles d’arrêt",
@@ -502,7 +1177,40 @@ export const LECONS = {
      "Alléger ou changer cette action."
     ],
     2
-   ]
+   ],
+   "vecu": "Vous avez peut-être déjà tenu une bonne résolution qui, peu à peu, est devenue un poids : la course qui vole une heure de sommeil, le carnet qu’on remplit par devoir, la culpabilité quand on rate un jour. Vous sentiez que quelque chose clochait, sans oser lâcher, de peur de « manquer de volonté ».",
+   "fig": "arret",
+   "detail": [
+    [
+     "Une action a un coût",
+     "Toute action prend du temps, de l’énergie, de l’attention. Tant que le bénéfice dépasse le coût, elle vaut la peine. Mais le coût peut grimper sans qu’on le voie : fatigue, culpabilité, tensions. Les <b>règles d’arrêt</b> servent à le repérer : sommeil dégradé, conflits en hausse, obligation rigide, culpabilité plus forte que le changement observé."
+    ],
+    [
+     "La rigidité se retourne contre soi",
+     "Même une bonne habitude peut devenir nocive quand elle devient obsession. Des médecins du sommeil ont décrit des patients dont l’insomnie s’aggravait à force de vouloir obtenir le score parfait sur leur montre connectée. Et se juger durement après un écart pousse plutôt à abandonner qu’à reprendre."
+    ]
+   ],
+   "etudes": [
+    [
+     "Baron et ses collègues",
+     "2017",
+     "Décrivent l’« orthosomnie » : la quête d’un sommeil parfait mesuré par un objet connecté finit par aggraver l’insomnie.",
+     "C"
+    ],
+    [
+     "Breines et Chen",
+     "2012",
+     "Après un échec, les personnes encouragées à être bienveillantes envers elles-mêmes faisaient plus d’efforts pour s’améliorer que celles encouragées à se juger.",
+     "B-C"
+    ],
+    [
+     "Polivy et Herman",
+     "1985",
+     "L’effet « tant pis » : après un écart à une règle stricte, on a tendance à tout abandonner. Une règle souple résiste mieux.",
+     "C"
+    ]
+   ],
+   "essai": "Pour une action que vous suivez en ce moment, notez sur 10 ce qu’elle vous apporte et ce qu’elle vous coûte. Si le coût dépasse le bénéfice depuis deux semaines, réduisez la dose de moitié plutôt que d’arrêter net."
   }
  ],
  "variables": [
@@ -527,7 +1235,40 @@ export const LECONS = {
      "Le lieu de vie et le logement."
     ],
     1
-   ]
+   ],
+   "vecu": "Quand on regarde tout ce qui pourrait aller mieux (le travail, la santé, l’argent, le couple, le sport…), vous l’avez peut-être senti : c’est trop. La liste décourage avant même de commencer. Ce classement sert à cela : savoir ce qui pèse le plus, pour ne pas tout porter à la fois.",
+   "fig": "dix",
+   "detail": [
+    [
+     "Comment le classement est fait",
+     "Les dix variables sont classées selon cinq critères : l’<b>étendue</b> de leur effet (combien de domaines elles touchent), leur <b>stabilité</b> dans le temps, leurs <b>interactions</b> avec les autres, la <b>prise</b> qu’on a sur elles, et le <b>niveau de preuve</b>. Les relations arrivent en tête parce qu’elles touchent presque tout ; le sommeil, parce qu’il agit vite et sur beaucoup."
+    ],
+    [
+     "La régulation émotionnelle, la variable méconnue",
+     "Savoir nommer ce qu’on ressent, distinguer un fait de son interprétation, supporter un inconfort sans le fuir, demander de l’aide, réparer après une dispute : ce sont des compétences, qui s’apprennent. Quand elles manquent, la rumination, l’évitement et les conflits s’installent et abîment les autres variables."
+    ]
+   ],
+   "etudes": [
+    [
+     "Aldao, Nolen-Hoeksema et Schweizer",
+     "2010",
+     "114 études : la rumination, l’évitement et la répression sont liés à plus de troubles anxieux et dépressifs ; la réinterprétation et la résolution de problèmes, à moins.",
+     "A-B"
+    ],
+    [
+     "VanderWeele",
+     "2017",
+     "Propose de mesurer l’« épanouissement » avec plusieurs domaines à la fois : bonheur, santé, sens, caractère, relations, sécurité matérielle.",
+     "B"
+    ],
+    [
+     "Anglim et ses collègues",
+     "2020",
+     "Méta-analyse : la personnalité, surtout la stabilité émotionnelle et l’extraversion, est fortement liée au bien-être. Elle n’explique pas tout : c’est pour cela que le classement vise ce sur quoi on a prise.",
+     "A-B"
+    ]
+   ],
+   "essai": "Parmi les dix variables, entourez les deux où vous vous sentez le plus solide, et la seule où un petit progrès changerait le plus de choses pour vous. Gardez cette dernière en tête pour le questionnaire."
   },
   {
    "nom": "Les interactions",
@@ -547,7 +1288,40 @@ export const LECONS = {
      "Le sommeil."
     ],
     2
-   ]
+   ],
+   "vecu": "Vous avez peut-être déjà remarqué qu’une bonne période arrive rarement seule : on dort mieux, on a plus d’énergie pour sortir, on voit plus ses amis, on est plus patient. Et qu’une mauvaise s’étend aussi. Vous sentez que tout est lié, sans voir exactement comment.",
+   "fig": "interactions",
+   "detail": [
+    [
+     "Des effets en chaîne",
+     "Les variables ne sont pas des cases séparées. Le sommeil agit sur la régulation des émotions, qui agit sur les relations, qui agissent sur le stress, qui agit sur le sommeil. L’activité physique améliore le sommeil et l’humeur. L’argent donne de l’autonomie et réduit le stress. Améliorer une variable « carrefour » fait bouger tout le réseau."
+    ],
+    [
+     "Choisir le carrefour",
+     "Si l’on ne peut agir que sur une chose, on choisit celle qui a le plus de flèches sortantes et qui est accessible maintenant. Pour un profil « fatigue, irritabilité, peu d’énergie », c’est souvent le sommeil : il agit en quelques jours ou semaines, et soulage aussi les relations."
+    ]
+   ],
+   "etudes": [
+    [
+     "Yoo et ses collègues",
+     "2007",
+     "Le manque de sommeil rend le cerveau émotionnel plus réactif : la flèche sommeil → régulation émotionnelle.",
+     "B"
+    ],
+    [
+     "Gordon et Chen",
+     "2014",
+     "Moins de sommeil, plus de conflits de couple le lendemain : la flèche sommeil → relations.",
+     "B-C"
+    ],
+    [
+     "Kredlow et ses collègues",
+     "2015",
+     "L’exercice améliore le sommeil : la flèche activité physique → sommeil.",
+     "A-B"
+    ]
+   ],
+   "essai": "Pour la variable qui vous pèse le plus, demandez-vous : qu’est-ce qui la nourrit, en amont ? Souvent, le vrai levier est une flèche plus haut."
   },
   {
    "nom": "Une seule variable",
@@ -567,7 +1341,40 @@ export const LECONS = {
      "Plus de temps libre devant les écrans."
     ],
     0
-   ]
+   ],
+   "vecu": "Vous avez peut-être déjà vécu une vie « où rien ne manque » sur le papier, et pourtant ce sentiment de vide, de « à quoi bon ». Ou au contraire une vie compliquée, mais habitée. Ce qui manque n’est pas le même pour tout le monde, et vous le sentez souvent avant de pouvoir le nommer.",
+   "fig": "profil",
+   "detail": [
+    [
+     "Un levier par profil",
+     "Le chapitre propose une table : à chaque profil, sa variable prioritaire. Isolement : des relations fiables. Sédentarité et humeur basse : l’activité physique. Stress matériel : la sécurité financière. Travail subi : l’autonomie. Vide subjectif : le sens et la contribution. Ce n’est pas une ordonnance, mais un point de départ probable."
+    ],
+    [
+     "Le vide et la contribution",
+     "Quand « tout va bien » mais que rien n’a de goût, le levier est souvent ce qui relie à plus grand que soi : aider, transmettre, créer, prendre soin. Les études montrent qu’aider les autres rend plus heureux dans des pays très différents, riches comme pauvres. Le sens se construit en faisant, rarement en y pensant seul."
+    ]
+   ],
+   "etudes": [
+    [
+     "Aknin et ses collègues",
+     "2013",
+     "Dans 136 pays, dépenser pour les autres est associé à plus de bonheur ; des expériences le confirment au Canada, en Ouganda et en Afrique du Sud.",
+     "B"
+    ],
+    [
+     "Hill et Turiano",
+     "2014",
+     "Avoir un but dans la vie protège la santé à tout âge : un argument pour travailler le sens quand il manque.",
+     "B"
+    ],
+    [
+     "Martela et ses collègues",
+     "2023",
+     "Autonomie, compétence et relation comptent dans les 27 pays européens étudiés : le travail subi pèse parce qu’il prive d’autonomie.",
+     "B"
+    ]
+   ],
+   "essai": "Lisez les cinq profils et choisissez celui qui vous ressemble le plus aujourd’hui. Notez la variable correspondante : le questionnaire vous dira si votre intuition est juste."
   }
  ]
 };

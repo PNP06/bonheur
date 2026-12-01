@@ -5,6 +5,7 @@
 // Rien n'est noté ni enregistré : l'état des exercices ne vit que dans la page.
 
 import { LECONS } from './lecons.js';
+import { schemaHTML, wireSchemas } from './schemas.js';
 
 const escF = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const lettre = (j) => String.fromCharCode(65 + j);
@@ -252,8 +253,13 @@ export function exerciceHTML(id, x = {}) {
       <p class="cx-k">Notion ${i + 1} sur ${n} · ${escF(sitNom(id, i))}</p>
       ${l ? `<h2 class="cx-h" tabindex="-1">${escF(l.titre)}</h2>
       <p class="cx-recu"><span class="pre-label">On entend souvent</span>${escF(l.recu)}</p>
+      ${l.vecu ? `<p class="cx-vecu"><span class="pre-label">Vous l’avez sûrement senti</span>${l.vecu}</p>` : ''}
       <div class="pre-key cx-learn"><p class="pre-label">Ce qu’il faut savoir</p><p><b>${escF(l.key[0])}</b></p><p>${l.key[1]}</p></div>
+      ${l.fig ? schemaHTML(l.fig) : ''}
+      ${l.detail ? `<div class="cx-detail"><p class="pre-label">Comprendre en détail</p>${l.detail.map(([h, t]) => `<h3>${escF(h)}</h3><p>${t}</p>`).join('')}</div>` : ''}
       <div class="cx-ex"><p class="pre-label">Un exemple</p><p>${l.exemple}</p></div>
+      ${l.etudes ? `<div class="cx-etudes"><p class="pre-label">Ce que montrent les études</p><ul>${l.etudes.map(([qui, an, quoi, niv]) => `<li class="cx-etude"><cite>${escF(qui)}, ${escF(an)}</cite><span class="cx-niv" title="Niveau de preuve (voir Méthode et sources)">${/^[A-D]/.test(niv) ? 'Preuve ' : ''}${escF(niv)}</span><p>${quoi}</p></li>`).join('')}</ul></div>` : ''}
+      ${l.essai ? `<div class="cx-essai"><p class="pre-label">Essayez maintenant · 2 minutes</p><p>${l.essai}</p></div>` : ''}
       ${l.plus ? `<details class="cx-plus"><summary>Pour aller plus loin : ${escF(l.plus[0])}</summary><p>${l.plus[1]}</p></details>` : ''}` : ''}
       <div class="cx-apply"><p class="pre-label">À vous · appliquez cette notion</p>
         <p class="cx-case"${l ? '' : ' tabindex="-1"'}>${escF(s[0])}</p>
@@ -310,6 +316,7 @@ export function quizHTML() {
  * @param {{onStep?: (k: number, total: number) => void, onDone?: (id: string) => void, onQuiz?: (premier: number) => void}} cb
  */
 export function wireFormation(root = document, cb = {}) {
+  wireSchemas(root);
   root.querySelectorAll('.cx').forEach((box) => {
     const ex = EXERCICES[box.dataset.cx];
     if (!ex || box.dataset.wired) return;
