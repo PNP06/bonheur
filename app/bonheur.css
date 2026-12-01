@@ -108,7 +108,7 @@ main:not(.wide) .site-nav .lbl-short { display: inline; }
 @media (max-width: 560px) { .site-nav { overflow-x: auto; scrollbar-width: none; justify-content: flex-start; } .site-nav a { padding: 8px 7px; } }
 /* Petit téléphone : le logo DD ramène déjà à l'accueil ; sans le lien « Accueil », les quatre autres tiennent sans défiler (« …cueil » coupé). */
 @media (max-width: 420px) { .site-nav .nav-home { display: none; } }
-@media (max-width: 360px) { .site-nav a { padding: 8px 5px; font-size: 13px; } .top-row { gap: 8px; } }
+@media (max-width: 360px) { .site-nav a { padding: 8px 4px; font-size: 12.5px; } .top-row { gap: 6px; } }
 .art-rule-head .pre-num { margin-bottom: 4px; }
 .pre-key ul, .pre-key ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
 .pre-key li::marker { color: var(--anis); }
