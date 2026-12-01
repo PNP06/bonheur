@@ -72,3 +72,26 @@ test('la synthèse texte reprend priorités et avertissement', () => {
   assert.match(t, /1\. Sommeil et rythmes - 1,0\/4 · priorité rouge/);
   assert.match(t, /ne constitue pas un diagnostic/);
 });
+
+
+test('une seule réponse ne dessine pas de pétale exploitable, malgré une moyenne calculable', () => {
+  const s = emptyState(cfg);
+  s.answers.sommeil[0] = 0;
+  const d = summaries(cfg, s).find((x) => x.id === 'sommeil');
+  assert.equal(d.rawScore, 0);
+  assert.equal(d.eligible, false);
+  assert.equal(d.score, null);
+  assert.equal(d.status.key, 'empty');
+  assert.deepEqual(priorities(cfg, s), []);
+});
+
+test('un domaine facultatif ignoré permet un test terminé sans 60 réponses données', () => {
+  const s = emptyState(cfg);
+  for (const d of cfg.domains) {
+    if (d.optional) s.skipped[d.id] = true;
+    else fill(s, d.id, 3);
+  }
+  const p = progress(cfg, s);
+  assert.equal(p.done, p.total);
+  assert.equal(p.answered, p.total - 5);
+});
