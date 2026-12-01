@@ -313,7 +313,11 @@ export function quizHTML() {
 /**
  * Branche les chapitres pas à pas et le test final présents dans `root` (l'état des situations ne vit que pendant la
  * visite ; « chapitre terminé » et « test final terminé » sont gardés par app/parcours.js, via les rappels).
- * @param {{onStep?: (k: number, total: number) => void, onDone?: (id: string) => void, onQuiz?: (premier: number) => void}} cb
+ * Chaque réponse et chaque étape sont confiées à cb.keep (gardées dans le navigateur) ; cb.saved les rend au retour,
+ * et on les rejoue sans bouger la page : on retrouve le chapitre et le test final où on les avait laissés.
+ * @param {{onStep?: (k: number, total: number) => void, onDone?: (id: string) => void, onQuiz?: (premier: number) => void,
+ *   saved?: (id: string) => ({ev: Array<Array<string|number>>, step?: number} | null), keep?: (id: string, x: {ev: Array<Array<string|number>>, step: number}) => void,
+ *   quizSaved?: () => ({ev: Array<Array<string|number>>} | null), quizKeep?: (x: {ev: Array<Array<string|number>>} | null) => void}} cb
  */
 export function wireFormation(root = document, cb = {}) {
   wireSchemas(root);
@@ -326,7 +330,10 @@ export function wireFormation(root = document, cb = {}) {
     const panels = [...box.querySelectorAll('.cx-panel')], tabs = [...box.querySelectorAll('.cx-tabs button')];
     // Comme dans la chrysalide : on ne va à une étape que si les situations d'avant sont réussies (ou le chapitre déjà fini).
     const canGo = (k) => already || k <= 1 || Array.from({ length: k - 1 }, (_, i) => i).every((i) => ok.has(i));
-    let cur = 0;
+    let cur = 0, replay = false;
+    const ev = [];
+    const keep = () => { if (!replay) cb.keep?.(box.dataset.cx, { ev: ev.slice(), step: cur }); };
+    const focusOn = (el) => { if (!replay) el?.focus({ preventScroll: true }); };
     const count = () => {
       box.querySelector('[data-cx-ok]').textContent = String(ok.size);
       box.querySelector('.cx-count').lastChild.textContent = ` notion${ok.size > 1 ? 's' : ''} acquise${ok.size > 1 ? 's' : ''} sur ${n}`;
@@ -342,9 +349,10 @@ export function wireFormation(root = document, cb = {}) {
     const show = (k, focus = true) => {
       if (!canGo(k)) return;
       cur = k;
+      keep();
       panels.forEach((p, i) => { p.hidden = i !== k; });
       tabs.forEach((t, i) => { if (i === k) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current'); });
-      if (focus) {
+      if (focus && !replay) {
         const top = box.getBoundingClientRect().top;
         if (top < 0 || top > window.innerHeight * 0.5) box.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         panels[k].querySelector('.cx-h, .cx-case')?.focus({ preventScroll: true });
@@ -363,10 +371,11 @@ export function wireFormation(root = document, cb = {}) {
         ok.add(i);
         if (!tried.has(i)) first.add(i);
         count();
-        li.querySelector('.cx-next')?.focus({ preventScroll: true });
+        focusOn(li.querySelector('.cx-next'));
       };
       // Comme dans Papillon : une réponse par question ; après une erreur, l'explication puis un autre exemple.
       const renderRetry = () => {
+        ev.push(['o', i]); keep();
         const [q, choices, g] = retry;
         rb.hidden = false;
         rb.innerHTML = `<p class="pre-label">Un autre exemple</p><p class="cx-case" tabindex="-1">${escF(q)}</p>
@@ -375,20 +384,23 @@ export function wireFormation(root = document, cb = {}) {
         const rfb = rb.querySelector('.pre-exo-fb');
         rb.querySelectorAll('button[data-rans]').forEach((b) => b.addEventListener('click', () => {
           if (ok.has(i)) return;
+          ev.push(['r', i, Number(b.dataset.rans)]);
           const right = Number(b.dataset.rans) === g;
           b.setAttribute('aria-pressed', 'true');
           rb.querySelectorAll('button[data-rans]').forEach((x) => { x.disabled = true; });
           b.classList.add(right ? 'is-good' : 'is-bad');
           rfb.hidden = false;
-          if (right) { rfb.innerHTML = '<b>Exact.</b> Tu as appliqué la notion à un autre exemple : elle est acquise.'; acquire(); return; }
+          if (right) { rfb.innerHTML = '<b>Exact.</b> Tu as appliqué la notion à un autre exemple : elle est acquise.'; acquire(); keep(); return; }
+          keep();
           rfb.innerHTML = '<b>Pas encore.</b> Relis « Ce qu’il faut savoir » plus haut, puis réessaie. <button type="button" class="btn small cx-again">Réessayer</button>';
           rfb.querySelector('.cx-again').addEventListener('click', () => { renderRetry(); rb.querySelector('button[data-rans]')?.focus(); });
         }));
-        rb.querySelector('.cx-case')?.focus({ preventScroll: true });
+        focusOn(rb.querySelector('.cx-case'));
       };
       li.querySelectorAll('button[data-ans]').forEach((b) => b.addEventListener('click', () => {
         if (ok.has(i) || tried.has(i)) return;
         const j = Number(b.dataset.ans);
+        ev.push(['a', i, j]);
         b.setAttribute('aria-pressed', 'true');
         li.querySelectorAll('button[data-ans]').forEach((x) => { x.disabled = true; });
         fb.hidden = false;
@@ -404,15 +416,35 @@ export function wireFormation(root = document, cb = {}) {
           fb.querySelector('.cx-other')?.addEventListener('click', (e) => { e.currentTarget.disabled = true; renderRetry(); });
           if (!retry) acquire();
         }
+        keep();
       }));
     });
     box.cxShow = show;
     count();
+    // Retour sur un chapitre commencé : on rejoue les réponses gardées, puis on rouvre l'étape où l'on était.
+    const saved = cb.saved?.(box.dataset.cx);
+    if (saved?.ev?.length || saved?.step) {
+      replay = true;
+      try {
+        saved.ev.forEach(([t, i, j]) => {
+          const li = box.querySelector(`.cx-sit[data-sit="${i}"]`);
+          if (!li) return;
+          if (t === 'a') li.querySelector(`button[data-ans="${j}"]`)?.click();
+          else if (t === 'o') (li.querySelector('.cx-again') || li.querySelector('.cx-other'))?.click();
+          else if (t === 'r') li.querySelector(`button[data-rans="${j}"]`)?.click();
+        });
+        let k = Math.min(Math.max(saved.step || 0, 0), panels.length - 1);
+        while (k > 0 && !canGo(k)) k -= 1;
+        if (k) show(k, false);
+      } finally { replay = false; }
+      box.dataset.resumed = '1';
+    }
   });
-  wireQuiz(root, cb.onQuiz);
+  wireQuiz(root, cb);
 }
 
-function wireQuiz(root, onQuiz) {
+function wireQuiz(root, cb) {
+  const onQuiz = cb.onQuiz;
   const box = root.querySelector('[data-quiz]');
   if (!box || box.dataset.wired) return;
   box.dataset.wired = '1';
@@ -423,6 +455,9 @@ function wireQuiz(root, onQuiz) {
   const items = [...box.querySelectorAll('.pre-quiz-item')];
   const end = box.querySelector('.pre-quiz-end');
   const tries = new Map();
+  let replay = false;
+  const ev = [];
+  const keep = () => { if (!replay) cb.quizKeep?.({ ev: ev.slice() }); };
   const progress = () => { count.textContent = ok; bar.style.width = `${Math.round((ok / n) * 100)}%`; };
   items.forEach((it) => {
     const i = Number(it.dataset.q);
@@ -432,6 +467,7 @@ function wireQuiz(root, onQuiz) {
     it.querySelectorAll('button[data-qa]').forEach((b) => b.addEventListener('click', () => {
       if (it.dataset.done) return;
       const j = Number(b.dataset.qa);
+      ev.push(['a', i, j]);
       tries.set(i, (tries.get(i) || 0) + 1);
       if (j === good) {
         it.dataset.done = '1';
@@ -442,25 +478,27 @@ function wireQuiz(root, onQuiz) {
         progress();
         fb.innerHTML = `<b>Oui.</b> ${escF(why)}`;
         next.hidden = false;
-        next.focus({ preventScroll: true });
+        if (!replay) next.focus({ preventScroll: true });
       } else {
         b.classList.add('is-bad');
         b.disabled = true;
         fb.innerHTML = `<b>Pas tout à fait.</b> ${escF(why)} Essaie une autre réponse.`;
       }
       fb.hidden = false;
+      keep();
     }));
     next.addEventListener('click', () => {
       it.hidden = true;
-      if (i + 1 < n) { items[i + 1].hidden = false; items[i + 1].querySelector('button[data-qa]')?.focus({ preventScroll: true }); return; }
+      ev.push(['n', i]); keep();
+      if (i + 1 < n) { items[i + 1].hidden = false; if (!replay) items[i + 1].querySelector('button[data-qa]')?.focus({ preventScroll: true }); return; }
       box.querySelector('[data-quiz-score]').textContent = `${first} bonne${first > 1 ? 's' : ''} réponse${first > 1 ? 's' : ''} sur ${n} du premier coup.`;
       end.hidden = false;
       onQuiz?.(first);
-      end.focus({ preventScroll: true });
+      if (!replay) end.focus({ preventScroll: true });
     });
   });
   box.querySelector('.pre-quiz-again').addEventListener('click', () => {
-    ok = 0; first = 0; tries.clear();
+    ok = 0; first = 0; tries.clear(); ev.length = 0; cb.quizKeep?.(null);
     items.forEach((it, k) => {
       delete it.dataset.done;
       it.hidden = k > 0;
@@ -473,4 +511,18 @@ function wireQuiz(root, onQuiz) {
     items[0].querySelector('button[data-qa]')?.focus({ preventScroll: true });
   });
   progress();
+  // Retour sur le test final commencé : on rejoue les réponses gardées.
+  const saved = cb.quizSaved?.();
+  if (saved?.ev?.length) {
+    replay = true;
+    try {
+      saved.ev.forEach(([t, i, j]) => {
+        const it = items[i];
+        if (!it || it.hidden) return;
+        if (t === 'a') it.querySelector(`button[data-qa="${j}"]:not(:disabled)`)?.click();
+        else if (t === 'n' && !it.querySelector('.pre-quiz-next').hidden) it.querySelector('.pre-quiz-next').click();
+      });
+    } finally { replay = false; }
+    box.dataset.resumed = '1';
+  }
 }
