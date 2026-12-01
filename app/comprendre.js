@@ -164,14 +164,14 @@ export function verrouHTML() {
 function diplomeHTML() {
   return `<section id="ch-diplome" class="pre-diplome" aria-labelledby="ch-dip-t"${diplomeActuel() ? '' : ' hidden'}>
     <p class="pre-label">Les racines sont terminées</p>
-    <h2 id="ch-dip-t" data-sub="Votre diplôme">Votre diplôme des racines</h2>
+    <h2 id="ch-dip-t" data-sub="Votre diplôme">Diplôme : les racines du bonheur</h2>
     <p>Téléchargez votre diplôme : c’est une image à garder, et c’est aussi <b>la clé du test</b>. Il s’ouvre dès le téléchargement, et reste ouvert dans ce navigateur. Sur un autre appareil, il suffira de charger le diplôme.</p>
     <div class="pre-dip-form">
       <label for="dip-prenom">Votre prénom sur le diplôme <span class="muted">(facultatif, écrit seulement dans l’image)</span></label>
       <input id="dip-prenom" maxlength="30" autocomplete="off">
       <label class="pre-dip-check" for="dip-score"><input type="checkbox" id="dip-score"> Afficher mon score du test final</label>
     </div>
-    <div class="pre-dip-view"><canvas id="dip-canvas" width="2000" height="1414" role="img" aria-label="Aperçu de votre diplôme des racines"></canvas></div>
+    <div class="pre-dip-view"><canvas id="dip-canvas" width="2000" height="1414" role="img" aria-label="Aperçu de votre diplôme : les racines du bonheur"></canvas></div>
     <div class="actions"><button type="button" class="btn primary" id="dip-dl">Télécharger mon diplôme</button></div>
     <p class="privacy" id="dip-done"${diplomeOuvert() ? '' : ' hidden'}>Diplôme téléchargé. Gardez-le : il ouvre le test.</p>
     <p class="muted small">Le diplôme ne contient aucune réponse. Il atteste un parcours de lecture, pas une compétence. Comme tout se passe sur votre appareil, rien n’empêche d’en fabriquer un : il sert de repère et de clé, pas de preuve.</p>

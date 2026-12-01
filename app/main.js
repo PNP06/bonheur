@@ -39,7 +39,7 @@ function saveAnswers() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.q)); } catch { /* stockage indisponible : le fichier de reprise reste possible */ }
 }
 const started = () => progress(cfg, state.q).answered > 0;
-// Le test s'ouvre avec le diplôme des racines, téléchargé ou chargé (décisions de David, 1er décembre 2026,
+// Le test s'ouvre avec le diplôme des racines du bonheur, téléchargé ou chargé (décisions de David, 1er décembre 2026,
 // comme dans Papillon). Les personnes qui avaient déjà commencé à répondre gardent l'accès.
 const qOpen = () => diplomeOuvert() || started();
 
@@ -755,7 +755,7 @@ function openPause() {
 
 function openResume() {
   const d = dialog(`<h2>Reprendre avec mon diplôme ou mon fichier</h2>
-    <p>Votre diplôme des racines (une image) ouvre le test. Votre fichier de pause reprend où vous en étiez, dans les racines et dans vos réponses. Ils sont lus dans cet onglet, sans être envoyés nulle part.</p>
+    <p>Votre diplôme des racines du bonheur (une image) ouvre le test. Votre fichier de pause reprend où vous en étiez, dans les racines et dans vos réponses. Ils sont lus dans cet onglet, sans être envoyés nulle part.</p>
     <label class="dropzone" id="drop">${icon('upload')}<b>Choisir mon diplôme ou mon fichier</b><span class="muted small">ou le glisser ici (diplome-comprendre-bonheur-….png, ou bonheur-reponses-….txt)</span><input type="file" id="resume-file" accept=".txt,.png,text/plain,image/png"></label>
     <p id="resume-error" class="error" role="alert"></p>
     <details><summary>Ou coller le texte du fichier</summary><textarea id="resume-text" placeholder="Collez ici le contenu du fichier"></textarea>

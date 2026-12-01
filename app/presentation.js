@@ -13,7 +13,7 @@ function porteHTML() {
   const where = reste.length ? CHAPTERS.findIndex((c) => c.id === reste[0]) : -1;
   return `<aside class="bh-porte" aria-label="Pour ouvrir le test">
     <p class="pre-label">Pour ouvrir le test</p>
-    <p><b>Le test s’ouvre avec le diplôme des racines.</b> Huit chapitres courts, puis un test final qui vous le donne : de quoi bien répondre, et surtout de quoi lire votre fleur. Vous avez déjà votre diplôme ? Chargez-le.</p>
+    <p><b>Le test s’ouvre avec le diplôme des racines du bonheur.</b> Huit chapitres courts, puis un test final qui vous le donne : de quoi bien répondre, et surtout de quoi lire votre fleur. Vous avez déjà votre diplôme ? Chargez-le.</p>
     <ol class="bh-porte-track" aria-hidden="true">${CHAPTERS.map((c) => `<li class="${reste.includes(c.id) ? '' : 'ok'}"></li>`).join('')}<li class="${comprendreFini() ? 'ok ' : ''}bh-porte-q"></li></ol>
     <p class="bh-porte-n">${faits ? `${faits} chapitre${faits > 1 ? 's' : ''} terminé${faits > 1 ? 's' : ''} sur ${CHAPTERS.length}` : 'Aucun chapitre terminé pour l’instant'}${reste.length ? '' : comprendreFini() ? ' · test final réussi : il reste à télécharger votre diplôme' : ' · il reste le test final'}.</p>
     <div class="hv-ctas">${where >= 0 ? `<a class="btn anis" href="#comprendre/${CHAPTERS[where].id}">${faits ? `Reprendre : chapitre ${where + 1}` : 'Commencer par les racines'}</a>` : `<a class="btn anis" href="#comprendre/garder">${comprendreFini() ? 'Aller à mon diplôme' : 'Passer le test final'}</a>`}<button class="btn hv-ghost" id="resume" type="button">Charger mon diplôme ou mon fichier</button></div>

@@ -104,8 +104,8 @@ export function dessinerDiplome(canvas, { cle, prenom = '', score = false, total
 
   const date = dipDateLongue(cle.date);
   const nom = String(prenom || '').trim().slice(0, 30);
-  txt('BONHEUR, LE GUIDE OPÉRATIONNEL · ÉTAPE 1 TERMINÉE', 500, 192, '600 14px Inter, sans-serif', DIP_C.encre);
-  txt('Diplôme des racines', 500, 242, '800 44px Poppins, sans-serif', DIP_C.sapin);
+  txt('LA MÉTHODE FLEUR · ÉTAPE 1 TERMINÉE', 500, 192, '600 14px Inter, sans-serif', DIP_C.encre);
+  txt('Diplôme : les racines du bonheur', 500, 242, '800 42px Poppins, sans-serif', DIP_C.sapin);
   if (nom) {
     txt('décerné à', 500, 274, '400 17px Inter, sans-serif', DIP_C.gris);
     txt(nom, 500, 310, '600 30px Poppins, sans-serif', DIP_C.sapin);
