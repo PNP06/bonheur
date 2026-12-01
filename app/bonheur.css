@@ -712,3 +712,10 @@ dialog.start-dialog { max-width: min(600px, calc(100vw - 24px)); max-height: cal
 .cx-retry-box[hidden] { display: none; }
 .cx-retry-box > .pre-label { margin: 0; }
 .cx-apply .btn.small { margin-left: 6px; vertical-align: middle; }
+
+/* Accroche de l'accueil (retour de David, 1er décembre 2026) : le marché du bonheur face au savoir des chercheurs. */
+.bh-preuves { list-style: none; margin: 4px 0 6px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.bh-preuves li { display: grid; align-content: start; gap: 4px; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); }
+.bh-preuves b { font: 700 17px/1.2 var(--title); color: var(--anis); }
+.bh-preuves span { font-size: 14.5px; line-height: 1.4; opacity: .92; }
+@media (max-width: 720px) { .bh-preuves { grid-template-columns: 1fr; } }
