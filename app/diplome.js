@@ -127,7 +127,7 @@ export function dessinerDiplome(canvas, { cle, prenom = '', score = false, total
   ctx.strokeStyle = DIP_C.trait; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(110, 614); ctx.lineTo(890, 614); ctx.stroke();
   txt('bonheur.ddlab.fr · Un projet DD Lab', 110, 638, '400 13.5px Inter, sans-serif', DIP_C.gris, 'left');
   txt(`Clé du test : BNH-${cle.code}`, 890, 638, '600 13.5px Inter, sans-serif', DIP_C.sapin, 'right');
-  txt('Ce diplôme atteste un parcours de lecture, pas une compétence médicale. Gardez-le : il ouvre le test.', 500, 660, '400 12px Inter, sans-serif', DIP_C.gris);
+  txt('Ce diplôme atteste un parcours de lecture, pas une compétence médicale. Garde-le : il ouvre le test.', 500, 660, '400 12px Inter, sans-serif', DIP_C.gris);
 }
 
 // ---------- La clé dans l'image PNG ----------

@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { CHAPTERS } from '../app/content.js';
 import { ACCOMP, EXERCICES, QUIZ, TEMPS, RAPPELS, exerciceHTML, quizHTML, cxSteps } from '../app/formation.js';
 import { LECONS } from '../app/lecons.js';
+import { SCHEMAS, schemaHTML } from '../app/schemas.js';
 
 const cfg = JSON.parse(readFileSync(new URL('../app/data/questionnaire.json', import.meta.url), 'utf8'));
 
@@ -77,4 +78,21 @@ test('chaque notion est enseignée avant d’être appliquée, et a un autre exe
       assert.ok(learn > 0 && apply > learn, `${c.id} : la leçon vient avant la question`);
     });
   }
+});
+
+test('chaque notion part du vécu, a une figure, s’explique en détail, cite ses études et propose un essai', () => {
+  const figs = new Set();
+  for (const [id, ls] of Object.entries(LECONS)) for (const l of ls) {
+    const n = `${id} : ${l.nom}`;
+    assert.ok(l.vecu && l.essai, n);
+    assert.ok(SCHEMAS.includes(l.fig), `${n} : figure ${l.fig}`);
+    figs.add(l.fig);
+    assert.ok(l.detail?.length >= 2 && l.detail.every(([h, t]) => h && t), n);
+    assert.ok(l.etudes?.length >= 2, n);
+    for (const [qui, an, quoi, niv] of l.etudes) assert.ok(qui && /\d/.test(an) && quoi && niv, `${n} : ${qui}`);
+    const html = exerciceHTML(id);
+    assert.ok(html.includes(`data-sx="${l.fig}"`), `${n} : la figure est affichée`);
+  }
+  assert.equal(figs.size, SCHEMAS.length, 'une figure différente par notion');
+  for (const f of SCHEMAS) assert.ok(/<svg|<ol|<div/.test(schemaHTML(f)) && !schemaHTML(f).includes('NaN'), f);
 });

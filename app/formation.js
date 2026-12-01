@@ -1,16 +1,17 @@
 // Pédagogie de la page « Comprendre », sur le modèle de la chrysalide de Papillon (PNP06/Psytest, app/prerequis.js
 // et app/exercices.js) : des objectifs par chapitre, l'idée reçue de départ, ce que le chapitre ne change pas,
-// un exercice « À vous de jouer » avec l'explication tout de suite, une question « Et vous ? » reliée au test,
+// un exercice « À toi de jouer » avec l'explication tout de suite, une question « Et toi ? » reliée au test,
 // puis un test final. Tout le fond vient des chapitres docs/01 à docs/08 : ces textes ne font que l'accompagner.
 // Rien n'est noté ni enregistré : l'état des exercices ne vit que dans la page.
 
 import { LECONS } from './lecons.js';
+import { schemaHTML, wireSchemas } from './schemas.js';
 
 const escF = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const lettre = (j) => String.fromCharCode(65 + j);
 
 /** Ce que la lecture complète doit permettre (affiché sur la page d'entrée). */
-export const OBJECTIF_GENERAL = 'À la fin des racines, vous saurez dire ce qui pèse vraiment sur le bonheur durable, repérer les illusions qui font faire de mauvais choix, et choisir par où commencer, sans chercher à tout changer à la fois.';
+export const OBJECTIF_GENERAL = 'À la fin des racines, tu sauras dire ce qui pèse vraiment sur le bonheur durable, repérer les illusions qui font faire de mauvais choix, et choisir par où commencer, sans chercher à tout changer à la fois.';
 
 /** Les quatre temps de la lecture : un bandeau au premier chapitre de chaque temps. */
 export const TEMPS = {
@@ -22,64 +23,64 @@ export const TEMPS = {
 
 /**
  * Accompagnement de chaque chapitre.
- * objectifs : ce que vous saurez faire ; arrive : l'idée de départ ; rassure : ce que le chapitre ne change pas ;
- * question : « Et vous ? » (dernier écran de l'exercice) ; domaines : parties du test liées au chapitre.
+ * objectifs : ce que tu sauras faire ; arrive : l'idée de départ ; rassure : ce que le chapitre ne change pas ;
+ * question : « Et toi ? » (dernier écran de l'exercice) ; domaines : parties du test liées au chapitre.
  */
 export const ACCOMP = {
   definir: {
     objectifs: ['Distinguer plaisir, satisfaction de vie, bien-être et sens.', 'Expliquer pourquoi le bonheur se suit avec plusieurs indicateurs, et non avec une seule note.'],
     arrive: '« Être heureux, c’est se sentir bien. » C’est la définition la plus courante, et elle n’en couvre qu’une partie. Ce chapitre montre de quoi le bonheur est fait quand on le mesure sérieusement.',
     rassure: 'Les moments agréables comptent : <b>ils font partie du bien-être</b>. Ils ne suffisent simplement pas à le résumer.',
-    question: 'En ce moment, qu’est-ce qui va plutôt bien : votre humeur, votre jugement sur votre vie, ou le sentiment d’avancer ? Les trois peuvent aller dans des directions différentes.',
+    question: 'En ce moment, qu’est-ce qui va plutôt bien : ton humeur, ton jugement sur ta vie, ou le sentiment d’avancer ? Les trois peuvent aller dans des directions différentes.',
     domaines: ['sens', 'relations'],
   },
   neuroscience: {
     objectifs: ['Dire ce que fait vraiment la dopamine : vouloir n’est pas aimer.', 'Expliquer pourquoi il n’existe ni centre ni molécule du bonheur.'],
     arrive: '« Le bonheur, c’est la dopamine. » Ou la sérotonine. L’idée d’une molécule à augmenter est séduisante, et elle est fausse. Ce chapitre montre ce que la neuroscience permet de dire, et ce qu’elle ne permet pas encore de dire.',
-    rassure: 'Ce que vous faites change bien votre cerveau : <b>sommeil, exercice, apprentissage, thérapie</b> modifient les circuits. Mais lentement, par la répétition, et non par un raccourci chimique.',
-    question: 'Quelle stimulation recherchez-vous souvent sans qu’elle vous laisse vraiment satisfait ensuite ?',
+    rassure: 'Ce que tu fais change bien ton cerveau : <b>sommeil, exercice, apprentissage, thérapie</b> modifient les circuits. Mais lentement, par la répétition, et non par un raccourci chimique.',
+    question: 'Quelle stimulation recherches-tu souvent sans qu’elle te laisse vraiment satisfait ensuite ?',
     domaines: ['numerique', 'sommeil'],
   },
   determinants: {
     objectifs: ['Classer les grands déterminants : ce qui pèse beaucoup, modérément, peu.', 'Dire jusqu’où l’argent compte, et pourquoi la qualité d’une relation compte plus que son statut.'],
     arrive: '« Avec plus d’argent, un meilleur poste ou quelqu’un dans ma vie, je serais heureux. » Ce chapitre classe les facteurs selon leur poids réel. Les plus importants sont rarement les plus spectaculaires.',
-    rassure: 'Vous n’avez pas à tout améliorer en même temps. La personnalité et les circonstances pèsent, mais <b>sommeil, relations et activité physique</b> restent des leviers sur lesquels on a prise.',
-    question: 'Parmi les déterminants de « très forte importance », lequel est le plus fragile chez vous en ce moment ?',
+    rassure: 'Tu n’as pas à tout améliorer en même temps. La personnalité et les circonstances pèsent, mais <b>sommeil, relations et activité physique</b> restent des leviers sur lesquels on a prise.',
+    question: 'Parmi les déterminants de « très forte importance », lequel est le plus fragile chez toi en ce moment ?',
     domaines: ['relations', 'sante', 'finances'],
   },
   illusions: {
     objectifs: ['Reconnaître l’adaptation hédonique et le biais de projection dans ses propres choix.', 'Évaluer une décision sur une semaine ordinaire, et non sur son meilleur moment.'],
     arrive: '« Quand j’aurai cette maison, ce poste, cette personne, ce sera bon. » On imagine le futur à partir de ce qu’on ressent aujourd’hui. Ce chapitre décrit les erreurs de prédiction qui font faire de mauvais arbitrages.',
     rassure: 'Ces illusions sont <b>humaines</b> : tout le monde y est sujet. Les repérer ne demande pas de renoncer à ses projets, seulement de les évaluer autrement.',
-    question: 'Pensez à une décision que vous envisagez. À quoi ressemblerait une semaine ordinaire, une fois la nouveauté passée ?',
+    question: 'Pense à une décision que tu envisages. À quoi ressemblerait une semaine ordinaire, une fois la nouveauté passée ?',
     domaines: ['numerique', 'finances', 'travail'],
   },
   philosophies: {
     objectifs: ['Dire ce que les données actuelles confirment chez Aristote, Épicure, les stoïciens, le bouddhisme ou Frankl.', 'Repérer leurs limites : aucun auteur ne fournit seul un modèle suffisant.'],
     arrive: '« Les anciens avaient déjà tout compris. » Ou à l’inverse : « La philosophie, ce sont des opinions. » Ce chapitre confronte huit traditions aux données actuelles, sans en faire des scientifiques.',
     rassure: 'Une sagesse peut rester utile <b>même quand la science ne la confirme pas entièrement</b>. Le chapitre sépare ce qui est confirmé, ce qui est limité, et ce qu’on peut en faire.',
-    question: 'Quelle idée d’un de ces auteurs vous parle le plus ? Et quelle limite le chapitre lui trouve-t-il ?',
+    question: 'Quelle idée d’un de ces auteurs te parle le plus ? Et quelle limite le chapitre lui trouve-t-il ?',
     domaines: ['sens', 'autonomie'],
   },
   systeme: {
     objectifs: ['Lire son bien-être comme un tableau de bord : expositions, protections, signaux précoces.', 'Repérer une boucle qui dégrade plusieurs domaines à la fois, et l’endroit où la casser.'],
     arrive: '« Je vais tout changer d’un coup. » Ou : « Tant que rien de grave n’arrive, ça va. » Ce chapitre propose de piloter son bien-être comme on gère des risques : surveiller tôt, corriger le rouge d’abord.',
     rassure: 'Il ne s’agit pas de <b>maximiser chaque indicateur</b>. L’objectif est d’éviter les états rouges qui durent et de protéger ce qui tient déjà.',
-    question: 'Quel signal apparaît chez vous quand les choses commencent à se dégrader : irritabilité, retrait, réveils nocturnes, procrastination ?',
+    question: 'Quel signal apparaît chez toi quand les choses commencent à se dégrader : irritabilité, retrait, réveils nocturnes, procrastination ?',
     domaines: ['sante', 'travail'],
   },
   'plan-action': {
     objectifs: ['Choisir une à trois actions à fort effet et faible effort, plutôt qu’un programme complet.', 'Savoir quand arrêter ou revoir une action qui coûte plus qu’elle n’apporte.'],
     arrive: '« Cette fois, je m’y mets vraiment : sport tous les jours, méditation, moins d’écrans, nouveau régime. » Ce chapitre explique pourquoi le meilleur plan n’est pas le plus ambitieux, et dans quel ordre avancer.',
     rassure: 'Une action qui ne prend pas <b>n’est pas un échec personnel</b>. Les règles de prudence du chapitre disent justement quand la revoir.',
-    question: 'Quelle action du niveau 1 pourriez-vous essayer dès cette semaine, à une dose qui reste facile ?',
+    question: 'Quelle action du niveau 1 pourrais-tu essayer dès cette semaine, à une dose qui reste facile ?',
     domaines: ['activite', 'sommeil', 'relations'],
   },
   variables: {
     objectifs: ['Nommer les dix variables qui comptent sur plusieurs décennies, et leur ordre.', 'Choisir la variable prioritaire selon son profil, en tenant compte de leurs interactions.'],
     arrive: '« Il faudrait que je règle tout. » Ce dernier chapitre ramène l’ensemble à dix variables, et montre qu’en améliorer une, bien choisie, en fait bouger plusieurs.',
-    rassure: 'Le classement est une <b>moyenne</b>. La bonne variable pour vous dépend de votre situation : c’est ce que le test aide à repérer.',
-    question: 'Si vous ne deviez améliorer qu’une variable ce mois-ci, laquelle casserait le plus de boucles négatives chez vous ?',
+    rassure: 'Le classement est une <b>moyenne</b>. La bonne variable pour toi dépend de ta situation : c’est ce que le test aide à repérer.',
+    question: 'Si tu ne devais améliorer qu’une variable ce mois-ci, laquelle casserait le plus de boucles négatives chez toi ?',
     domaines: ['relations', 'sommeil', 'autonomie'],
   },
 };
@@ -166,7 +167,7 @@ export const EXERCICES = {
       ['Aïcha est fatiguée, irritable, et manque d’énergie toute la journée.', ['L’autonomie.', 'Le sens.', 'Le sommeil.'], 2, 'Fatigue, irritabilité, faible énergie : le sommeil a un effet transversal rapide. Il agit aussi sur les relations, par la régulation émotionnelle.'],
       ['Vincent a un bon salaire et des amis, mais se sent vide et sans direction.', ['L’activité physique.', 'Le sens et la contribution.', 'L’environnement attentionnel.'], 1, 'Vide subjectif : le sens organise les efforts et les rend supportables. À surveiller : sans récupération, le sens peut aussi servir à justifier le surmenage.'],
     ],
-    fin: 'Les dix variables <b>forment un système</b>. Le meilleur choix est celui qui en améliore plusieurs à la fois ou <b>casse une boucle négative</b>. C’est ce que votre plan, à la fin du test, aide à faire.',
+    fin: 'Les dix variables <b>forment un système</b>. Le meilleur choix est celui qui en améliore plusieurs à la fois ou <b>casse une boucle négative</b>. C’est ce que ton plan, à la fin du test, aide à faire.',
   },
 };
 
@@ -182,15 +183,15 @@ export const QUIZ = [
   ['Avant une grande décision, quelle question protège le mieux du biais de projection ?', ['« Qu’est-ce que je ressens là, maintenant, en y pensant ? »', '« À quoi ressemblera une semaine ordinaire ? »', '« Qu’en penseront les autres, une fois que ce sera fait ? »'], 1, 'On prédit son futur à partir de son état présent. Imaginer une semaine ordinaire, interroger des personnes déjà dans la situation et faire des essais limités corrigent ce biais.', 'Chapitre 4'],
   ['Qu’est-ce que les données actuelles confirment chez plusieurs philosophes ?', ['Que l’accumulation de plaisirs fait une vie heureuse.', 'Que les relations fiables sont centrales.', 'Que la souffrance rend toujours plus fort.'], 1, 'L’amitié et les relations fiables, la méfiance envers l’escalade du désir et le rôle du sens reviennent chez plusieurs traditions, et les données vont dans leur sens.', 'Chapitre 5'],
   ['Dans le modèle de gestion des risques, un risque dépend :', ['de l’exposition, de la vulnérabilité et de la durée.', 'surtout de la chance.', 'de la gravité du dernier événement vécu, seulement.'], 0, 'Risque = exposition × vulnérabilité × durée. C’est pourquoi une petite exposition chronique peut peser plus qu’un choc bref.', 'Chapitre 6'],
-  ['Une nouvelle habitude dégrade votre sommeil et vous fait culpabiliser. Que dit le plan d’action ?', ['Tenir bon : c’est le prix à payer pour changer.', 'La revoir : elle coûte plus qu’elle n’apporte.', 'En ajouter une autre pour compenser.'], 1, 'Une action se révise si elle dégrade durablement le sommeil, devient une obligation rigide ou produit plus de culpabilité que de changement observable.', 'Chapitre 7'],
+  ['Une nouvelle habitude dégrade ton sommeil et te fait culpabiliser. Que dit le plan d’action ?', ['Tenir bon : c’est le prix à payer pour changer.', 'La revoir : elle coûte plus qu’elle n’apporte.', 'En ajouter une autre pour compenser.'], 1, 'Une action se révise si elle dégrade durablement le sommeil, devient une obligation rigide ou produit plus de culpabilité que de changement observable.', 'Chapitre 7'],
   ['D’après le classement des dix variables, laquelle est la plus transversale ?', ['Les relations proches fiables.', 'La richesse au-delà de la sécurité.', 'Le statut social.'], 0, 'Les relations proches fiables arrivent en tête : soutien, santé, régulation émotionnelle, appartenance et sens.', 'Chapitre 8'],
-  ['À quoi sert le test de ce site ?', ['À poser un diagnostic sur votre bonheur.', 'À repérer 1 à 3 domaines où agir d’abord.', 'À vous comparer à la moyenne de la population.'], 1, 'C’est une aide à l’orientation, ni un diagnostic ni une échelle validée. Il vous aide à choisir quoi tester pendant 7 jours.', 'Le test'],
+  ['À quoi sert le test de ce site ?', ['À poser un diagnostic sur ton bonheur.', 'À repérer 1 à 3 domaines où agir d’abord.', 'À te comparer à la moyenne de la population.'], 1, 'C’est une aide à l’orientation, ni un diagnostic ni une échelle validée. Il t’aide à choisir quoi tester pendant 7 jours.', 'Le test'],
 ];
 
 /** Phrase « Ce chapitre éclaire la partie … » (liens vers le test), ou '' si aucun domaine. */
 export function liensQuestionnaire(id, domains = []) {
   const links = (ACCOMP[id]?.domaines || []).map((d) => domains.find((x) => x.id === d)).filter(Boolean);
-  return links.length ? `Ce chapitre éclaire ${links.length > 1 ? 'les pétales' : 'le pétale'} ${links.map((d, i) => `${i ? (i === links.length - 1 ? ' et ' : ', ') : ''}<a href="#questionnaire/${domains.indexOf(d) + 1}">${escF(d.title)}</a>`).join('')} : vous les retrouverez dans le test.` : '';
+  return links.length ? `Ce chapitre éclaire ${links.length > 1 ? 'les pétales' : 'le pétale'} ${links.map((d, i) => `${i ? (i === links.length - 1 ? ' et ' : ', ') : ''}<a href="#questionnaire/${domains.indexOf(d) + 1}">${escF(d.title)}</a>`).join('')} : tu les retrouveras dans le test.` : '';
 }
 
 /** Rappel des racines à l'ouverture de chaque partie du test : [chapitre, phrase]. */
@@ -218,7 +219,7 @@ export const cxSteps = (id) => (EXERCICES[id] ? ['Point de départ', ...EXERCICE
 
 /** Point d'étape entre le deuxième et le troisième temps (synthèse du chapitre 4), comme dans la chrysalide. */
 export const MI_CHEMIN = `<aside class="pre-mi" aria-label="Point d’étape"><p class="pre-label">Point d’étape · 4 chapitres sur 8</p>
-  <p>Vous avez déposé quatre évidences : qu’être heureux se résume à se sentir bien, qu’une molécule fait le bonheur, que l’argent ou un grand changement suffiraient, et que l’on prédit bien ce qui nous rendra heureux. Les quatre chapitres suivants passent <b>à la pratique</b> : ce que les sagesses avaient vu, comment piloter, par quoi commencer. C’est un bon endroit pour faire une pause.</p></aside>`;
+  <p>Tu as déposé quatre évidences : qu’être heureux se résume à se sentir bien, qu’une molécule fait le bonheur, que l’argent ou un grand changement suffiraient, et que l’on prédit bien ce qui nous rendra heureux. Les quatre chapitres suivants passent <b>à la pratique</b> : ce que les sagesses avaient vu, comment piloter, par quoi commencer. C’est un bon endroit pour faire une pause.</p></aside>`;
 
 /**
  * Le chapitre pas à pas, sur le modèle des chapitres de la chrysalide de Papillon : un écran à la fois, des onglets
@@ -242,9 +243,9 @@ export function exerciceHTML(id, x = {}) {
     <div class="cx-panel" data-cx-step="0">
       <p class="cx-k">Point de départ</p>
       <h2 class="cx-h" tabindex="-1">${escF(ex.titre)}</h2>
-      <div class="cx-arrive"><p class="pre-label">Vous arrivez peut-être avec</p><p>${escF(a.arrive)}</p></div>
-      <div class="cx-obj"><p class="pre-label">À la fin de ce chapitre, vous saurez</p><ul>${a.objectifs.map((o) => `<li>${escF(o)}</li>`).join('')}</ul></div>
-      ${pc ? `<p class="cx-piece-next"><span aria-hidden="true">✿</span> Ce chapitre ajoute une pièce à votre fleur : <b>${escF(pc.nom.toLowerCase())}</b>. Vous la verrez à la synthèse.</p>` : ''}
+      <div class="cx-arrive"><p class="pre-label">Tu arrives peut-être avec</p><p>${escF(a.arrive)}</p></div>
+      <div class="cx-obj"><p class="pre-label">À la fin de ce chapitre, tu sauras</p><ul>${a.objectifs.map((o) => `<li>${escF(o)}</li>`).join('')}</ul></div>
+      ${pc ? `<p class="cx-piece-next"><span aria-hidden="true">✿</span> Ce chapitre ajoute une pièce à ta fleur : <b>${escF(pc.nom.toLowerCase())}</b>. Tu la verras à la synthèse.</p>` : ''}
       <p class="cx-lead">${escF(ex.intro)}</p>
       <div class="cx-nav">${go(1, 'Première notion →')}</div>
     </div>
@@ -252,28 +253,33 @@ export function exerciceHTML(id, x = {}) {
       <p class="cx-k">Notion ${i + 1} sur ${n} · ${escF(sitNom(id, i))}</p>
       ${l ? `<h2 class="cx-h" tabindex="-1">${escF(l.titre)}</h2>
       <p class="cx-recu"><span class="pre-label">On entend souvent</span>${escF(l.recu)}</p>
+      ${l.vecu ? `<p class="cx-vecu"><span class="pre-label">Tu l’as sûrement senti</span>${l.vecu}</p>` : ''}
       <div class="pre-key cx-learn"><p class="pre-label">Ce qu’il faut savoir</p><p><b>${escF(l.key[0])}</b></p><p>${l.key[1]}</p></div>
+      ${l.fig ? schemaHTML(l.fig) : ''}
+      ${l.detail ? `<div class="cx-detail"><p class="pre-label">Comprendre en détail</p>${l.detail.map(([h, t]) => `<h3>${escF(h)}</h3><p>${t}</p>`).join('')}</div>` : ''}
       <div class="cx-ex"><p class="pre-label">Un exemple</p><p>${l.exemple}</p></div>
+      ${l.etudes ? `<div class="cx-etudes"><p class="pre-label">Ce que montrent les études</p><ul>${l.etudes.map(([qui, an, quoi, niv]) => `<li class="cx-etude"><cite>${escF(qui)}, ${escF(an)}</cite><span class="cx-niv" title="Niveau de preuve (voir Méthode et sources)">${/^[A-D]/.test(niv) ? 'Preuve ' : ''}${escF(niv)}</span><p>${quoi}</p></li>`).join('')}</ul></div>` : ''}
+      ${l.essai ? `<div class="cx-essai"><p class="pre-label">Essaie maintenant · 2 minutes</p><p>${l.essai}</p></div>` : ''}
       ${l.plus ? `<details class="cx-plus"><summary>Pour aller plus loin : ${escF(l.plus[0])}</summary><p>${l.plus[1]}</p></details>` : ''}` : ''}
-      <div class="cx-apply"><p class="pre-label">À vous · appliquez cette notion</p>
+      <div class="cx-apply"><p class="pre-label">À toi · applique cette notion</p>
         <p class="cx-case"${l ? '' : ' tabindex="-1"'}>${escF(s[0])}</p>
         <div class="pre-exo-ans" role="group" aria-label="Réponses de la notion ${i + 1}">${s[1].map((t, j) => `<button type="button" data-ans="${j}" aria-pressed="false"><b>${lettre(j)}</b><span>${escF(t)}</span></button>`).join('')}</div>
         <p class="pre-exo-fb" role="status" hidden></p>
         <div class="cx-retry-box" hidden></div>
       </div>
       <div class="cx-nav">${go(i, '← Précédent', 'btn ghost')}${go(i + 2, i + 1 < n ? 'Notion suivante →' : 'Voir la synthèse →', 'btn primary cx-next')}</div>
-      <p class="cx-hint muted small">Lisez la notion, puis appliquez-la. Une erreur n’est pas grave : l’explication s’affiche, et un autre exemple vous permet de vous entraîner.</p>
+      <p class="cx-hint muted small">Lis la notion, puis applique-la. Une erreur n’est pas grave : l’explication s’affiche, et un autre exemple te permet de t’entraîner.</p>
     </div>`; }).join('')}
     <div class="cx-panel cx-syn" data-cx-step="${last}" hidden>
       <p class="cx-k">Synthèse · <span data-cx-sum>chapitre terminé</span></p>
       <h2 class="cx-h" tabindex="-1">Ce qu’il faut retenir</h2>
       ${x.key ? `<div class="pre-key"><p class="pre-label">À retenir</p>${x.key}</div>` : ''}
       <p class="cx-fin"><span class="pre-label">Ce qui a changé</span>${ex.fin}</p>
-      ${pc ? `<aside class="pre-hook cx-hook" aria-label="Votre fleur"><div class="pre-hook-art">${pc.svg}</div><p><span class="pre-label">Votre fleur · pièce ${pc.n} sur ${pc.total} · ${escF(pc.nom)}</span>${escF(pc.idee)}${pc.n === pc.total ? ' <b>La fleur est complète : vous savez la lire.</b>' : ''}<span class="pre-hook-rap">${escF(pc.rapport)}</span>${x.links ? `<span class="pre-hook-rap">${x.links}</span>` : ''}</p></aside>` : ''}
+      ${pc ? `<aside class="pre-hook cx-hook" aria-label="Ta fleur"><div class="pre-hook-art">${pc.svg}</div><p><span class="pre-label">Ta fleur · pièce ${pc.n} sur ${pc.total} · ${escF(pc.nom)}</span>${escF(pc.idee)}${pc.n === pc.total ? ' <b>La fleur est complète : tu sais la lire.</b>' : ''}<span class="pre-hook-rap">${escF(pc.rapport)}</span>${x.links ? `<span class="pre-hook-rap">${x.links}</span>` : ''}</p></aside>` : ''}
       <div class="cx-rassure"><p class="pre-label">Ce que cela ne remet pas en cause</p><p>${a.rassure}</p></div>
-      <details class="cx-vous"><summary>Et vous ?</summary><p>${escF(a.question)}</p><p class="muted small">Rien à écrire, rien n’est enregistré.</p></details>
+      <details class="cx-vous"><summary>Et toi ?</summary><p>${escF(a.question)}</p><p class="muted small">Rien à écrire, rien n’est enregistré.</p></details>
       ${id === 'illusions' ? MI_CHEMIN : ''}
-      <p class="pre-pause">Vous pouvez vous arrêter ici : votre progression reste dans ce navigateur. Pour changer d’appareil, « Enregistrer ma progression » télécharge un petit fichier.</p>
+      <p class="pre-pause">Tu peux t’arrêter ici : ta progression reste dans ce navigateur. Pour changer d’appareil, « Enregistrer ma progression » télécharge un petit fichier.</p>
       <div class="cx-nav">${go(last - 1, '← Précédent', 'btn ghost')}${x.next ? `<a class="btn primary" href="${x.next[0]}">${escF(x.next[1])} →</a>` : ''}</div>
     </div>
   </section>`;
@@ -282,8 +288,8 @@ export function exerciceHTML(id, x = {}) {
 export function quizHTML() {
   const n = QUIZ.length;
   return `<section class="pre-quiz" id="ch-quiz" data-quiz aria-labelledby="ch-quiz-t">
-    <h2 id="ch-quiz-t" data-sub="Le test final">Le test final : qu’en avez-vous retenu ?</h2>
-    <p class="pre-quiz-lead">${n} questions sur les idées fortes des huit chapitres. Si vous vous trompez, l’explication s’affiche et vous pouvez réessayer. <b>Rien n’est noté</b> : c’est pour vous. Le terminer vous donne votre diplôme, qui ouvre le test.</p>
+    <h2 id="ch-quiz-t" data-sub="Le test final">Le test final : qu’en as-tu retenu ?</h2>
+    <p class="pre-quiz-lead">${n} questions sur les idées fortes des huit chapitres. Si tu te trompes, l’explication s’affiche et tu peux réessayer. <b>Rien n’est noté</b> : c’est pour toi. Le terminer te donne ton diplôme, qui ouvre le test.</p>
     <div class="pre-quiz-box">
       <div class="pre-quiz-top"><p class="pre-quiz-count" aria-live="polite"><b data-quiz-ok>0</b> sur ${n}</p><i class="pre-quiz-bar" aria-hidden="true"><b style="width:0%"></b></i></div>
       <div class="pre-quiz-qs">
@@ -295,8 +301,8 @@ export function quizHTML() {
         </div>`).join('')}
         <div class="pre-quiz-end" hidden tabindex="-1">
           <p class="pre-label">Test terminé</p>
-          <p><b>Vous avez parcouru l’essentiel du guide.</b> <span data-quiz-score></span></p>
-          <p>Vous avez de quoi répondre au test, et de quoi lire votre fleur comme une piste à tester, pas comme un verdict.</p>
+          <p><b>Tu as parcouru l’essentiel du guide.</b> <span data-quiz-score></span></p>
+          <p>Tu as de quoi répondre au test, et de quoi lire ta fleur comme une piste à tester, pas comme un verdict.</p>
           <div class="actions"><a class="btn primary" href="#ch-diplome" data-anchor="ch-diplome">Voir mon diplôme ↓</a><button type="button" class="btn pre-quiz-again">Recommencer le test</button></div>
         </div>
       </div>
@@ -310,6 +316,7 @@ export function quizHTML() {
  * @param {{onStep?: (k: number, total: number) => void, onDone?: (id: string) => void, onQuiz?: (premier: number) => void}} cb
  */
 export function wireFormation(root = document, cb = {}) {
+  wireSchemas(root);
   root.querySelectorAll('.cx').forEach((box) => {
     const ex = EXERCICES[box.dataset.cx];
     if (!ex || box.dataset.wired) return;
@@ -373,8 +380,8 @@ export function wireFormation(root = document, cb = {}) {
           rb.querySelectorAll('button[data-rans]').forEach((x) => { x.disabled = true; });
           b.classList.add(right ? 'is-good' : 'is-bad');
           rfb.hidden = false;
-          if (right) { rfb.innerHTML = '<b>Exact.</b> Vous avez appliqué la notion à un autre exemple : elle est acquise.'; acquire(); return; }
-          rfb.innerHTML = '<b>Pas encore.</b> Relisez « Ce qu’il faut savoir » plus haut, puis réessayez. <button type="button" class="btn small cx-again">Réessayer</button>';
+          if (right) { rfb.innerHTML = '<b>Exact.</b> Tu as appliqué la notion à un autre exemple : elle est acquise.'; acquire(); return; }
+          rfb.innerHTML = '<b>Pas encore.</b> Relis « Ce qu’il faut savoir » plus haut, puis réessaie. <button type="button" class="btn small cx-again">Réessayer</button>';
           rfb.querySelector('.cx-again').addEventListener('click', () => { renderRetry(); rb.querySelector('button[data-rans]')?.focus(); });
         }));
         rb.querySelector('.cx-case')?.focus({ preventScroll: true });
@@ -439,7 +446,7 @@ function wireQuiz(root, onQuiz) {
       } else {
         b.classList.add('is-bad');
         b.disabled = true;
-        fb.innerHTML = `<b>Pas tout à fait.</b> ${escF(why)} Essayez une autre réponse.`;
+        fb.innerHTML = `<b>Pas tout à fait.</b> ${escF(why)} Essaie une autre réponse.`;
       }
       fb.hidden = false;
     }));

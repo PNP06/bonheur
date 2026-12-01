@@ -68,7 +68,7 @@ function selection(rules, ed, paths, mode, id) {
     <p class="eyebrow">Parcours conseillé · ${list.length} règle${list.length > 1 ? 's' : ''}</p>
     <h2 id="art-results-t">${escapeHtml(title)}</h2>
     <p class="home-intro">${escapeHtml(description)}</p>
-    ${support ? '<div class="note"><p><b>Un appui, pas un diagnostic.</b> Si ce que vous vivez devient intense, durable ou dangereux, parlez-en à une personne de confiance ou à un professionnel. En cas de détresse : <a class="tel" href="tel:3114">3114</a>.</p></div>' : ''}
+    ${support ? '<div class="note"><p><b>Un appui, pas un diagnostic.</b> Si ce que tu vis devient intense, durable ou dangereux, parle-en à une personne de confiance ou à un professionnel. En cas de détresse : <a class="tel" href="tel:3114">3114</a>.</p></div>' : ''}
     <div class="art-grid">${list.map((r) => ruleCard(r, ed, title)).join('')}</div>
   </section>`;
 }
@@ -129,13 +129,13 @@ export function artHTML(data, segs) {
   <section class="home-hero home-hero-page">
     <p class="eyebrow">L’Art d’être heureux</p>
     <h1>50 règles pour regarder sa vie autrement</h1>
-    <p class="lead">Une adaptation pratique et originale de la pensée de Schopenhauer : choisissez ce que vous traversez, explorez un thème ou laissez une règle vous surprendre.</p>
+    <p class="lead">Une adaptation pratique et originale de la pensée de Schopenhauer : choisis ce que tu traverses, explore un thème ou laisse une règle te surprendre.</p>
     <div class="actions">${dl}</div>
   </section>
   ${tabs}
   <section class="home-section" aria-labelledby="art-or">
-    <h2 id="art-or">Qu’est-ce qui vous préoccupe aujourd’hui ?</h2>
-    <p class="home-intro">Choisissez un ressenti, un choix difficile ou un événement. Vous obtiendrez quelques règles à lire, pas une étiquette.</p>
+    <h2 id="art-or">Qu’est-ce qui te préoccupe aujourd’hui ?</h2>
+    <p class="home-intro">Choisis un ressenti, un choix difficile ou un événement. Tu obtiendras quelques règles à lire, pas une étiquette.</p>
     <label class="art-select">Choisir ce qui correspond le mieux
       <select id="art-feeling"><option value="">Sélectionner un ressenti ou une situation…</option>
         ${data.paths.categories.map((c) => `<optgroup label="${escapeHtml(c.label)}">${c.entries.map((e) => `<option value="${escapeHtml(e.id)}"${e.id === feel ? ' selected' : ''}>${escapeHtml(e.label)}</option>`).join('')}</optgroup>`).join('')}

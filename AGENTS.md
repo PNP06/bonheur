@@ -15,6 +15,7 @@ et L'Art d'être heureux (`Artheureux/`).
 
 - Le fond du guide reste dans `docs/*.md` : ne pas le recopier dans le code. `app/content.js` ne fait que l'organiser.
 - Toute modification du questionnaire (question, seuil, action) se fait dans `app/data/questionnaire.json` et se documente.
+- Le site **tutoie** partout (décision de David, 1er décembre 2026) : accueil, Comprendre, test, rapport, diplôme, fenêtres, méthode, `docs/questionnaire-operationnel.md`. Garder le « tu » dans tout nouveau texte. Seules les règles adultes de L’Art d’être heureux (`Artheureux/data/adult.json`, texte du livre) restent au « vous ».
 - Le questionnaire est une aide à l'orientation, pas un diagnostic ni une échelle validée : ne pas le présenter autrement.
 - Les réponses ne quittent jamais le navigateur (stockage local et fichier de reprise). Ne pas ajouter de service externe ;
   la seule exception est Mermaid, chargé depuis jsDelivr uniquement sur la page Visualisations.
