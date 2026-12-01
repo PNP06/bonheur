@@ -22,8 +22,11 @@ function petalPath(r0, len, w) {
 
 /**
  * @param {Array<{id:string, label?:string, score:number|null, lvl:number|string, note?:string}>} petals un par domaine
- * @param {{center?: string, labels?: boolean, hl?: string[], grow?: boolean, title?: string, cls?: string}} o
- *   hl : domaines mis en avant (les autres pâlissent) ; grow : les pétales poussent à l'affichage.
+ * @param {{center?: string, labels?: boolean, hl?: string[], grow?: boolean, title?: string, cls?: string,
+ *   ghost?: boolean, core?: boolean, links?: Array<[string, string]>, fresh?: string}} o
+ *   hl : domaines mis en avant (les autres pâlissent) ; grow : les pétales poussent à l'affichage ;
+ *   ghost : contour de la taille complète (oui par défaut) ; core : le cœur (oui par défaut) ;
+ *   links : liens entre deux pétales (fleur en construction, Comprendre) ; fresh : classe de la pièce qui vient d'arriver.
  */
 export function fleurSVG(petals, o = {}) {
   const n = petals.length || 1, R0 = 30, MAX = 118, W = Math.min(34, 260 / n);
@@ -35,7 +38,7 @@ export function fleurSVG(petals, o = {}) {
     const ang = i * step; // 0 = en haut
     const len = p.score === null || p.score === undefined ? 0 : 16 + (Math.max(0, Math.min(4, p.score)) / 4) * (MAX - 16);
     const dim = hl && !hl.has(p.id) ? ' dim' : '';
-    const ghost = `<path class="fl-ghost" d="${petalPath(R0, MAX, W)}"/>`;
+    const ghost = o.ghost === false ? '' : `<path class="fl-ghost" d="${petalPath(R0, MAX, W)}"/>`;
     const fill = len ? `<path class="fl-p lv-${p.lvl}" d="${petalPath(R0, len, W * (0.55 + 0.45 * len / MAX))}" style="--i:${i}"/>` : '';
     let label = '';
     if (labels) {
@@ -47,8 +50,18 @@ export function fleurSVG(petals, o = {}) {
     }
     return `<g class="fl-petal${dim}" data-id="${escFl(p.id)}"><g transform="rotate(${r1(ang)})">${ghost}${fill}</g>${label}</g>`;
   }).join('');
-  const center = `<circle class="fl-c" r="${R0 - 2}"/>${o.center ? `<text class="fl-ct" y="5" text-anchor="middle">${escFl(o.center)}</text>` : ''}`;
-  return `<svg class="fleur${o.grow ? ' grow' : ''}${o.cls ? ` ${o.cls}` : ''}" viewBox="${vb}" role="img" aria-label="${escFl(o.title || 'Fleur des domaines')}">${body}${center}</svg>`;
+  const center = o.core === false ? '' : `<circle class="fl-c" r="${R0 - 2}"/>${o.center ? `<text class="fl-ct" y="5" text-anchor="middle">${escFl(o.center)}</text>` : ''}`;
+  // Liens : une courbe d'un pétale à l'autre, qui passe près du cœur (« un pétale en fait bouger d'autres »).
+  const at = (id) => {
+    const i = petals.findIndex((p) => p.id === id);
+    if (i < 0) return null;
+    const p = petals[i], len = p.score === null || p.score === undefined ? 30 : 16 + (Math.max(0, Math.min(4, p.score)) / 4) * (MAX - 16);
+    const rad = ((i * step - 90) * Math.PI) / 180, r = R0 + len * 0.62;
+    return [r1(Math.cos(rad) * r), r1(Math.sin(rad) * r)];
+  };
+  const links = (o.links || []).map(([a, b]) => [at(a), at(b)]).filter(([a, b]) => a && b)
+    .map(([a, b]) => `<path class="fl-link" d="M${a[0]} ${a[1]} Q${r1((a[0] + b[0]) * 0.18)} ${r1((a[1] + b[1]) * 0.18)} ${b[0]} ${b[1]}"/><circle class="fl-knot" cx="${a[0]}" cy="${a[1]}" r="4"/><circle class="fl-knot" cx="${b[0]}" cy="${b[1]}" r="4"/>`).join('');
+  return `<svg class="fleur${o.grow ? ' grow' : ''}${o.fresh ? ` fresh-${o.fresh}` : ''}${o.cls ? ` ${o.cls}` : ''}" viewBox="${vb}" role="img" aria-label="${escFl(o.title || 'Fleur des domaines')}">${body}${links ? `<g class="fl-links">${links}</g>` : ''}${center}</svg>`;
 }
 
 /** Pétales à partir des résumés du moteur (engine.summaries). */

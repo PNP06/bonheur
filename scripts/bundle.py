@@ -18,7 +18,7 @@ APP, SITE = ROOT / "app", ROOT / "site"
 ART = ROOT / "Artheureux"
 
 # Ordre de concaténation : chaque module avant ceux qui l'utilisent.
-MODULES = ["markdown.js", "content.js", "engine.js", "fleur.js", "exemple.js", "resume.js", "report.js", "methode.js",
+MODULES = ["markdown.js", "content.js", "engine.js", "fleur.js", "exemple.js", "parcours.js", "resume.js", "report.js", "methode.js",
            "presentation.js", "formation.js", "comprendre.js", "art.js", "home.js", "main.js"]
 STYLES = ["style.css", "home.css", "bonheur.css"]
 # Seule ressource externe : la bibliothèque de diagrammes, chargée uniquement sur la page Visualisations.

@@ -1,5 +1,8 @@
 // Camille, 41 ans : l'exemple fictif du site (comme Julie pour Papillon). Ses réponses sont inventées ; son rapport
-// (#exemple) est calculé par le même moteur que le vôtre. Sert à l'accueil (histoire en six temps) et au rapport exemple.
+// (#exemple) est calculé par le même moteur que le vôtre. Sert à l'accueil (histoire en six temps), au rapport exemple,
+// et à la fleur qui se construit au fil de Comprendre (une pièce par chapitre, comme le papillon de la chrysalide).
+
+import { fleurSVG, lvlOf } from './fleur.js';
 
 /** Moyenne inventée de Camille par domaine (multiples de 0,2 : cinq réponses entières par domaine). */
 export const CAMILLE = {
@@ -36,3 +39,40 @@ export const CAMILLE_PLAN = [
   ['Numérique', 'Désactiver les notifications non essentielles pendant 7 jours.'],
   ['Activité physique', 'Marcher 10 à 20 minutes dehors sur 4 jours cette semaine.'],
 ];
+
+/**
+ * La fleur se construit au fil de Comprendre : chaque chapitre ajoute une pièce, et dit où on la retrouve dans le
+ * rapport (comme le papillon de la chrysalide, qui gagne une pièce par chapitre). Dans l'ordre des chapitres.
+ * nom : la pièce ; idee : comment la fleur tient compte de l'idée du chapitre ; rapport : où la retrouver.
+ */
+export const PIECES = [
+  { ch: 'definir', nom: 'Douze pétales', idee: 'Le bonheur ne tient pas dans une seule note. La fleur a donc douze pétales, un par domaine de votre vie, côte à côte.', rapport: 'Dans votre rapport : la fleur en haut de la première page, et la liste « Tous les pétales ».' },
+  { ch: 'neuroscience', nom: 'Le cœur', idee: 'Aucune molécule ni zone du cerveau ne résume le bonheur. Au cœur de la fleur, il n’y a pas un chiffre : il y a vous, et ce que vous faites de vos journées.', rapport: 'Dans votre rapport : votre prénom au cœur de la fleur, si vous le donnez.' },
+  { ch: 'determinants', nom: 'La longueur', idee: 'Tous les domaines ne pèsent pas pareil, et chacun se mesure. La longueur d’un pétale dit ce que vaut ce domaine pour vous, de 0 à 4.', rapport: 'Dans votre rapport : le chiffre sous chaque nom, et la barre de chaque pétale.' },
+  { ch: 'illusions', nom: 'Le contour', idee: 'On se compare vite aux autres, ou à ses meilleurs jours. Le contour pâle montre la taille complète du pétale : votre fleur ne se compare qu’à elle-même, sur une semaine ordinaire.', rapport: 'Dans votre rapport : aucune moyenne, aucun classement, seulement votre fleur de ces dernières semaines.' },
+  { ch: 'philosophies', nom: 'Ce qui vous porte', idee: 'Les sagesses anciennes le disaient déjà : ce qui tient se protège. Les pétales longs passent au vert : ils vous portent, et ne sont pas à optimiser.', rapport: 'Dans votre rapport : la colonne « Ce qui vous porte » et la section du même nom.' },
+  { ch: 'systeme', nom: 'Les couleurs', idee: 'On pilote son bien-être comme des risques : on corrige le rouge d’abord. Chaque pétale prend la couleur de sa zone : protecteur, acceptable, orange, rouge.', rapport: 'Dans votre rapport : la légende des couleurs, et « À travailler d’abord ».' },
+  { ch: 'plan-action', nom: 'Le plan', idee: 'Un bon plan tient en une à trois actions. Trois pétales au plus restent en avant : c’est par eux que l’on commence.', rapport: 'Dans votre rapport : « Par quoi commencer » et le plan sur sept jours.' },
+  { ch: 'variables', nom: 'Les liens', idee: 'Une variable bien choisie en fait bouger plusieurs. Les pétales en avant sont reliés : en améliorer un aide souvent les autres.', rapport: 'Dans votre rapport : les priorités se lisent ensemble, comme un tout.' },
+];
+
+/**
+ * La fleur de Camille au stade n de sa construction (1 à 8), pour les synthèses de Comprendre.
+ * @param {number} n nombre de pièces en place
+ * @param {object} cfg configuration du questionnaire (domaines et seuils)
+ * @param {{labels?: boolean}} o labels : noms des domaines autour (oui par défaut)
+ */
+export function fleurEtape(n, cfg, o = {}) {
+  const t = cfg.thresholds, prio = ['sommeil', 'numerique', 'activite'];
+  const petals = cfg.domains.map((d) => {
+    const s = CAMILLE[d.id] ?? 2, lvl = lvlOf(t, s);
+    return { id: d.id, score: n >= 3 ? s : 2.6, lvl: n >= 6 ? lvl : n >= 5 && lvl === 0 ? 0 : 'n' };
+  });
+  const p = PIECES[Math.max(0, Math.min(PIECES.length, n) - 1)];
+  return fleurSVG(petals, {
+    core: n >= 2, center: n >= 2 ? 'Vous' : '', ghost: n >= 4,
+    hl: n >= 7 ? prio : null, links: n >= 8 ? [['sommeil', 'numerique'], ['numerique', 'activite'], ['activite', 'sommeil']] : null,
+    fresh: String(n), cls: 'fl-mini fl-build', labels: o.labels !== false,
+    title: `La fleur en construction : ${n} pièce${n > 1 ? 's' : ''} sur ${PIECES.length}, la dernière étant « ${p.nom} »`,
+  });
+}

@@ -561,3 +561,115 @@ dialog.start-dialog { max-width: min(600px, calc(100vw - 24px)); max-height: cal
   .bh-promise { font-size: 16px; }
 }
 @media (max-width: 560px) { .bh-story-viz { min-height: 0; } .bh-short i { display: none; } .bh-story-stage { padding-bottom: 18px; } }
+
+/* ---------- Deuxième passe (1er décembre 2026) : accompagnement de la chrysalide ---------- */
+/* Fleur en construction (une pièce par chapitre) */
+.fleur { --fln: #cfc3ad; }
+.fl-p.lv-n { fill: var(--fln); }
+.fl-link { fill: none; stroke: var(--orange); stroke-width: 2.5; stroke-dasharray: 5 5; stroke-linecap: round; }
+.fl-knot { fill: var(--orange); }
+.fl-build.fresh-1 .fl-p, .fl-build.fresh-3 .fl-p { animation: fl-grow .9s var(--ease) both; animation-delay: calc(var(--i) * 50ms); transform-origin: 0 0; }
+.fl-build.fresh-2 .fl-c, .fl-build.fresh-2 .fl-ct { animation: fl-pop .8s var(--ease) both; }
+.fl-build.fresh-4 .fl-ghost { animation: fl-fade 1.2s var(--ease) both; }
+.fl-build.fresh-5 .fl-p.lv-0, .fl-build.fresh-6 .fl-p { animation: fl-fade 1s var(--ease) both; animation-delay: calc(var(--i) * 40ms); }
+.fl-build.fresh-8 .fl-links { animation: fl-fade 1.2s var(--ease) both; }
+@keyframes fl-pop { from { transform: scale(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fl-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fl-build .fl-p, .fl-build .fl-c, .fl-build .fl-ct, .fl-build .fl-ghost, .fl-build .fl-links { animation: none !important; } }
+:root[data-theme="dark"] .fleur:not(.fl-dark) { --fln: #4d625c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fleur:not(.fl-dark) { --fln: #4d625c; } }
+
+/* L'encadré « Votre fleur » à la synthèse (comme « Votre papillon ») */
+.pre-hook { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 18px 14px 10px; border: 2px solid var(--anis); border-radius: var(--radius); background: var(--bg-sunk); }
+.pre-hook p { margin: 0; font-size: 16px; line-height: 1.55; }
+.pre-hook .pre-label { display: block; margin-bottom: 4px; color: var(--hot-ink); }
+.pre-hook a { font-weight: 700; color: var(--fg); }
+.pre-hook-rap { display: block; margin-top: 8px; font-size: 14.5px; color: var(--muted); }
+.pre-hook-art .fleur { max-width: 180px; margin: 0 auto; }
+@media (max-width: 560px) { .pre-hook { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; } .pre-hook-art .fleur { max-width: 240px; } }
+.cx-piece-next { margin: 0; padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--anis) 22%, var(--card)); font-size: 15.5px; }
+.cx-piece-next span { color: var(--sapin-mid); margin-right: 4px; }
+.cx-intro-fleur { margin: 8px auto 4px; max-width: 520px; text-align: center; }
+.cx-intro-fleur figcaption { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.pre-entree-fil { margin: 0; padding: 14px 18px; border-left: 4px solid var(--anis); background: var(--bg-sunk); border-radius: 0 12px 12px 0; font-size: 17px; }
+
+/* Situations à réussir */
+.cx-tabs button:disabled { opacity: .45; cursor: not-allowed; }
+.cx-next:disabled { opacity: .45; cursor: not-allowed; }
+.cx-sit:has(.cx-next:not(:disabled)) .cx-hint { display: none; }
+.cx-hint { margin: -6px 0 0; }
+.cx-retry { display: block; margin-top: 6px; font-weight: 600; color: var(--hot-ink); }
+.pre-exo-ans button:disabled.is-bad { opacity: .8; cursor: default; }
+
+/* Point d'étape, pause, progression */
+.pre-mi { display: grid; gap: 6px; margin: 4px 0 0; padding: 16px 18px; border-radius: var(--radius); border: 2px dashed var(--line-strong, var(--line)); }
+.pre-mi p { margin: 0; font-size: 15.5px; line-height: 1.55; }
+.pre-pause { margin: 0; font-size: 14px; color: var(--muted); }
+.cx-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.pre-keep { border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 999px; padding: 6px 14px; font: 600 13.5px var(--font); cursor: pointer; }
+.pre-keep:hover { border-color: var(--sapin-mid); }
+.pre-pager-lock { grid-column: 2; margin: 0; align-self: center; justify-self: end; max-width: 34ch; text-align: right; font-size: 14px; color: var(--muted); }
+.fil li.done .num { color: var(--sapin-mid); opacity: 1; font-weight: 800; }
+
+/* Verrou du test final, sortie de Comprendre */
+.pre-verrou { display: grid; gap: 10px; margin: 24px 0 0; padding: 18px 20px; border-radius: var(--radius); background: var(--card); border: 2px dashed var(--line-strong, var(--line)); }
+.pre-verrou p { margin: 0; }
+.pre-verrou .actions { margin: 4px 0 0; }
+.pre-verrou-t { font-size: 16px; line-height: 1.5; }
+.pre-verrou[hidden], #ch-quiz-wrap[hidden], .pre-sortie[hidden] { display: none; }
+.pre-ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); font-size: 15px; }
+.pre-ticks li { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.pre-ticks li > span[aria-hidden] { font-weight: 700; width: 1.1em; flex: none; }
+.pre-ticks li.ok > span[aria-hidden] { color: var(--ok); }
+.pre-ticks li.no { color: var(--muted); }
+.pre-ticks a { color: var(--fg); font-weight: 600; }
+.cx-etat { margin-top: 8px; }
+.pre-sortie { display: grid; gap: 14px; margin: 28px 0 8px; padding: 24px; border-radius: var(--radius); background: var(--sapin); color: var(--creme); }
+.pre-sortie .pre-label { color: var(--anis); }
+.pre-sortie h2 { margin: 0; color: var(--creme); font-size: clamp(22px, 3.6vw, 30px); }
+.pre-sortie p { margin: 0; font-size: 16px; line-height: 1.55; }
+.pre-sortie b { color: var(--anis); }
+.pre-conseils { margin: 0; padding-left: 22px; display: grid; gap: 8px; font-size: 16px; line-height: 1.5; }
+.pre-sortie-lim { padding: 12px 14px; border-radius: var(--radius-sm, 10px); background: color-mix(in srgb, var(--creme) 10%, transparent); font-size: 15px !important; }
+.pre-sortie .btn.anis { justify-self: start; }
+
+/* Porte du questionnaire */
+.bh-porte { display: grid; gap: 10px; margin: 6px 0 0; padding: 18px 20px; border-radius: var(--radius); background: rgba(255, 255, 255, .07); border: 1px dashed rgba(246, 239, 226, .35); }
+.bh-porte p { margin: 0; }
+.bh-porte .pre-label { color: var(--anis); }
+.bh-porte-track { list-style: none; display: flex; gap: 5px; margin: 2px 0 0; padding: 0; }
+.bh-porte-track li { flex: 1; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .18); }
+.bh-porte-track li.ok { background: var(--anis); }
+.bh-porte-track li.bh-porte-q { flex: 1.6; }
+.bh-porte-n { font-size: 14px; opacity: .85; }
+.bh-porte .hv-ctas { margin-top: 4px; }
+.pre-conv .bh-errors { list-style: none; padding: 0; counter-reset: v; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.pre-conv .bh-errors li::before { content: "✕"; background: var(--orange); color: var(--sapin-deep); }
+
+/* Rapport : « Avant de lire » et étapes en questions (comme le parcours du rapport de Papillon) */
+.bh-step-intro { margin: 14px 0 18px; font-size: 16.5px; line-height: 1.6; color: var(--muted); max-width: 70ch; }
+.bh-avant h2 { margin: 4px 0 8px; }
+.bh-avant-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 16px 0; }
+.bh-avant-cols > div { padding: 16px 18px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+.bh-avant-cols h3, .bh-rappels h3, .bh-apres h3 { margin: 0 0 8px; font-size: 17px; }
+.bh-avant-cols ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.bh-rappels { padding: 18px 20px; border-radius: 14px; background: var(--bg-sunk); border-left: 4px solid var(--anis); }
+.bh-rappels ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.bh-limite { margin: 16px 0 0; padding: 12px 16px; border-radius: 12px; border: 1px dashed var(--line-strong, var(--line)); font-size: 15px; }
+.bh-howto { margin: 18px 0 8px; padding: 16px 18px; border-radius: 14px; background: var(--bg-sunk); }
+.bh-howto ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+.bh-chap, .bh-ask1 { margin: 10px 0 0; font-size: 15px; }
+.bh-chap span, .bh-ask1 span { display: block; font: 700 12px/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--hot-ink); }
+.bh-chap a { font-weight: 700; color: var(--fg); margin-right: 4px; }
+.bh-ask1 { padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--anis) 20%, var(--card)); font-style: italic; }
+.bh-ask1 span { font-style: normal; }
+.bh-apres { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.bh-apres > div { padding: 16px 18px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+.bh-apres p { margin: 0; font-size: 15.5px; line-height: 1.55; }
+.bh-relire { margin-top: 16px; padding: 14px 18px; border-radius: 12px; background: var(--bg-sunk); }
+.bh-relire ul { margin: 6px 0 0; padding-left: 18px; }
+.bh-relire a { font-weight: 700; color: var(--fg); }
+.bh-midway { margin: 0; padding: 12px 16px; border-radius: 12px; border: 2px dashed var(--line-strong, var(--line)); font-size: 15px; }
+.bh-before { margin: 0; padding: 14px 18px; border-radius: 12px; background: var(--bg-sunk); border-left: 4px solid var(--anis); }
+.bh-before ol { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; }
+@media print { .bh-step-intro { color: #333; } }

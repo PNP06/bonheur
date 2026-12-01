@@ -11,6 +11,7 @@ import { fleurSVG, petalsOf } from './fleur.js';
 import { comprendreHTML, comprendreSpy, resetComprendreSpy, comprendrePageOf } from './comprendre.js';
 import { wireFormation, RAPPELS, cxSteps } from './formation.js';
 import { presentationHTML } from './presentation.js';
+import { parcoursLoad, chapitreFini, chapitreTermine, quizFini, comprendreFini, chapitresRestants, parcoursCode, parcoursFromCode } from './parcours.js';
 import { artHTML, artBind } from './art.js';
 import { CHAPTERS, ANNEXES } from './content.js';
 import { escapeHtml, renderMarkdown, splitTitle } from './markdown.js';
@@ -36,6 +37,9 @@ function saveAnswers() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.q)); } catch { /* stockage indisponible : le fichier de reprise reste possible */ }
 }
 const started = () => progress(cfg, state.q).answered > 0;
+// Le questionnaire s'ouvre à la fin de Comprendre (décision de David, 1er décembre 2026). Les personnes qui avaient déjà
+// commencé à répondre, ou qui reprennent un fichier avec des réponses, gardent l'accès.
+const qOpen = () => comprendreFini() || started();
 
 // ---------- Icônes (style Lucide, comme Psytest et ddlab.fr) ----------
 const ICONS = {
@@ -116,6 +120,7 @@ function route() {
   const [page = '', ...sub] = decodeURIComponent(location.hash.replace(/^#/, '')).split('/').filter(Boolean);
   state.sub = sub;
   if (page === 'comprendre') state.view = 'comprendre';
+  else if (page === 'questionnaire' && sub[0] && /^\d+$/.test(sub[0]) && !qOpen()) state.view = 'questionnaire';
   else if (page === 'questionnaire' && sub[0] && /^\d+$/.test(sub[0])) {
     const screen = Math.min(Math.max(+sub[0] - 1, 0), cfg.domains.length - 1);
     // Nouvelle partie : on arrive sur son ouverture (ou sur son résumé quand on revient en arrière).
@@ -154,15 +159,13 @@ function siteNav() {
 }
 
 // Parcours de Comprendre dans l'en-tête (comme la chrysalide) : une case par page, celles déjà ouvertes en sapin.
-const seenPages = new Set();
 function journeyHTML() {
   const pages = ['intro', ...CHAPTERS.map((c) => c.id), 'garder'];
   const cur = comprendrePageOf(state.sub[0]);
-  seenPages.add(cur);
   const ci = CHAPTERS.findIndex((c) => c.id === cur);
   const left = ci >= 0 ? `Chapitre ${ci + 1} sur ${CHAPTERS.length} · <span id="cx-jt">${esc(cxSteps(cur)[0])}</span>` : cur === 'intro' ? `Introduction · ${CHAPTERS.length} chapitres` : 'Pour finir · dix actions et le test final';
   const right = ci >= 0 ? (ci < CHAPTERS.length - 1 ? `${CHAPTERS.length - 1 - ci} chapitre${CHAPTERS.length - 1 - ci > 1 ? 's' : ''} après celui-ci` : 'Dernier chapitre') : cur === 'intro' ? `${CHAPTERS.length} chapitres à parcourir` : '';
-  return `<div class="journey"><p><span>${left}</span><span>${right}</span></p><ol aria-hidden="true">${pages.map((k) => `<li class="${k === cur ? 'cur' : seenPages.has(k) ? 'seen' : ''}"></li>`).join('')}</ol></div>`;
+  return `<div class="journey"><p><span>${left}</span><span>${right}</span></p><ol aria-hidden="true">${pages.map((k) => `<li data-j="${k}" class="${k === cur ? 'cur' : ''}${chapitreFini(k) || (k === 'garder' && comprendreFini()) ? ' seen' : ''}"></li>`).join('')}</ol></div>`;
 }
 
 function header(title, sub = '') {
@@ -186,13 +189,13 @@ const firstOpen = () => Math.max(summaries(cfg, state.q).findIndex((d) => !d.com
 
 // ---------- Vues de lecture ----------
 function homeView() {
-  return `${header('Bonheur')}${homeHTML({ cfg, started: started(), notice: state.notice })}${siteFooter()}`;
+  return `${header('Bonheur')}${homeHTML({ cfg, started: started(), open: qOpen(), notice: state.notice })}${siteFooter()}`;
 }
 function comprendreView() {
-  return `${header('Comprendre')}${comprendreHTML(DOCS, resolveDoc, state.sub[0], cfg.domains)}${siteFooter()}`;
+  return `${header('Comprendre')}${comprendreHTML(DOCS, resolveDoc, state.sub[0], cfg)}${siteFooter()}`;
 }
 function questionnaireView() {
-  return `${header('Le questionnaire')}${presentationHTML(cfg, { started: started(), first: firstOpen(), notice: state.notice })}${siteFooter()}`;
+  return `${header('Le questionnaire')}${presentationHTML(cfg, { started: started(), first: firstOpen(), notice: state.notice, locked: !qOpen() })}${siteFooter()}`;
 }
 function methodeView() {
   return `${header('Méthode et sources')}${methodeHTML(cfg)}${siteFooter()}`;
@@ -294,6 +297,7 @@ function openingView(d) {
     <p class="muted">${d.questions.length} questions${st.answered ? `, dont ${st.answered} déjà répondue${st.answered > 1 ? 's' : ''}` : ''}. ${whens.length > 1 ? 'Elles portent sur votre situation de ces dernières semaines, sauf quand une autre période est indiquée au-dessus de la question.' : 'Répondez selon votre situation réelle, pas selon celle que vous voudriez.'}</p>
     ${RAPPELS[d.id] ? `<p class="step-chrys"><b>Rappel de Comprendre, <a href="#comprendre/${RAPPELS[d.id][0]}">chapitre ${CHAPTERS.findIndex((c) => c.id === RAPPELS[d.id][0]) + 1}</a>.</b> ${esc(RAPPELS[d.id][1])}</p>` : ''}
     ${d.optional ? '<p class="muted small">Cette partie est facultative : si elle ne vous concerne pas en ce moment, elle n’entre pas dans le calcul.</p>' : ''}
+    ${state.screen === Math.floor(n / 2) ? `<p class="bh-midway"><b>Point d’étape · la moitié du chemin.</b> ${state.screen} parties sur ${n} : la fleur a déjà ${summaries(cfg, state.q).filter((x) => x.score !== null).length} pétales. C’est un bon moment pour une pause : « Pause et sauvegarde » garde vos réponses.</p>` : ''}
     ${first ? `<p class="kbd-tip"><b>Pour aller vite.</b> Touchez une réponse : la question suivante arrive d’elle-même, au même endroit. « Précédente » permet toujours de revenir.<span class="only-fine"> Sur ordinateur, les touches <kbd>1</kbd> à <kbd>5</kbd> répondent, <kbd>←</kbd> pour revenir, <kbd>→</kbd> pour passer.</span></p>` : ''}
     ${body}
   </section>`;
@@ -321,6 +325,10 @@ function reviewView(d) {
       <div><b>Si ce domaine ressort bas</b><p>${esc(d.primaryActions?.[0] || d.actions)}</p></div>
       <div><b>Si ce domaine est solide</b><p>${esc(d.maintain)}</p></div>
     </div>
+    ${last ? `<div class="bh-before"><p class="pre-label">Avant de voir votre fleur</p><ol>
+      <li><b>Ce n’est pas une note</b> : douze pétales, qui peuvent aller dans des sens différents.</li>
+      <li><b>Le rouge d’abord</b> : trois pétales au plus à travailler, le reste est à protéger.</li>
+      <li><b>Une à trois actions</b>, sept jours, puis on regarde ce qui a bougé.</li></ol></div>` : ''}
     <div class="actions"><button class="btn primary big" id="next">${last ? 'Voir ma fleur' : 'Partie suivante'}${icon('right')}</button></div>
   </section>`;
 }
@@ -632,11 +640,29 @@ function bind() {
     document.querySelectorAll('.ans[data-a]').forEach((b) => b.addEventListener('click', () => setAnswer(state.pos, Number(b.dataset.a))));
     document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => { state.pos = Number(b.dataset.jump); show(); }));
   }
-  wireFormation(document, (k, total) => {
-    const steps = cxSteps(state.sub[0]);
-    if ($('#cx-jt')) $('#cx-jt').textContent = steps[k] || '';
-    document.querySelectorAll('#cx-fil li').forEach((li, i) => { if (i < total) li.className = i < k ? 'past' : i === k ? 'here' : ''; });
+  wireFormation(document, {
+    onStep: (k, total) => {
+      const steps = cxSteps(state.sub[0]);
+      if ($('#cx-jt')) $('#cx-jt').textContent = steps[k] || '';
+      document.querySelectorAll('#cx-fil li').forEach((li, i) => { if (i < total) li.className = i < k ? 'past' : i === k ? 'here' : ''; });
+    },
+    // Chapitre terminé : la suite s'ouvre, le parcours le note (comme la chrysalide).
+    onDone: (id) => {
+      if (!chapitreTermine(id)) return;
+      document.querySelectorAll('.pre-pager-next').forEach((a) => { a.hidden = false; });
+      document.querySelectorAll('.pre-pager-lock').forEach((p) => p.remove());
+      document.querySelectorAll(`.fil li[data-page="${id}"]`).forEach((li) => { li.classList.add('done'); const n = li.querySelector('.num'); if (n) n.textContent = '✓'; });
+      document.querySelector(`.journey li[data-j="${id}"]`)?.classList.add('seen');
+    },
+    onQuiz: (premier) => {
+      if (!quizFini(premier)) return;
+      const out = $('#ch-sortie');
+      if (out) out.hidden = false;
+      document.querySelectorAll('.fil li[data-page="garder"]').forEach((li) => { li.classList.add('done'); const n = li.querySelector('.num'); if (n) n.textContent = '✓'; });
+      document.querySelector('.journey li[data-j="garder"]')?.classList.add('seen');
+    },
   });
+  document.querySelectorAll('[data-keep]').forEach((b) => b.addEventListener('click', openPause));
   document.querySelectorAll('[data-cx-rail]').forEach((b) => b.addEventListener('click', () => $('.cx')?.cxShow?.(Number(b.dataset.cxRail))));
   $('[data-cx-long]')?.addEventListener('click', (e) => { e.preventDefault(); const det = $('.cx-long'); if (det) { det.open = true; det.scrollIntoView({ behavior: smooth() }); } });
 }
@@ -653,11 +679,13 @@ function dialog(html) {
 }
 
 function openPause() {
-  const text = serialize(cfg, state.q, state.screen);
+  const text = serialize(cfg, state.q, state.screen, new Date(), parcoursCode());
   const pr = progress(cfg, state.q);
-  const d = dialog(`<p class="eyebrow">${pr.answered} réponses sur ${pr.total}</p><h2>Faire une pause</h2>
-    <p>Vos réponses restent gardées <b>dans ce navigateur</b> : vous pouvez fermer l’onglet et revenir plus tard. Pour reprendre sur un autre appareil ou garder une trace, <b>téléchargez vos réponses</b>.</p>
-    <div class="actions"><button class="btn primary" id="dl">${icon('download')}Télécharger mes réponses</button><button class="btn ghost" data-close>Continuer à répondre</button></div>
+  const inC = state.view === 'comprendre';
+  const faits = CHAPTERS.length - chapitresRestants().length;
+  const d = dialog(`<p class="eyebrow">${inC ? (comprendreFini() ? 'Comprendre est terminé' : `Comprendre · ${faits} chapitre${faits > 1 ? 's' : ''} terminé${faits > 1 ? 's' : ''} sur ${CHAPTERS.length}`) : `${pr.answered} réponses sur ${pr.total}`}</p><h2>${inC ? 'Enregistrer ma progression' : 'Faire une pause'}</h2>
+    <p>${inC ? 'Votre progression' : 'Vos réponses'} reste${inC ? '' : 'nt'} gardée${inC ? '' : 's'} <b>dans ce navigateur</b> : vous pouvez fermer l’onglet et revenir plus tard. Pour reprendre sur un autre appareil ou garder une trace, <b>téléchargez le fichier</b> : il contient où vous en êtes dans Comprendre et vos réponses.</p>
+    <div class="actions"><button class="btn primary" id="dl">${icon('download')}Télécharger ${inC ? 'ma progression' : 'mes réponses'}</button><button class="btn ghost" data-close>${inC ? 'Continuer la lecture' : 'Continuer à répondre'}</button></div>
     <p id="dl-done" class="privacy" hidden>${icon('check')}<span>Fichier téléchargé.</span></p>
     <details><summary>Le téléchargement ne marche pas ?</summary><p style="margin-block:8px">Copiez ce texte et collez-le dans un fichier ou une note :</p>
       <textarea id="pause-text" readonly>${esc(text)}</textarea><div class="actions"><button class="btn small" id="copy">Copier le texte</button><span id="copied" class="muted small"></span></div></details>`);
@@ -671,7 +699,7 @@ function openPause() {
 
 function openResume() {
   const d = dialog(`<h2>Reprendre avec mon fichier</h2>
-    <p>Le fichier téléchargé lors de votre pause est lu dans cet onglet, sans être envoyé nulle part. Il remplace les réponses gardées dans ce navigateur.</p>
+    <p>Le fichier téléchargé lors de votre pause est lu dans cet onglet, sans être envoyé nulle part. Il reprend où vous en étiez dans Comprendre, et remplace les réponses gardées dans ce navigateur.</p>
     <label class="dropzone" id="drop">${icon('upload')}<b>Choisir mon fichier</b><span class="muted small">ou le glisser ici (bonheur-reponses-….txt)</span><input type="file" id="resume-file" accept=".txt,text/plain"></label>
     <p id="resume-error" class="error" role="alert"></p>
     <details><summary>Ou coller le texte du fichier</summary><textarea id="resume-text" placeholder="Collez ici le contenu du fichier"></textarea>
@@ -680,10 +708,14 @@ function openResume() {
   const load = (text) => {
     try {
       const r = parse(cfg, text);
-      state.q = r.state; saveAnswers();
+      if (r.parcours) parcoursFromCode(r.parcours);
+      const has = progress(cfg, r.state).answered > 0;
+      if (has || !started()) { state.q = r.state; saveAnswers(); }
       state.notice = r.warnings.length ? esc(r.warnings.join(' ')) : null;
       d.close();
-      goScreen(r.screen);
+      // Un fichier avec des réponses ramène au questionnaire ; sinon, là où l'on en était dans Comprendre.
+      if (qOpen()) goScreen(r.screen);
+      else { const reste = chapitresRestants(); goHash(reste.length ? `#comprendre/${reste[0]}` : '#comprendre/garder'); }
     } catch (e) { $('#resume-error', d).textContent = e.message; }
   };
   $('#resume-file', d).addEventListener('change', async (e) => { const f = e.target.files[0]; if (f) load(await f.text()); });
@@ -716,6 +748,7 @@ try {
   ART = readJSON('bonheur-art');
   if (!cfg) throw new Error('configuration absente');
   state.q = loadAnswers();
+  parcoursLoad();
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('hashchange', onRoute);
   onRoute();
