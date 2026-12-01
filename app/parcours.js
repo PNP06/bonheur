@@ -40,8 +40,11 @@ export function parcoursLoad() {
 
 /** Une progression en cours lisible : { ev: [[type, i, j?], …], step?: nombre }. */
 function enCoursValide(x) {
-  return !!x && Array.isArray(x.ev) && x.ev.length < 500 && x.ev.every((e) => Array.isArray(e) && typeof e[0] === 'string' && e.slice(1).every(Number.isInteger))
-    && (x.step === undefined || Number.isInteger(x.step));
+  return !!x && Array.isArray(x.ev) && x.ev.length < 500 && x.ev.every((e) => {
+    if (!Array.isArray(e) || !['a', 'r', 'o', 'n'].includes(e[0])) return false;
+    const length = ['a', 'r'].includes(e[0]) ? 3 : 2;
+    return e.length === length && e.slice(1).every((v) => Number.isInteger(v) && v >= 0 && v <= 100);
+  }) && (x.step === undefined || (Number.isInteger(x.step) && x.step >= 0 && x.step <= 100));
 }
 /** Où l'on en était dans un chapitre (réponses données, étape ouverte), ou null. */
 export const chapitreEnCours = (id) => pState.encours[id] || null;
@@ -78,7 +81,10 @@ export function quizFini(premier) {
   if (chapitresRestants().length) return false;
   pState.quiz = true;
   if (Number.isInteger(premier) && (pState.premier === null || premier > pState.premier)) pState.premier = premier;
-  if (!pState.cle) pState.cle = diplomeCle(dipAujourdhui(), pState.premier);
+  // Le diplôme existant conserve sa date ; le meilleur score doit suivre une nouvelle tentative.
+  if (!pState.cle || pState.cle.premier !== pState.premier) {
+    pState.cle = diplomeCle(pState.cle?.date || dipAujourdhui(), pState.premier);
+  }
   pSave();
   return true;
 }
@@ -113,6 +119,25 @@ export function parcoursFromCode(code) {
   if (s.endsWith('q') && chapitresRestants().length === 0) pState.quiz = true;
   if (pState.quiz && !pState.cle) pState.cle = diplomeCle(dipAujourdhui(), pState.premier);
   pSave();
+}
+
+/** Détails transférables d'un chapitre ou du test final (format de sauvegarde v2). */
+export function parcoursDetails() {
+  return JSON.parse(JSON.stringify({ encours: pState.encours, qz: pState.qz }));
+}
+
+/** Réimporte uniquement les états structurés valides, sans effacer le parcours local. */
+export function parcoursRestore(details) {
+  if (!details || typeof details !== 'object' || Array.isArray(details)) return false;
+  const encours = details.encours;
+  if (encours && typeof encours === 'object' && !Array.isArray(encours)) {
+    for (const [id, value] of Object.entries(encours)) {
+      if (CHAPTERS.some((c) => c.id === id) && enCoursValide(value)) pState.encours[id] = { ev: value.ev, step: value.step };
+    }
+  }
+  if (details.qz !== undefined && details.qz !== null && enCoursValide(details.qz)) pState.qz = details.qz;
+  pSave();
+  return true;
 }
 
 /** Remet tout à zéro (tests, et « Effacer ma progression »). */
