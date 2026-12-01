@@ -1,6 +1,6 @@
-// Le diplôme de la graine, sur le modèle du diplôme de la chrysalide de Papillon (PNP06/Psytest, app/diplome.js),
+// Le diplôme des racines, sur le modèle du diplôme de la chrysalide de Papillon (PNP06/Psytest, app/diplome.js),
 // demandé par David le 1er décembre 2026 : « il faut un diplôme pour accéder au test ».
-// À la fin de la graine (huit chapitres et test final), la personne télécharge une image PNG : un diplôme à garder, qui
+// À la fin des racines (huit chapitres et test final), la personne télécharge une image PNG : un diplôme à garder, qui
 // sert aussi de clé pour ouvrir le test. La clé est rangée dans l'image elle-même (un bloc de texte PNG
 // « tEXt », invisible à l'écran) ; le site la relit quand on charge l'image, sur n'importe quel appareil.
 // La clé n'est pas une sécurité : n'importe qui d'un peu technique peut fabriquer un diplôme. Le code de contrôle repère
@@ -11,7 +11,7 @@ import { CAMILLE } from './exemple.js';
 
 const DIP_MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
-/** Ce que la graine fait apprendre, une ligne par chapitre, après « J’ai compris ce qui compte. Maintenant, je sais : ». */
+/** Ce que les racines fait apprendre, une ligne par chapitre, après « J’ai compris ce qui compte. Maintenant, je sais : ». */
 export const DIPLOME_SAVOIRS = [
   'que le bonheur ne tient pas dans une seule note : plaisir, satisfaction et sens se mesurent à part ;',
   'qu’aucune molécule ne fait le bonheur : vouloir n’est pas aimer ;',
@@ -105,7 +105,7 @@ export function dessinerDiplome(canvas, { cle, prenom = '', score = false, total
   const date = dipDateLongue(cle.date);
   const nom = String(prenom || '').trim().slice(0, 30);
   txt('BONHEUR, LE GUIDE OPÉRATIONNEL · ÉTAPE 1 TERMINÉE', 500, 192, '600 14px Inter, sans-serif', DIP_C.encre);
-  txt('Diplôme de la graine', 500, 242, '800 44px Poppins, sans-serif', DIP_C.sapin);
+  txt('Diplôme des racines', 500, 242, '800 44px Poppins, sans-serif', DIP_C.sapin);
   if (nom) {
     txt('décerné à', 500, 274, '400 17px Inter, sans-serif', DIP_C.gris);
     txt(nom, 500, 310, '600 30px Poppins, sans-serif', DIP_C.sapin);

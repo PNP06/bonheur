@@ -19,7 +19,7 @@ export const answerLabel = (cfg, v) => (Number.isInteger(v) ? `${v} · ${cfg.sca
 
 /**
  * Contenu du fichier .txt. state = { answers, skipped }, screen = partie en cours,
- * parcours = où l'on en est dans la graine (app/parcours.js, parcoursCode : un chiffre par chapitre, « q » si test fini).
+ * parcours = où l'on en est dans les racines (app/parcours.js, parcoursCode : un chiffre par chapitre, « q » si test fini).
  */
 export function serialize(cfg, state, screen = 0, now = new Date(), parcours = '') {
   const lines = [
@@ -34,7 +34,7 @@ export function serialize(cfg, state, screen = 0, now = new Date(), parcours = '
   if (parcours) {
     const [ch, dip] = parcours.split(':'), bits = ch.replace('q', '');
     const faits = [...bits].filter((x) => x === '1').length;
-    lines.push(`La graine : ${faits} chapitre${faits > 1 ? 's' : ''} terminé${faits > 1 ? 's' : ''} sur ${bits.length}${ch.endsWith('q') ? ', test final terminé' : ''}${dip ? ', diplôme obtenu' : ''}`, '');
+    lines.push(`Les racines : ${faits} chapitre${faits > 1 ? 's' : ''} terminé${faits > 1 ? 's' : ''} sur ${bits.length}${ch.endsWith('q') ? ', test final terminé' : ''}${dip ? ', diplôme obtenu' : ''}`, '');
   }
   let answered = 0;
   for (const d of cfg.domains) {

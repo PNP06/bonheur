@@ -13,7 +13,7 @@ const escH = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', 
 /** Sections de l'accueil, pour le fil d'Ariane de gauche : [id, libellé, numéro]. */
 export const HOME_SECTIONS = [
   ['hv-top', 'Accueil', ''], ['hv-histoire', 'L’histoire de Camille', ''], ['hv-methode', 'La méthode Fleur', ''],
-  ['hv-etape-1', 'La graine', '1'], ['hv-etape-2', 'Le test', '2'], ['hv-etape-3', 'Votre fleur', '3'],
+  ['hv-etape-1', 'Les racines', '1'], ['hv-etape-2', 'Le test', '2'], ['hv-etape-3', 'Votre fleur', '3'],
   ['hv-apres', 'Et après ?', ''], ['hv-guide', 'Ce qu’est ce guide', ''],
 ];
 
@@ -34,7 +34,7 @@ function heroHTML(ctx, c) {
         <li><b>Des centaines d’études</b><span>sur le sommeil, les liens, l’argent, le travail, l’attention</span></li>
         <li><b>De vraies actions</b><span>classées par niveau de preuve, pas par effet de mode</span></li>
       </ul>
-      <ol class="bh-pills">${['La graine', 'Le test', 'Votre fleur'].map((t, i) => `<li><a href="#hv-etape-${i + 1}" data-anchor="hv-etape-${i + 1}"><b>${i + 1}</b>${t}</a></li>`).join('')}</ol>
+      <ol class="bh-pills">${['Les racines', 'Le test', 'Votre fleur'].map((t, i) => `<li><a href="#hv-etape-${i + 1}" data-anchor="hv-etape-${i + 1}"><b>${i + 1}</b>${t}</a></li>`).join('')}</ol>
       <div class="hv-ctas">
         <a class="btn anis" href="#hv-methode" data-anchor="hv-methode">Découvrir la méthode Fleur ↓</a>
         <button class="btn hv-ghost" id="resume" type="button">Reprendre grâce à mon fichier</button>
@@ -101,8 +101,8 @@ function etapesHTML(cfg, c) {
     <h2 id="hv-etapes-t">La méthode Fleur en trois étapes</h2>
     <p class="bh-lead">Comprendre d’abord ce qui compte vraiment, et avec quel niveau de preuve. Répondre ensuite, une fois. Puis lire sa fleur, et choisir quoi tester cette semaine.</p>
 
-    <article class="bh-etape" id="hv-etape-1" data-label="La graine">
-      <header><span class="bh-etape-n">1</span><div><p class="bh-etape-k">Étape 1 sur 3 · 8 chapitres d’environ 10 minutes, puis un test final</p><h3>La graine</h3><p>Une fleur commence par une graine : ce que la science sait du bonheur, et ce qu’elle ne sait pas.</p></div></header>
+    <article class="bh-etape" id="hv-etape-1" data-label="Les racines">
+      <header><span class="bh-etape-n">1</span><div><p class="bh-etape-k">Étape 1 sur 3 · 8 chapitres d’environ 10 minutes, puis un test final</p><h3>Les racines</h3><p>Ce qui nourrit une fleur : ce que la science sait du bonheur, et ce qu’elle ne sait pas.</p></div></header>
       <div class="bh-etape-body">
         <ol class="bh-chaps">${CHAPTERS.map((ch, i) => `<li><a href="#comprendre/${ch.id}"><span>${String(i + 1).padStart(2, '0')}</span>${escH(ch.short)}</a></li>`).join('')}</ol>
         <div class="bh-extrait">
@@ -112,7 +112,7 @@ function etapesHTML(cfg, c) {
           <a class="hv-more" href="#comprendre/illusions">Essayer ce chapitre →</a>
         </div>
       </div>
-      <a class="btn primary" href="#comprendre">Entrer dans la graine</a>
+      <a class="btn primary" href="#comprendre">Entrer dans les racines</a>
     </article>
 
     <article class="bh-etape" id="hv-etape-2" data-label="Le test">
@@ -120,7 +120,7 @@ function etapesHTML(cfg, c) {
       <div class="bh-tiles">
         <div><b>Douze domaines à la fois.</b> Sommeil, relations, corps, santé, autonomie, compétence, sens, argent, écrans, travail, couple (facultatif) et cadre de vie.</div>
         <div><b>Une question à la fois.</b> De « Non, pas du tout » à « Oui, tout à fait ». Les mots clés sont soulignés ; dans le doute, on passe.</div>
-        <div><b>Il s’ouvre avec un diplôme.</b> Le test final de la graine vous donne un diplôme, qui ouvre le test : on répond mieux, et on lit mieux sa fleur, quand on sait ce qu’elle montre.</div>
+        <div><b>Il s’ouvre avec un diplôme.</b> Le test final des racines vous donne un diplôme, qui ouvre le test : on répond mieux, et on lit mieux sa fleur, quand on sait ce qu’elle montre.</div>
         <div><b>Rien n’est enregistré.</b> Pas de compte, pas de cookie, pas de serveur : tout se calcule sur votre appareil.</div>
       </div>
       <a class="hv-more" href="#questionnaire">Voir comment se passe le test →</a>
@@ -176,9 +176,9 @@ function guideHTML(ctx) {
   <section class="hv-section hv-end bh-end" aria-labelledby="hv-ready">
     ${fleurSVG([...Array(12)].map((_, i) => ({ id: `p${i}`, score: 2.6 + (i % 3) * 0.5, lvl: i % 3 === 1 ? 1 : 0 })), { labels: false, title: 'Une fleur', cls: 'fl-end' })}
     <h2 id="hv-ready">Prêt à cultiver ?</h2>
-    <p>Tout commence par la graine : huit chapitres courts pour savoir ce qui compte vraiment, et lire votre fleur. Le test final vous donne un diplôme, qui ouvre le test.</p>
+    <p>Tout commence par les racines : huit chapitres courts pour savoir ce qui compte vraiment, et lire votre fleur. Le test final vous donne un diplôme, qui ouvre le test.</p>
     <div class="hv-ctas hv-ctas-center">
-      <a class="btn primary" href="#comprendre">Entrer dans la graine</a>
+      <a class="btn primary" href="#comprendre">Entrer dans les racines</a>
       ${ctx.open ? `<a class="btn" href="#questionnaire">${ctx.started ? 'Continuer le test' : 'Aller au test'}</a>` : ''}
       <button class="btn ghost" id="resume-bottom">Reprendre grâce à mon fichier</button>
     </div>

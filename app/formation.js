@@ -10,7 +10,7 @@ const escF = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', 
 const lettre = (j) => String.fromCharCode(65 + j);
 
 /** Ce que la lecture complète doit permettre (affiché sur la page d'entrée). */
-export const OBJECTIF_GENERAL = 'À la fin de la graine, vous saurez dire ce qui pèse vraiment sur le bonheur durable, repérer les illusions qui font faire de mauvais choix, et choisir par où commencer, sans chercher à tout changer à la fois.';
+export const OBJECTIF_GENERAL = 'À la fin des racines, vous saurez dire ce qui pèse vraiment sur le bonheur durable, repérer les illusions qui font faire de mauvais choix, et choisir par où commencer, sans chercher à tout changer à la fois.';
 
 /** Les quatre temps de la lecture : un bandeau au premier chapitre de chaque temps. */
 export const TEMPS = {
@@ -193,7 +193,7 @@ export function liensQuestionnaire(id, domains = []) {
   return links.length ? `Ce chapitre éclaire ${links.length > 1 ? 'les pétales' : 'le pétale'} ${links.map((d, i) => `${i ? (i === links.length - 1 ? ' et ' : ', ') : ''}<a href="#questionnaire/${domains.indexOf(d) + 1}">${escF(d.title)}</a>`).join('')} : vous les retrouverez dans le test.` : '';
 }
 
-/** Rappel de la graine à l'ouverture de chaque partie du test : [chapitre, phrase]. */
+/** Rappel des racines à l'ouverture de chaque partie du test : [chapitre, phrase]. */
 export const RAPPELS = {
   sommeil: ['determinants', 'Le sommeil fait partie des leviers les mieux démontrés sur la santé mentale.'],
   relations: ['variables', 'Des relations proches fiables : la variable la plus transversale du classement.'],

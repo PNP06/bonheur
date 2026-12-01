@@ -28,14 +28,14 @@ export const REPORT_SECTIONS = [
 // Le parcours du rapport, comme celui de Papillon : chaque étape est une question, puis ce que la partie contient.
 const ETAPES = {
   plan: ['Par quoi commencer cette semaine ?', 'Cette partie est faite pour agir tout de suite. Une à trois actions, choisies pour les pétales les plus courts : deux pour un pétale rouge, une pour les autres priorités. Testez-les sept jours, à une dose qui reste facile.'],
-  priorites: ['Qu’est-ce qui pèse le plus en ce moment ?', 'Cette partie détaille les pétales à travailler d’abord : ce que le domaine regarde, ce que disent vos réponses, d’autres pistes d’action, le chapitre de la graine qui l’éclaire, et une question à vous poser.'],
+  priorites: ['Qu’est-ce qui pèse le plus en ce moment ?', 'Cette partie détaille les pétales à travailler d’abord : ce que le domaine regarde, ce que disent vos réponses, d’autres pistes d’action, le chapitre des racines qui l’éclaire, et une question à vous poser.'],
   maintenir: ['Qu’est-ce qui vous porte déjà ?', 'Cette partie regarde ce qui tient. Ces pétales ne sont pas à optimiser : ils sont à protéger pendant que vous corrigez le reste, parce qu’ils aident souvent à le corriger.'],
   scores: ['Comment se lit chaque pétale ?', 'Cette partie montre les douze pétales côte à côte, avec leur moyenne sur 4 et leur zone. Un pétale sans assez de réponses n’est pas pris en compte : il ne compte ni pour ni contre vous.'],
   apres: ['Et maintenant ?', 'Cette partie dit quoi faire après la semaine d’essai : comment savoir si une action vous aide, quand la revoir, quand refaire le test, et quand en parler à quelqu’un.'],
 };
 const etapeHead = (id, n) => `<div class="opener"><span class="opener-num" aria-hidden="true">${n}</span><p class="opener-k">Étape ${n} sur 5</p><h2>${ETAPES[id][0]}</h2></div>
     <p class="bh-step-intro">${ETAPES[id][1]}</p>`;
-/** Lien « Pour comprendre » vers le chapitre de la graine qui éclaire un domaine. */
+/** Lien « Pour comprendre » vers le chapitre des racines qui éclaire un domaine. */
 function chapLink(id) {
   const r = RAPPELS[id];
   if (!r) return '';
@@ -68,7 +68,7 @@ export function reportHTML(cfg, state, meta, opts = {}) {
     <p class="bh-status">${p.answered} réponses sur ${p.total} · ${p.covered} domaine${p.covered > 1 ? 's' : ''} sur ${cfg.domains.length} parcourus${p.answered < p.total ? ' · résultats provisoires' : ''}</p>
     <p class="rep-intro">Chaque pétale est un domaine de votre vie. Plus il est long, plus il vous porte ; sa couleur dit par où commencer. Ce n’est ni une note ni un diagnostic : une photographie de ces dernières semaines.</p>
     <figure class="bh-syn-fleur" id="r-fleur" data-sub="La fleur">${fleurSVG(petals, { center: who ? who.slice(0, 12) : 'Vous', title: who ? `La fleur de ${who}` : 'Votre fleur' , cls: 'fl-report' })}${FLEUR_LEGENDE}</figure>
-    <p class="muted small bh-syn-cap">Le chiffre sous chaque nom est la moyenne des réponses, sur 4. <a href="#comprendre/systeme">Pourquoi corriger le rouge d’abord : La graine, chapitre 6</a>.</p>
+    <p class="muted small bh-syn-cap">Le chiffre sous chaque nom est la moyenne des réponses, sur 4. <a href="#comprendre/systeme">Pourquoi corriger le rouge d’abord : Les racines, chapitre 6</a>.</p>
     <div class="bh-cols" id="r-cols" data-sub="Ce qui pèse, ce qui tient">
       ${col('c-prio', 'À travailler d’abord', 'Les pétales les plus courts, trois au plus.', prio, need)}
       ${col('c-mid', 'À surveiller', 'Ni rouges, ni encore protecteurs.', middle, 'Aucun.')}
@@ -99,7 +99,7 @@ export function reportHTML(cfg, state, meta, opts = {}) {
         <li>Rouge jusqu’à ${String(cfg.thresholds.red).replace('.', ',')}, orange jusqu’à ${String(cfg.thresholds.orange).replace('.', ',')}, acceptable jusqu’à ${String(cfg.thresholds.ok).replace('.', ',')}, protecteur au-delà.</li>
         <li>Il faut au moins ${cfg.thresholds.minAnswers} réponses dans un domaine pour qu’il compte.</li></ul></div>
     </div>
-    <div class="bh-rappels" data-sub="Ce que la graine vous a appris"><h3>Ce que la graine vous a appris pour la lire</h3><ol>
+    <div class="bh-rappels" data-sub="Ce que les racines vous ont appris"><h3>Ce que les racines vous ont appris pour la lire</h3><ol>
       <li><b>Ce n’est pas une note.</b> Le bonheur a plusieurs dimensions, qui peuvent aller dans des sens différents (${chapA('definir', 'chapitre 1')}).</li>
       <li><b>C’est une semaine ordinaire.</b> La fleur décrit ces dernières semaines, pas vos meilleurs ni vos pires jours, et ne vous compare à personne (${chapA('illusions', 'chapitre 4')}).</li>
       <li><b>Le rouge d’abord.</b> Corriger un état rouge rapporte plus qu’optimiser ce qui va déjà bien (${chapA('systeme', 'chapitre 6')}).</li>
@@ -116,7 +116,7 @@ export function reportHTML(cfg, state, meta, opts = {}) {
       <li>Gardez une dose facile : mieux vaut dix minutes tenues sept jours qu’une heure abandonnée le troisième.</li>
       <li>Notez chaque soir, en un mot, si vous l’avez faite. Pas de note sur votre humeur : seulement le fait.</li>
     </ul></div>
-    <p class="muted small">Les actions viennent du plan d’action du guide (${chapA('plan-action', 'La graine, chapitre 7')}).</p>
+    <p class="muted small">Les actions viennent du plan d’action du guide (${chapA('plan-action', 'Les racines, chapitre 7')}).</p>
   </section>
 
   <section class="rep-page" id="priorites" data-label="Priorités probables">
@@ -152,7 +152,7 @@ export function reportHTML(cfg, state, meta, opts = {}) {
       <div data-sub="Refaire le test"><h3>Dans 2 à 4 semaines</h3><p>Refaites le test. Votre fleur aura changé un peu, pas tout : c’est normal, le bien-être bouge lentement, par la répétition. Comparez-la à elle-même, pas à une autre.</p></div>
       <div data-sub="En parler à quelqu’un"><h3>En parler à quelqu’un</h3><p>Si un pétale reste rouge malgré vos essais, si le sommeil, l’humeur ou la santé se dégradent, parlez-en à votre médecin ou à un psychologue : cette fleur est un bon point de départ. En cas de détresse, le <b>3114</b> répond 24 h/24, gratuitement.</p></div>
     </div>
-    ${prio.length ? `<div class="bh-relire" data-sub="À relire"><p class="pre-label">À relire dans la graine</p><ul>${[...new Set([...prio.map((d) => RAPPELS[d.id]?.[0]).filter(Boolean), 'plan-action'])].map((id) => { const i = CHAPTERS.findIndex((c) => c.id === id); return `<li>${chapA(id, `Chapitre ${i + 1} · ${escapeHtml(CHAPTERS[i].short)}`)}</li>`; }).join('')}</ul></div>` : ''}
+    ${prio.length ? `<div class="bh-relire" data-sub="À relire"><p class="pre-label">À relire dans les racines</p><ul>${[...new Set([...prio.map((d) => RAPPELS[d.id]?.[0]).filter(Boolean), 'plan-action'])].map((id) => { const i = CHAPTERS.findIndex((c) => c.id === id); return `<li>${chapA(id, `Chapitre ${i + 1} · ${escapeHtml(CHAPTERS[i].short)}`)}</li>`; }).join('')}</ul></div>` : ''}
   </section>
 
   <section class="rep-page" id="reponses" data-label="Vos réponses">

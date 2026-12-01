@@ -1,4 +1,4 @@
-// Leçons de la graine (retour de David, 1er décembre 2026 : « on apprend rien, on n'est pas accompagné »).
+// Leçons des racines (retour de David, 1er décembre 2026 : « on apprend rien, on n'est pas accompagné »).
 // Sur le modèle de la chrysalide de Papillon (PNP06/Psytest, app/chrysalide-data.js) : chaque étape d'un chapitre
 // enseigne d'abord une notion (l'idée reçue, ce qu'il faut savoir, un exemple concret, « pour aller plus loin »), puis
 // seulement la fait appliquer à une situation (EXERCICES dans app/formation.js). En cas d'erreur, l'explication

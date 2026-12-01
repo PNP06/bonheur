@@ -1,6 +1,6 @@
 // Camille, 41 ans : l'exemple fictif du site (comme Julie pour Papillon). Ses réponses sont inventées ; son rapport
 // (#exemple) est calculé par le même moteur que le vôtre. Sert à l'accueil (histoire en six temps), au rapport exemple,
-// et à la fleur qui se construit au fil de la graine (une pièce par chapitre, comme le papillon de la chrysalide).
+// et à la fleur qui se construit au fil des racines (une pièce par chapitre, comme le papillon de la chrysalide).
 
 import { fleurSVG, lvlOf } from './fleur.js';
 
@@ -41,7 +41,7 @@ export const CAMILLE_PLAN = [
 ];
 
 /**
- * La fleur se construit au fil de la graine : chaque chapitre ajoute une pièce, et dit où on la retrouve dans le
+ * La fleur se construit au fil des racines : chaque chapitre ajoute une pièce, et dit où on la retrouve dans le
  * rapport (comme le papillon de la chrysalide, qui gagne une pièce par chapitre). Dans l'ordre des chapitres.
  * nom : la pièce ; idee : comment la fleur tient compte de l'idée du chapitre ; rapport : où la retrouver.
  */
@@ -57,7 +57,7 @@ export const PIECES = [
 ];
 
 /**
- * La fleur de Camille au stade n de sa construction (1 à 8), pour les synthèses de la graine.
+ * La fleur de Camille au stade n de sa construction (1 à 8), pour les synthèses des racines.
  * @param {number} n nombre de pièces en place
  * @param {object} cfg configuration du test (domaines et seuils)
  * @param {{labels?: boolean}} o labels : noms des domaines autour (oui par défaut)

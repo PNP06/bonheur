@@ -1,4 +1,4 @@
-// Où en est la personne dans la graine, sur le modèle de la chrysalide de Papillon (PNP06/Psytest, app/prerequis.js) :
+// Où en est la personne dans les racines, sur le modèle de la chrysalide de Papillon (PNP06/Psytest, app/prerequis.js) :
 // un chapitre est terminé quand ses trois situations sont réussies ; le test final s'ouvre quand les huit le sont ;
 // le test final terminé délivre le diplôme (app/diplome.js), et c'est le diplôme, téléchargé ou chargé, qui ouvre le
 // questionnaire (décisions de David, 1er décembre 2026, comme dans Papillon).
@@ -64,7 +64,7 @@ export const diplomeActuel = () => pState.cle;
 export const diplomeOuvert = () => !!pState.cle && pState.ouvert;
 /** Le diplôme vient d'être téléchargé : le test s'ouvre, et le reste dans ce navigateur. */
 export function diplomeTelecharge() { if (pState.cle) { pState.ouvert = true; pSave(); } }
-/** Un diplôme valide a été chargé : La graine est terminée et le test s'ouvre. Faux si la clé ne va pas. */
+/** Un diplôme valide a été chargé : Les racines sont terminées et le test s'ouvre. Faux si la clé ne va pas. */
 export function diplomeCharge(cle) {
   if (!cleValide(cle)) return false;
   pState.cle = cle; pState.ouvert = true; pState.quiz = true;
@@ -74,7 +74,7 @@ export function diplomeCharge(cle) {
   return true;
 }
 
-/** Ce que le fichier de reprise garde de la graine : un chiffre par chapitre, « q » si le test final est fini, puis la clé du diplôme. */
+/** Ce que le fichier de reprise garde des racines : un chiffre par chapitre, « q » si le test final est fini, puis la clé du diplôme. */
 export function parcoursCode() {
   return `${CHAPTERS.map((c) => (pState.done.has(c.id) ? '1' : '0')).join('')}${pState.quiz ? 'q' : ''}${pState.cle && pState.ouvert ? `:${cleTexte(pState.cle)}` : ''}`;
 }

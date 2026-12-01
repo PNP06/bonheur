@@ -1,7 +1,7 @@
 # Bonheur, la méthode Fleur
 - Objectif : rendre accessible ce que la science sait aujourd’hui du bonheur, et aider chacun à choisir quoi changer maintenant (questionnaire d’auto-orientation, plan sur 7 jours, L’Art d’être heureux).
 - Adresse : https://bonheur.ddlab.fr (public)
-- Noms (David, 1er décembre 2026, comme Papillon) : **la méthode Fleur**, en trois étapes : **1 · La graine** (page Comprendre, `#comprendre`), **2 · Le test** (le questionnaire, `#questionnaire`), **3 · Votre fleur** (le rapport). Les adresses et les noms de code ne changent pas.
+- Noms (David, 1er décembre 2026, comme Papillon) : **la méthode Fleur**, en trois étapes : **1 · Les racines** (page Comprendre, `#comprendre`), **2 · Le test** (le questionnaire, `#questionnaire`), **3 · Votre fleur** (le rapport). Les adresses et les noms de code ne changent pas.
 - Statut : En ligne
 - Hébergement : Worker Cloudflare `bonheur` (déployé par Workers Builds à chaque push sur `main`) ; données : aucune (réponses dans le navigateur)
 - Prochaine action : relire la refonte calquée sur Psytest (accueil, Comprendre, questionnaire par parties, plan imprimable).
