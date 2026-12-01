@@ -105,7 +105,10 @@ export function parse(cfg, text) {
   let snapshot = null, screen = 0;
   if (meta.v === '2') {
     try {
-      const encoded = block.find((l) => l.startsWith('r2='))?.slice(3);
+      // Une messagerie ou un courriel coupe souvent une ligne aussi longue : on recolle tout ce qui suit « r2= »
+      // (le contenu encodé ne contient ni espace ni retour à la ligne).
+      const at = block.findIndex((l) => l.startsWith('r2='));
+      const encoded = at < 0 ? '' : block.slice(at).join('').replace(/\s+/g, '').slice(3);
       if (!encoded || encoded.length > 800000) throw Error('payload manquant');
       snapshot = JSON.parse(decodeURIComponent(encoded));
       if (!snapshot || !Array.isArray(snapshot.domains) || snapshot.domains.length > 100) throw Error('structure invalide');
@@ -131,7 +134,12 @@ export function parse(cfg, text) {
       screen = cfg.domains.findIndex((d) => d.id === snapshot.screenId);
       if (screen < 0) screen = Math.min(Math.max(0, parseInt(meta.ecran, 10) || 0), cfg.domains.length - 1);
     } catch {
-      throw new Error('Le bloc technique v2 est abîmé ou invalide. Aucune réponse n’a été importée.');
+      // Bloc technique abîmé : les réponses restent lisibles plus haut dans le fichier, on les reprend par leur texte.
+      const readable = legacyByText(cfg, text.slice(0, start));
+      if (!readable.matched) throw new Error('Le bloc technique v2 est abîmé ou invalide. Aucune réponse n’a été importée.');
+      raw.answers = readable.values; raw.skipped = readable.skipped; snapshot = null;
+      screen = Math.min(Math.max(0, parseInt(meta.ecran, 10) || 0), cfg.domains.length - 1);
+      warnings.push('Le bloc technique du fichier était abîmé : tes réponses ont été reprises d’après le texte lisible. Vérifie-les.');
     }
     if (meta.fp !== expected || meta.cfg !== cfg.version) warnings.push('Le questionnaire a changé depuis ta sauvegarde : vérifie les réponses reprises par identifiant.');
   } else {
@@ -155,5 +163,5 @@ export function parse(cfg, text) {
   }
   const parcours = /^[01]*q?(:\d{4}-\d{2}-\d{2}\.\d{0,2}\.[0-9A-Z]{4})?$/.test(meta.c || '') ? (meta.c || '') : '';
   return { state: normalizeState(cfg, raw), screen, warnings: [...new Set(warnings)], parcours,
-    progression: meta.v === '2' && snapshot.progression && typeof snapshot.progression === 'object' ? snapshot.progression : null };
+    progression: meta.v === '2' && snapshot?.progression && typeof snapshot.progression === 'object' ? snapshot.progression : null };
 }

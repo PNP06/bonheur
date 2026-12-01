@@ -172,7 +172,7 @@ function progressBar() {
 function siteNav() {
   const cur = navOf(state.view);
   return `<nav class="site-nav" aria-label="Pages du site">${PAGES.map(([v, hash, long, short]) =>
-    `<a href="${hash}"${cur === v ? ' aria-current="page"' : ''}>${long !== short ? `<span class="lbl-long">${long}</span><span class="lbl-short">${short}</span>` : long}</a>`).join('')}</nav>`;
+    `<a href="${hash}"${v === 'home' ? ' class="nav-home"' : ''}${cur === v ? ' aria-current="page"' : ''}>${long !== short ? `<span class="lbl-long">${long}</span><span class="lbl-short">${short}</span>` : long}</a>`).join('')}</nav>`;
 }
 
 // Parcours des racines dans l'en-tête (comme la chrysalide) : une case par page, celles déjà ouvertes en sapin.

@@ -88,3 +88,26 @@ test('v2 : un JSON de sauvegarde corrompu ne modifie aucune réponse', () => {
   const text = serialize(cfg, emptyState(cfg));
   assert.throws(() => parse(cfg, text.replace(/r2=[^\r\n]+/, 'r2=%GG')), /abîmé/);
 });
+
+test('v2 : une ligne technique coupée par une messagerie se relit quand même', () => {
+  const s = emptyState(cfg);
+  s.answers.sommeil = [0, 1, 2, 3, 4];
+  s.answers.travail[2] = 3;
+  const txt = serialize(cfg, s, 2);
+  // Coupe la longue ligne r2= tous les 76 caractères, comme un courriel.
+  const cut = txt.replace(/^(r2=.*)$/m, (l) => l.match(/.{1,76}/g).join('\r\n'));
+  assert.notEqual(cut, txt);
+  const r = parse(cfg, cut);
+  assert.deepEqual(r.state, s);
+  assert.deepEqual(r.warnings, []);
+});
+
+test('v2 : bloc technique abîmé, les réponses sont reprises par leur texte lisible', () => {
+  const s = emptyState(cfg);
+  s.answers.sommeil = [0, 1, 2, 3, 4];
+  s.skipped.couple = true;
+  const txt = serialize(cfg, s, 0).replace(/^r2=.*$/m, 'r2=%7B%22abime');
+  const r = parse(cfg, txt);
+  assert.deepEqual(r.state, s);
+  assert.match(r.warnings.join(' '), /texte lisible/);
+});
