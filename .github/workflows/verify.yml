@@ -1,0 +1,30 @@
+name: Verify changes (without deployment)
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate release manifests
+        run: python3 Artheureux/scripts/validate_download_manifest.py
+      - name: Unit tests and build
+        run: |
+          npm test
+          python3 scripts/bundle.py
+      - name: Install browser test runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Browser regression tests
+        run: node tests/browser.smoke.mjs
