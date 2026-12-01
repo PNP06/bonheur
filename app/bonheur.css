@@ -684,3 +684,12 @@ dialog.start-dialog { max-width: min(600px, calc(100vw - 24px)); max-height: cal
 .pre-dip-view { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); background: #fbf7ef; }
 .pre-dip-view canvas { display: block; width: 100%; height: auto; }
 .pre-diplome[hidden] { display: none; }
+
+/* Troisième passe : fenêtre d'accueil (copiée de Papillon, style.css .welcome-points), pager caché tant que le chapitre n'est pas terminé. */
+.pre-pager-next[hidden] { display: none !important; }
+.welcome-points { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.welcome-points li { display: inline-flex; align-items: center; gap: 6px; background: var(--creme); color: var(--sapin); border-radius: 999px; padding: 7px 12px; font-weight: 600; font-size: 14.5px; }
+.welcome-points svg { width: 16px; height: 16px; color: var(--sapin-mid); }
+:root[data-theme="dark"] .welcome-points li { background: rgba(255,255,255,.08); color: var(--fg); }
+@media screen and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .welcome-points li { background: rgba(255,255,255,.08); color: var(--fg); } }
+@media (max-width: 720px) { .top-keep { display: none; } }

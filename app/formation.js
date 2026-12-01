@@ -207,8 +207,21 @@ export const RAPPELS = {
   environnement: ['plan-action', 'Le plan d’action commence par ce qui rapporte beaucoup pour peu d’effort.'],
 };
 
+/** Noms courts des situations, pour les onglets et le plan de la page (comme les étapes nommées de la chrysalide). */
+export const SIT_NOMS = {
+  definir: ['La soirée d’Inès', 'Le vide de Marc', 'La note de Sophie'],
+  neuroscience: ['Dopamine et téléphone', 'Sérotonine et traitement', 'Reprogrammer en trois jours'],
+  determinants: ['300 contacts', 'Une augmentation', 'Six heures de sommeil'],
+  illusions: ['Le poste lointain', 'Les vacances des autres', 'Le projet raté'],
+  philosophies: ['Épicure', 'Les stoïciens', 'Viktor Frankl'],
+  systeme: ['La petite dette', 'La boucle', 'Le premier levier'],
+  'plan-action': ['Dix habitudes', 'Réveil ou capteur', 'Courir à 6 h'],
+  variables: ['Romain', 'Aïcha', 'Vincent'],
+};
+const sitNom = (id, i) => SIT_NOMS[id]?.[i] || `Situation ${i + 1}`;
+
 /** Étapes d'un chapitre : point de départ, une situation par écran, synthèse (comme les chapitres de la chrysalide). */
-export const cxSteps = (id) => (EXERCICES[id] ? ['Point de départ', ...EXERCICES[id].sits.map((_, i) => `Situation ${i + 1}`), 'Synthèse'] : []);
+export const cxSteps = (id) => (EXERCICES[id] ? ['Point de départ', ...EXERCICES[id].sits.map((_, i) => `${i + 1} · ${sitNom(id, i)}`), 'Synthèse'] : []);
 
 /** Point d'étape entre le deuxième et le troisième temps (synthèse du chapitre 4), comme dans la chrysalide. */
 export const MI_CHEMIN = `<aside class="pre-mi" aria-label="Point d’étape"><p class="pre-label">Point d’étape · 4 chapitres sur 8</p>
@@ -243,7 +256,7 @@ export function exerciceHTML(id, x = {}) {
       <div class="cx-nav">${go(1, 'Première situation →')}</div>
     </div>
     ${ex.sits.map((s, i) => `<div class="cx-panel cx-sit" data-cx-step="${i + 1}" data-sit="${i}" hidden>
-      <p class="cx-k">Situation ${i + 1} sur ${n} · ${escF(ex.titre)}</p>
+      <p class="cx-k">Situation ${i + 1} sur ${n} · ${escF(sitNom(id, i))}</p>
       <p class="cx-case" tabindex="-1">${escF(s[0])}</p>
       <div class="pre-exo-ans" role="group" aria-label="Réponses de la situation ${i + 1}">${s[1].map((t, j) => `<button type="button" data-ans="${j}" aria-pressed="false"><b>${lettre(j)}</b><span>${escF(t)}</span></button>`).join('')}</div>
       <p class="pre-exo-fb" role="status" hidden></p>

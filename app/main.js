@@ -175,6 +175,7 @@ function header(title, sub = '') {
   return `<header class="top"><div class="top-row">
       <a class="brand" href="#" aria-label="Bonheur, accueil"><i>DD</i><span>Bonheur</span></a>
       ${reading ? siteNav() : `<div class="top-title"><b>${esc(title)}</b>${sub ? `<span>${sub}</span>` : ''}</div>`}
+      ${state.view === 'comprendre' ? `<button class="btn small top-keep" data-keep>${icon('download')}<span>Enregistrer<span class="lbl-long"> ma progression</span></span></button>` : ''}
       ${state.view === 'screen' ? `<button class="btn small" id="pause">${icon('pause')}<span>Pause<span class="lbl-long"> et sauvegarde</span></span></button>` : ''}
       ${state.view === 'end' || state.view === 'exemple' ? `<a class="btn small" href="#">${icon('left')}<span>Accueil</span></a>` : ''}
     </div>
@@ -699,6 +700,29 @@ function wireDiplome() {
   });
 }
 
+// ---------- Fenêtre d'accueil ----------
+// Comme dans Papillon (app/main.js, BIENVENUE) : à l'ouverture du site, quelle que soit la page d'arrivée, une fois par
+// chargement. Rien n'est mémorisé pour elle. Le texte dit où restent les données : ici, dans ce navigateur.
+const BIENVENUE = {
+  titre: 'Comprendre ce qui fait aller bien, puis voir où vous en êtes',
+  texte: 'Bonheur se fait en deux temps. <b>D’abord comprendre</b> : huit chapitres courts, avec des situations à résoudre, puis un test final qui vous délivre un diplôme. <b>Ensuite le questionnaire</b> : une centaine de questions sur douze domaines de votre vie, et un rapport qui vous dit par quoi commencer.',
+  points: ['Aucun cookie', 'Aucun compte', 'Aucune donnée envoyée', 'Gratuit'],
+  vie: 'Vos réponses et votre progression restent dans ce navigateur, sur votre appareil. Rien n’est envoyé. Pour changer d’appareil ou garder une trace, enregistrez votre progression : vous téléchargez un fichier que vous seul gardez. C’est une aide pour s’orienter, pas un diagnostic.',
+  bouton: 'C’est parti',
+  reprendre: 'Reprendre grâce à mon fichier',
+};
+function openBienvenue() {
+  const B = BIENVENUE;
+  const d = dialog(`<p class="eyebrow">Bienvenue</p><h2 id="welcome-title">${B.titre}</h2><p>${B.texte}</p>
+    <ul class="welcome-points">${B.points.map((t) => `<li>${icon('check')}<span>${t}</span></li>`).join('')}</ul>
+    <p class="muted small">${B.vie}</p>
+    <div class="actions"><button class="btn primary" data-close autofocus>${B.bouton}</button><button class="btn ghost" id="welcome-resume">${B.reprendre}</button></div>`);
+  d.classList.add('welcome');
+  d.setAttribute('aria-labelledby', 'welcome-title');
+  $('#welcome-resume', d).addEventListener('click', () => { d.close(); openResume(); });
+  d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+}
+
 // ---------- Pause et reprise par fichier ----------
 function dialog(html) {
   const d = document.createElement('dialog');
@@ -797,6 +821,7 @@ try {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('hashchange', onRoute);
   onRoute();
+  if (!document.querySelector('dialog[open]')) openBienvenue();
 } catch (e) {
   $('#app').innerHTML = `<p class="note alert" style="margin-top:32px">Le site n’a pas pu se charger (${esc(e.message)}). Rechargez la page.</p>`;
 }

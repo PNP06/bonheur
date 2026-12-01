@@ -64,6 +64,7 @@ test('un chapitre pas encore terminé ferme les étapes au-delà de la première
   const open = exerciceHTML('determinants', { piece, done: true });
   assert.doesNotMatch(open.split('cx-panel')[0], / disabled/);
   assert.match(exerciceHTML('illusions'), /Point d’étape · 4 chapitres sur 8/);
+  assert.match(locked, /data-cx-go="1">1 · 300 contacts<\/button>/, 'les onglets nomment les situations');
 });
 
 test('le rapport se lit en étapes : synthèse, avant de lire, cinq questions, annexe', () => {
