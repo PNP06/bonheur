@@ -719,3 +719,4 @@ dialog.start-dialog { max-width: min(600px, calc(100vw - 24px)); max-height: cal
 .bh-preuves b { font: 700 17px/1.2 var(--title); color: var(--anis); }
 .bh-preuves span { font-size: 14.5px; line-height: 1.4; opacity: .92; }
 @media (max-width: 720px) { .bh-preuves { grid-template-columns: 1fr; } }
+.pre-racines { margin: 6px 0 0; font-size: 17px; font-style: italic; color: var(--muted); }

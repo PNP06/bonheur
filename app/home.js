@@ -12,8 +12,8 @@ const escH = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', 
 
 /** Sections de l'accueil, pour le fil d'Ariane de gauche : [id, libellé, numéro]. */
 export const HOME_SECTIONS = [
-  ['hv-top', 'Accueil', ''], ['hv-histoire', 'L’histoire de Camille', ''], ['hv-methode', 'La méthode', ''],
-  ['hv-etape-1', 'Comprendre', '1'], ['hv-etape-2', 'Le questionnaire', '2'], ['hv-etape-3', 'Votre fleur', '3'],
+  ['hv-top', 'Accueil', ''], ['hv-histoire', 'L’histoire de Camille', ''], ['hv-methode', 'La méthode Fleur', ''],
+  ['hv-etape-1', 'Les racines', '1'], ['hv-etape-2', 'Le test', '2'], ['hv-etape-3', 'Votre fleur', '3'],
   ['hv-apres', 'Et après ?', ''], ['hv-guide', 'Ce qu’est ce guide', ''],
 ];
 
@@ -26,7 +26,7 @@ function camille(cfg) {
 function heroHTML(ctx, c) {
   return `<section class="hv-hero bh-hero" id="hv-top" data-label="Accueil">
     <div class="hv-hero-text">
-      <p class="bh-kicker">Bonheur, le guide opérationnel</p>
+      <p class="bh-kicker">Bonheur · la méthode Fleur</p>
       <h1>On vous vend le bonheur. <em>La science l’étudie.</em></h1>
       <p class="hv-lead">Méthodes miracles en 21 jours, coachs autoproclamés, compléments « anti-déprime » : le bonheur est devenu un business, et il attire beaucoup de charlatans. Pendant ce temps, des philosophes y réfléchissent depuis 2 500 ans, et des chercheurs, souvent payés par vos impôts, passent leur vie à mesurer ce qui rend vraiment heureux. <b>Ce guide vous rend ce savoir, gratuitement, et en tire de vraies actions pour votre semaine.</b></p>
       <ul class="bh-preuves">
@@ -34,12 +34,12 @@ function heroHTML(ctx, c) {
         <li><b>Des centaines d’études</b><span>sur le sommeil, les liens, l’argent, le travail, l’attention</span></li>
         <li><b>De vraies actions</b><span>classées par niveau de preuve, pas par effet de mode</span></li>
       </ul>
-      <ol class="bh-pills">${['Comprendre', 'Le questionnaire', 'Votre fleur'].map((t, i) => `<li><a href="#hv-etape-${i + 1}" data-anchor="hv-etape-${i + 1}"><b>${i + 1}</b>${t}</a></li>`).join('')}</ol>
+      <ol class="bh-pills">${['Les racines', 'Le test', 'Votre fleur'].map((t, i) => `<li><a href="#hv-etape-${i + 1}" data-anchor="hv-etape-${i + 1}"><b>${i + 1}</b>${t}</a></li>`).join('')}</ol>
       <div class="hv-ctas">
-        <a class="btn anis" href="#hv-methode" data-anchor="hv-methode">Découvrir la méthode ↓</a>
+        <a class="btn anis" href="#hv-methode" data-anchor="hv-methode">Découvrir la méthode Fleur ↓</a>
         <button class="btn hv-ghost" id="resume" type="button">Reprendre grâce à mon fichier</button>
       </div>
-      <p class="hv-small">Gratuit. Rien n’est enregistré : vos réponses restent sur votre appareil.${ctx.started ? ' <a href="#questionnaire">Continuer le questionnaire</a>.' : ''}</p>
+      <p class="hv-small">Gratuit. Rien n’est enregistré : vos réponses restent sur votre appareil.${ctx.started ? ' <a href="#questionnaire">Continuer le test</a>.' : ''}</p>
       ${ctx.notice ? `<div class="note">${ctx.notice}</div>` : ''}
     </div>
     <figure class="bh-hero-card">
@@ -76,8 +76,8 @@ function histoireHTML(c) {
 
 function homeMethodeHTML(cfg) {
   const demo = cfg.domains.map((d, i) => ({ id: d.id, score: [3.4, 3.8, 2.2, 3.0, 2.8, 3.6, 3.2, 1.2, 2.6, 2.0, 3.0, 3.6][i % 12], lvl: [0, 0, 2, 1, 1, 0, 1, 3, 2, 2, 1, 0][i % 12] }));
-  return `<section class="hv-section bh-methode" id="hv-methode" data-label="La méthode">
-    <p class="bh-eyebrow">La méthode</p>
+  return `<section class="hv-section bh-methode" id="hv-methode" data-label="La méthode Fleur">
+    <p class="bh-eyebrow">La méthode Fleur</p>
     <h2>Une fleur, pas une note</h2>
     <p class="bh-lead">Les tests de bonheur en ligne donnent une note sur 10. Une note ne dit ni ce qui va, ni ce qui pèse, ni quoi faire lundi. Ici, chaque domaine de votre vie devient un pétale : on voit d’un coup d’œil ce qui vous porte, ce qui s’abîme, et où agir d’abord.</p>
     <div class="bh-explain">
@@ -98,11 +98,11 @@ function etapesHTML(cfg, c) {
   const prioList = c.prio.map((d, i) => `<li><b>${i + 1}. ${escH(d.title)}</b> ${d.score.toFixed(1).replace('.', ',')} sur 4 · ${escH(d.status.label)}</li>`).join('');
   return `<section class="hv-section bh-etapes" aria-labelledby="hv-etapes-t">
     <p class="bh-eyebrow">Le parcours</p>
-    <h2 id="hv-etapes-t">La méthode en trois étapes</h2>
+    <h2 id="hv-etapes-t">La méthode Fleur en trois étapes</h2>
     <p class="bh-lead">Comprendre d’abord ce qui compte vraiment, et avec quel niveau de preuve. Répondre ensuite, une fois. Puis lire sa fleur, et choisir quoi tester cette semaine.</p>
 
-    <article class="bh-etape" id="hv-etape-1" data-label="Comprendre">
-      <header><span class="bh-etape-n">1</span><div><p class="bh-etape-k">Étape 1 sur 3 · 8 chapitres d’environ 5 minutes, puis un test final</p><h3>Comprendre</h3><p>Ce que la science sait du bonheur, et ce qu’elle ne sait pas.</p></div></header>
+    <article class="bh-etape" id="hv-etape-1" data-label="Les racines">
+      <header><span class="bh-etape-n">1</span><div><p class="bh-etape-k">Étape 1 sur 3 · 8 chapitres d’environ 10 minutes, puis un test final</p><h3>Les racines</h3><p>Ce qui nourrit une fleur : ce que la science sait du bonheur, et ce qu’elle ne sait pas.</p></div></header>
       <div class="bh-etape-body">
         <ol class="bh-chaps">${CHAPTERS.map((ch, i) => `<li><a href="#comprendre/${ch.id}"><span>${String(i + 1).padStart(2, '0')}</span>${escH(ch.short)}</a></li>`).join('')}</ol>
         <div class="bh-extrait">
@@ -112,22 +112,22 @@ function etapesHTML(cfg, c) {
           <a class="hv-more" href="#comprendre/illusions">Essayer ce chapitre →</a>
         </div>
       </div>
-      <a class="btn primary" href="#comprendre">Entrer dans Comprendre</a>
+      <a class="btn primary" href="#comprendre">Entrer dans les racines</a>
     </article>
 
-    <article class="bh-etape" id="hv-etape-2" data-label="Le questionnaire">
-      <header><span class="bh-etape-n">2</span><div><p class="bh-etape-k">Étape 2 sur 3 · ${n} questions, 10 à 15 minutes</p><h3>Répondre au questionnaire</h3><p>Douze domaines regardés ensemble, au lieu d’une seule note.</p></div></header>
+    <article class="bh-etape" id="hv-etape-2" data-label="Le test">
+      <header><span class="bh-etape-n">2</span><div><p class="bh-etape-k">Étape 2 sur 3 · ${n} questions, 10 à 15 minutes</p><h3>Répondre au test</h3><p>Douze domaines regardés ensemble, au lieu d’une seule note.</p></div></header>
       <div class="bh-tiles">
         <div><b>Douze domaines à la fois.</b> Sommeil, relations, corps, santé, autonomie, compétence, sens, argent, écrans, travail, couple (facultatif) et cadre de vie.</div>
         <div><b>Une question à la fois.</b> De « Non, pas du tout » à « Oui, tout à fait ». Les mots clés sont soulignés ; dans le doute, on passe.</div>
-        <div><b>Il s’ouvre avec un diplôme.</b> Le test final de Comprendre vous donne un diplôme, qui ouvre le questionnaire : on répond mieux, et on lit mieux sa fleur, quand on sait ce qu’elle montre.</div>
+        <div><b>Il s’ouvre avec un diplôme.</b> Le test final des racines vous donne un diplôme, qui ouvre le test : on répond mieux, et on lit mieux sa fleur, quand on sait ce qu’elle montre.</div>
         <div><b>Rien n’est enregistré.</b> Pas de compte, pas de cookie, pas de serveur : tout se calcule sur votre appareil.</div>
       </div>
-      <a class="hv-more" href="#questionnaire">Voir comment se passe le questionnaire →</a>
+      <a class="hv-more" href="#questionnaire">Voir comment se passe le test →</a>
     </article>
 
     <article class="bh-etape" id="hv-etape-3" data-label="Votre fleur">
-      <header><span class="bh-etape-n">3</span><div><p class="bh-etape-k">Étape 3 sur 3 · le même rapport pour vous, à garder ou imprimer</p><h3>Lire sa fleur, et agir</h3><p>Voici trois extraits du rapport que le questionnaire produit à partir des réponses inventées de Camille.</p></div></header>
+      <header><span class="bh-etape-n">3</span><div><p class="bh-etape-k">Étape 3 sur 3 · le même rapport pour vous, à garder ou imprimer</p><h3>Lire sa fleur, et agir</h3><p>Voici trois extraits du rapport que le test produit à partir des réponses inventées de Camille.</p></div></header>
       <div class="bh-tabs" role="tablist" aria-label="Extraits du rapport de Camille">
         <button type="button" role="tab" aria-selected="true" data-tab="0">La fleur</button>
         <button type="button" role="tab" aria-selected="false" data-tab="1">Par quoi commencer</button>
@@ -149,7 +149,7 @@ function apresHTML(ctx) {
     <div class="bh-after">
       <div><b>Tester sept jours</b><p>Une à trois actions, à une dose facile. Pas un programme : un essai.</p></div>
       <div><b>Protéger ce qui tient</b><p>Les pétales longs ne sont pas à optimiser. Ce sont eux qui vous portent pendant que vous corrigez le reste.</p></div>
-      <div><b>Réévaluer dans un mois</b><p>Repassez le questionnaire dans 2 à 4 semaines : la fleur montre ce qui a bougé.</p></div>
+      <div><b>Réévaluer dans un mois</b><p>Repassez le test dans 2 à 4 semaines : la fleur montre ce qui a bougé.</p></div>
       <div><b>En parler</b><p>À un proche, ou à un professionnel si un domaine reste rouge ou si le quotidien se dégrade.</p></div>
     </div>
     <h3 class="bh-h3">Pour aller plus loin</h3>
@@ -158,7 +158,7 @@ function apresHTML(ctx) {
       <a href="#methode"><b>Méthode et sources →</b><span>Niveaux de preuve, calcul des scores, tableau de bord, matrice d’actions et références.</span></a>
       <a href="https://papillon.ddlab.fr" rel="noopener"><b>La méthode Papillon ↗</b><span>Un auto-bilan guidé de santé mentale, construit avec un psy : pour mieux se comprendre avant d’en parler.</span></a>
     </div>
-    ${ctx.started ? '<p class="hv-small-muted">Vous avez déjà commencé le questionnaire : <a href="#plan">voir votre fleur</a>.</p>' : ''}
+    ${ctx.started ? '<p class="hv-small-muted">Vous avez déjà commencé le test : <a href="#plan">voir votre fleur</a>.</p>' : ''}
   </section>`;
 }
 
@@ -171,15 +171,15 @@ function guideHTML(ctx) {
       <div><b>Pensé pour agir</b>Pas une note sur votre vie : une façon de choisir quoi changer maintenant, au lieu de tout vouloir changer.</div>
       <div><b>Rien n’est envoyé</b>Tout se calcule sur votre appareil. Pas de compte, pas de cookie, pas de serveur.</div>
     </div>
-    <p class="hv-small-muted">Le questionnaire aide à s’orienter ; ce n’est ni un diagnostic ni une échelle validée. En cas de détresse, appelez le <a class="tel" href="tel:3114">3114</a>, 24 h/24, gratuitement.</p>
+    <p class="hv-small-muted">Le test aide à s’orienter ; ce n’est ni un diagnostic ni une échelle validée. En cas de détresse, appelez le <a class="tel" href="tel:3114">3114</a>, 24 h/24, gratuitement.</p>
   </section>
   <section class="hv-section hv-end bh-end" aria-labelledby="hv-ready">
     ${fleurSVG([...Array(12)].map((_, i) => ({ id: `p${i}`, score: 2.6 + (i % 3) * 0.5, lvl: i % 3 === 1 ? 1 : 0 })), { labels: false, title: 'Une fleur', cls: 'fl-end' })}
     <h2 id="hv-ready">Prêt à cultiver ?</h2>
-    <p>Tout commence par Comprendre : huit chapitres courts pour savoir ce qui compte vraiment, et lire votre fleur. Le test final vous donne un diplôme, qui ouvre le questionnaire.</p>
+    <p>Tout commence par les racines : huit chapitres courts pour savoir ce qui compte vraiment, et lire votre fleur. Le test final vous donne un diplôme, qui ouvre le test.</p>
     <div class="hv-ctas hv-ctas-center">
-      <a class="btn primary" href="#comprendre">Entrer dans Comprendre</a>
-      ${ctx.open ? `<a class="btn" href="#questionnaire">${ctx.started ? 'Continuer le questionnaire' : 'Aller au questionnaire'}</a>` : ''}
+      <a class="btn primary" href="#comprendre">Entrer dans les racines</a>
+      ${ctx.open ? `<a class="btn" href="#questionnaire">${ctx.started ? 'Continuer le test' : 'Aller au test'}</a>` : ''}
       <button class="btn ghost" id="resume-bottom">Reprendre grâce à mon fichier</button>
     </div>
   </section>`;

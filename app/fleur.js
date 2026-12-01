@@ -1,5 +1,5 @@
 // La fleur : le visuel signature de Bonheur, comme le papillon l'est pour Papillon (PNP06/Psytest).
-// Au centre, vous. Autour, un pétale par domaine du questionnaire, dans l'ordre du questionnaire (le sommeil en haut,
+// Au centre, vous. Autour, un pétale par domaine du test, dans l'ordre du test (le sommeil en haut,
 // puis dans le sens des aiguilles d'une montre). Plus le pétale est long, plus le domaine vous porte ; sa couleur dit
 // sa zone (protecteur, acceptable, zone orange, priorité rouge). Le contour pâle montre la taille complète du pétale.
 // Pur : renvoie du SVG en texte (pas de document), réutilisé par l'accueil, Comprendre et le rapport.
@@ -67,7 +67,7 @@ export function fleurSVG(petals, o = {}) {
 /** Pétales à partir des résumés du moteur (engine.summaries). */
 export const petalsOf = (sums) => sums.map((d) => ({ id: d.id, score: d.skipped ? null : d.score, lvl: d.skipped ? 'na' : d.status.lvl }));
 
-/** Niveau d'un score, avec les seuils du questionnaire (pour les exemples écrits à la main). */
+/** Niveau d'un score, avec les seuils du test (pour les exemples écrits à la main). */
 export function lvlOf(t, s) {
   if (s === null || s === undefined) return 'na';
   return s <= t.red ? 3 : s <= t.orange ? 2 : s <= t.ok ? 1 : 0;

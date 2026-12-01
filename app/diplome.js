@@ -1,7 +1,7 @@
-// Le diplôme de Comprendre, sur le modèle du diplôme de la chrysalide de Papillon (PNP06/Psytest, app/diplome.js),
-// demandé par David le 1er décembre 2026 : « il faut un diplôme pour accéder au questionnaire ».
-// À la fin de Comprendre (huit chapitres et test final), la personne télécharge une image PNG : un diplôme à garder, qui
-// sert aussi de clé pour ouvrir le questionnaire. La clé est rangée dans l'image elle-même (un bloc de texte PNG
+// Le diplôme des racines, sur le modèle du diplôme de la chrysalide de Papillon (PNP06/Psytest, app/diplome.js),
+// demandé par David le 1er décembre 2026 : « il faut un diplôme pour accéder au test ».
+// À la fin des racines (huit chapitres et test final), la personne télécharge une image PNG : un diplôme à garder, qui
+// sert aussi de clé pour ouvrir le test. La clé est rangée dans l'image elle-même (un bloc de texte PNG
 // « tEXt », invisible à l'écran) ; le site la relit quand on charge l'image, sur n'importe quel appareil.
 // La clé n'est pas une sécurité : n'importe qui d'un peu technique peut fabriquer un diplôme. Le code de contrôle repère
 // seulement un fichier abîmé ou modifié par erreur, comme dans Papillon.
@@ -11,7 +11,7 @@ import { CAMILLE } from './exemple.js';
 
 const DIP_MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
-/** Ce que Comprendre fait apprendre, une ligne par chapitre, après « J’ai compris ce qui compte. Maintenant, je sais : ». */
+/** Ce que les racines fait apprendre, une ligne par chapitre, après « J’ai compris ce qui compte. Maintenant, je sais : ». */
 export const DIPLOME_SAVOIRS = [
   'que le bonheur ne tient pas dans une seule note : plaisir, satisfaction et sens se mesurent à part ;',
   'qu’aucune molécule ne fait le bonheur : vouloir n’est pas aimer ;',
@@ -104,8 +104,8 @@ export function dessinerDiplome(canvas, { cle, prenom = '', score = false, total
 
   const date = dipDateLongue(cle.date);
   const nom = String(prenom || '').trim().slice(0, 30);
-  txt('BONHEUR, LE GUIDE OPÉRATIONNEL · ÉTAPE 1 TERMINÉE', 500, 192, '600 14px Inter, sans-serif', DIP_C.encre);
-  txt('Diplôme de Comprendre', 500, 242, '800 44px Poppins, sans-serif', DIP_C.sapin);
+  txt('LA MÉTHODE FLEUR · ÉTAPE 1 TERMINÉE', 500, 192, '600 14px Inter, sans-serif', DIP_C.encre);
+  txt('Diplôme : les racines du bonheur', 500, 242, '800 42px Poppins, sans-serif', DIP_C.sapin);
   if (nom) {
     txt('décerné à', 500, 274, '400 17px Inter, sans-serif', DIP_C.gris);
     txt(nom, 500, 310, '600 30px Poppins, sans-serif', DIP_C.sapin);
@@ -126,8 +126,8 @@ export function dessinerDiplome(canvas, { cle, prenom = '', score = false, total
   if (score && cle.premier !== null) txt(`Test final : ${cle.premier} bonne${cle.premier > 1 ? 's' : ''} réponse${cle.premier > 1 ? 's' : ''} sur ${total} du premier coup`, 500, 600, '600 14px Inter, sans-serif', DIP_C.gris);
   ctx.strokeStyle = DIP_C.trait; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(110, 614); ctx.lineTo(890, 614); ctx.stroke();
   txt('bonheur.ddlab.fr · Un projet DD Lab', 110, 638, '400 13.5px Inter, sans-serif', DIP_C.gris, 'left');
-  txt(`Clé du questionnaire : BNH-${cle.code}`, 890, 638, '600 13.5px Inter, sans-serif', DIP_C.sapin, 'right');
-  txt('Ce diplôme atteste un parcours de lecture, pas une compétence médicale. Gardez-le : il ouvre le questionnaire.', 500, 660, '400 12px Inter, sans-serif', DIP_C.gris);
+  txt(`Clé du test : BNH-${cle.code}`, 890, 638, '600 13.5px Inter, sans-serif', DIP_C.sapin, 'right');
+  txt('Ce diplôme atteste un parcours de lecture, pas une compétence médicale. Gardez-le : il ouvre le test.', 500, 660, '400 12px Inter, sans-serif', DIP_C.gris);
 }
 
 // ---------- La clé dans l'image PNG ----------

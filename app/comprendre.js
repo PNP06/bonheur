@@ -2,7 +2,7 @@
 // Une page à la fois : l'entrée (#comprendre), un chapitre par page (#comprendre/<chapitre>, docs/01 à docs/08 rendus
 // tels quels), puis « Pour finir » (#comprendre/garder : dix actions, six erreurs, test final).
 // Chaque chapitre : objectifs, idée de départ, « À retenir », le texte, l'exercice « À vous de jouer », ce que ça ne change
-// pas, le lien vers le questionnaire, puis « précédent / suivant ». Les accompagnements sont dans app/formation.js.
+// pas, le lien vers le test, puis « précédent / suivant ». Les accompagnements sont dans app/formation.js.
 // Fils d'Ariane latéraux : les pages à gauche, les sous-parties de la page à droite. Classes .pre-* (home.css, bonheur.css).
 
 import { CHAPTERS, ESSENTIEL, SUMMARY_ACTIONS, SUMMARY_ERRORS } from './content.js';
@@ -17,7 +17,7 @@ export function readingMinutes(md) {
   return Math.max(3, Math.round(words / 200) + 2);
 }
 
-/** Les pages de Comprendre, dans l'ordre : [clé, adresse, numéro, libellé]. */
+/** Les pages des racines, dans l'ordre : [clé, adresse, numéro, libellé]. */
 const cPages = () => [['intro', '#comprendre', '', 'Introduction'], ...CHAPTERS.map((c, i) => [c.id, `#comprendre/${c.id}`, String(i + 1).padStart(2, '0'), c.short]), ['garder', '#comprendre/garder', '', 'Pour finir']];
 export const comprendrePageOf = (sub) => (cPages().some(([k]) => k === sub) ? sub : 'intro');
 
@@ -78,8 +78,9 @@ function introHTML(docs) {
   const num = Object.fromEntries(CHAPTERS.map((c, i) => [c.id, i + 1]));
   return `<section id="ch-intro" class="pre-sec pre-entree" aria-labelledby="ch-intro-t">
     <header class="pre-head">
-      <p class="eyebrow">Étape 1 sur 3 · Comprendre</p>
+      <p class="eyebrow">Étape 1 sur 3 · Les racines</p>
       <h1 id="ch-intro-t">Ce que la science sait du bonheur, et ce qu’elle ne sait pas</h1>
+      <p class="pre-racines">Une fleur tient par ses racines. Avant de voir la vôtre, vous apprenez ce qui la nourrit : huit chapitres, un test final, et un diplôme qui ouvre le test.</p>
       <p class="pre-central">Le bonheur durable n’est pas une émotion isolée. C’est une <b>organisation de vie</b> qui protège le corps, les relations, l’autonomie, la compétence et le sens. Ce guide rassemble les données <b>les plus solides</b> (méta-analyses, essais randomisés, cohortes longitudinales) et sépare ce qui est <b>établi</b> de ce qui est plausible, discuté ou simplement populaire.</p>
     </header>
     <p class="pre-objectif"><span class="pre-label">L’objectif</span>${escapeHtml(OBJECTIF_GENERAL)}</p>
@@ -97,7 +98,7 @@ function introHTML(docs) {
     <ul class="pre-contrat">
       <li><b>Huit chapitres</b> d’environ dix minutes en pas à pas. Les versions longues font de ${Math.min(...mins)} à ${Math.max(...mins)} minutes (environ ${Math.round(total / 5) * 5} minutes en tout).</li>
       <li><b>Un chapitre est terminé</b> quand ses trois notions sont appliquées. On peut se tromper : l’explication s’affiche, et un autre exemple permet de réessayer.</li>
-      <li>À la fin, <b>dix actions à garder</b> et un <b>test final</b>, qui vous donne <b>votre diplôme</b> : c’est lui qui <b>ouvre le questionnaire</b>. On répond mieux, et surtout on lit mieux sa fleur, après avoir compris ce qu’elle montre.</li>
+      <li>À la fin, <b>dix actions à garder</b> et un <b>test final</b>, qui vous donne <b>votre diplôme</b> : c’est lui qui <b>ouvre le test</b>. On répond mieux, et surtout on lit mieux sa fleur, après avoir compris ce qu’elle montre.</li>
       <li><b>À votre rythme.</b> Votre progression reste dans ce navigateur, rien n’est envoyé. « Enregistrer ma progression » télécharge un petit fichier pour reprendre ailleurs.</li>
       <li><b>Un niveau de preuve</b> (A à D) dans chaque version longue, pour distinguer le solide du discuté.</li>
     </ul>
@@ -119,8 +120,8 @@ function etatHTML() {
   const nextId = reste[0];
   const i = CHAPTERS.findIndex((c) => c.id === nextId);
   return `<aside class="pre-verrou cx-etat" aria-label="Où vous en êtes"><p class="pre-label">Où vous en êtes</p>
-    <p class="pre-verrou-t">${diplomeOuvert() ? '<b>Comprendre est terminé, diplôme en poche.</b> Le questionnaire est ouvert.' : comprendreFini() ? '<b>Comprendre est terminé.</b> Téléchargez votre diplôme : il ouvre le questionnaire.' : reste.length ? `<b>${faits} chapitre${faits > 1 ? 's' : ''} terminé${faits > 1 ? 's' : ''} sur ${CHAPTERS.length}.</b>` : '<b>Les huit chapitres sont terminés.</b> Il reste le test final.'}</p>
-    <div class="actions">${diplomeOuvert() ? '<a class="btn primary" href="#questionnaire">Aller au questionnaire</a>' : comprendreFini() ? '<a class="btn primary" href="#comprendre/garder">Aller à mon diplôme</a>' : reste.length ? `<a class="btn primary" href="#comprendre/${nextId}">Reprendre : chapitre ${i + 1} · ${escapeHtml(CHAPTERS[i].short)}</a>` : '<a class="btn primary" href="#comprendre/garder">Aller au test final</a>'}</div></aside>`;
+    <p class="pre-verrou-t">${diplomeOuvert() ? '<b>Les racines sont terminées, diplôme en poche.</b> Le test est ouvert.' : comprendreFini() ? '<b>Les racines sont terminées.</b> Téléchargez votre diplôme : il ouvre le test.' : reste.length ? `<b>${faits} chapitre${faits > 1 ? 's' : ''} terminé${faits > 1 ? 's' : ''} sur ${CHAPTERS.length}.</b>` : '<b>Les huit chapitres sont terminés.</b> Il reste le test final.'}</p>
+    <div class="actions">${diplomeOuvert() ? '<a class="btn primary" href="#questionnaire">Aller au test</a>' : comprendreFini() ? '<a class="btn primary" href="#comprendre/garder">Aller à mon diplôme</a>' : reste.length ? `<a class="btn primary" href="#comprendre/${nextId}">Reprendre : chapitre ${i + 1} · ${escapeHtml(CHAPTERS[i].short)}</a>` : '<a class="btn primary" href="#comprendre/garder">Aller au test final</a>'}</div></aside>`;
 }
 
 function chapterHTML(docs, resolveDoc, domains, id) {
@@ -162,26 +163,26 @@ export function verrouHTML() {
 /** Le diplôme (dessiné et téléchargé par main.js avec app/diplome.js), comme le diplôme de la chrysalide. */
 function diplomeHTML() {
   return `<section id="ch-diplome" class="pre-diplome" aria-labelledby="ch-dip-t"${diplomeActuel() ? '' : ' hidden'}>
-    <p class="pre-label">Comprendre est terminé</p>
-    <h2 id="ch-dip-t" data-sub="Votre diplôme">Votre diplôme de Comprendre</h2>
-    <p>Téléchargez votre diplôme : c’est une image à garder, et c’est aussi <b>la clé du questionnaire</b>. Il s’ouvre dès le téléchargement, et reste ouvert dans ce navigateur. Sur un autre appareil, il suffira de charger le diplôme.</p>
+    <p class="pre-label">Les racines sont terminées</p>
+    <h2 id="ch-dip-t" data-sub="Votre diplôme">Diplôme : les racines du bonheur</h2>
+    <p>Téléchargez votre diplôme : c’est une image à garder, et c’est aussi <b>la clé du test</b>. Il s’ouvre dès le téléchargement, et reste ouvert dans ce navigateur. Sur un autre appareil, il suffira de charger le diplôme.</p>
     <div class="pre-dip-form">
       <label for="dip-prenom">Votre prénom sur le diplôme <span class="muted">(facultatif, écrit seulement dans l’image)</span></label>
       <input id="dip-prenom" maxlength="30" autocomplete="off">
       <label class="pre-dip-check" for="dip-score"><input type="checkbox" id="dip-score"> Afficher mon score du test final</label>
     </div>
-    <div class="pre-dip-view"><canvas id="dip-canvas" width="2000" height="1414" role="img" aria-label="Aperçu de votre diplôme de Comprendre"></canvas></div>
+    <div class="pre-dip-view"><canvas id="dip-canvas" width="2000" height="1414" role="img" aria-label="Aperçu de votre diplôme : les racines du bonheur"></canvas></div>
     <div class="actions"><button type="button" class="btn primary" id="dip-dl">Télécharger mon diplôme</button></div>
-    <p class="privacy" id="dip-done"${diplomeOuvert() ? '' : ' hidden'}>Diplôme téléchargé. Gardez-le : il ouvre le questionnaire.</p>
+    <p class="privacy" id="dip-done"${diplomeOuvert() ? '' : ' hidden'}>Diplôme téléchargé. Gardez-le : il ouvre le test.</p>
     <p class="muted small">Le diplôme ne contient aucune réponse. Il atteste un parcours de lecture, pas une compétence. Comme tout se passe sur votre appareil, rien n’empêche d’en fabriquer un : il sert de repère et de clé, pas de preuve.</p>
   </section>`;
 }
 
-/** Sortie de Comprendre (après le test final) : préparer à répondre, dire ce que fera la fleur, ouvrir le questionnaire. */
+/** Sortie des racines (après le test final) : préparer à répondre, dire ce que fera la fleur, ouvrir le test. */
 function sortieHTML() {
   return `<section id="ch-sortie" class="pre-sortie" aria-labelledby="ch-sortie-t"${diplomeOuvert() ? '' : ' hidden'}>
-    <p class="pre-label">Diplôme en poche · le questionnaire est ouvert</p>
-    <h2 id="ch-sortie-t" data-sub="Avant le questionnaire">La fleur est prête. Il lui manque vos réponses.</h2>
+    <p class="pre-label">Diplôme en poche · le test est ouvert</p>
+    <h2 id="ch-sortie-t" data-sub="Avant le test">La fleur est prête. Il lui manque vos réponses.</h2>
     <p>Ce que vous venez de lire sert deux fois : pour répondre aux questions, et pour lire votre fleur. Quatre conseils avant de commencer.</p>
     <ol class="pre-conseils">
       <li><b>Pensez à une semaine ordinaire</b>, pas à vos meilleurs ni à vos pires jours (chapitre 4).</li>
@@ -190,7 +191,7 @@ function sortieHTML() {
       <li><b>Ne cherchez pas à tout corriger.</b> La fleur montrera trois pétales au plus à travailler d’abord (chapitres 6 et 7).</li>
     </ol>
     <p class="pre-sortie-lim">Votre fleur n’est ni un diagnostic ni une note. Elle montre ce qui vous porte, ce qui pèse, et par quoi commencer. Si quelque chose pèse lourdement et depuis longtemps, c’est le moment d’en parler à un médecin ou à un psychologue, fleur en main.</p>
-    <a class="btn anis" href="#questionnaire">Commencer le questionnaire</a>
+    <a class="btn anis" href="#questionnaire">Commencer le test</a>
   </section>`;
 }
 
@@ -221,7 +222,7 @@ function garderHTML() {
  * @param {Record<string,string>} docs contenu Markdown des documents, par chemin (docs/…)
  * @param {(path: string) => string|null} resolveDoc adresse du site pour un document du dépôt
  * @param {string} sub page demandée : 'intro', un identifiant de chapitre, ou 'garder'
- * @param {object|null} cfg configuration du questionnaire (domaines, seuils) : liens et fleur en construction
+ * @param {object|null} cfg configuration du test (domaines, seuils) : liens et fleur en construction
  */
 export function comprendreHTML(docs, resolveDoc, sub = 'intro', cfg = null) {
   cfgCur = cfg;
@@ -230,7 +231,7 @@ export function comprendreHTML(docs, resolveDoc, sub = 'intro', cfg = null) {
   const P = cPages(), label = P.find(([k]) => k === cur);
   const body = cur === 'intro' ? introHTML(docs) : cur === 'garder' ? garderHTML() : chapterHTML(docs, resolveDoc, domains, cur);
   return `<div class="layout pre-layout">
-  <aside class="rail rail-left" aria-label="Pages de Comprendre"><p class="rail-title">Comprendre</p>${cFil('ch-fil', cur)}</aside>
+  <aside class="rail rail-left" aria-label="Pages des racines"><p class="rail-title">Les racines</p>${cFil('ch-fil', cur)}</aside>
   <article class="pre bh-guide" data-page="${cur}">
   <details class="runhead only-narrow" id="ch-runhead"><summary><span class="rh-k" id="ch-rh-k">${label[2] ? `${label[2]} · ` : ''}${escapeHtml(label[3])}</span><span class="rh-s" id="ch-rh-s"></span></summary>${cFil('ch-fil-2', cur)}</details>
   ${body}

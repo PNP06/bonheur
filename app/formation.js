@@ -1,6 +1,6 @@
 // Pédagogie de la page « Comprendre », sur le modèle de la chrysalide de Papillon (PNP06/Psytest, app/prerequis.js
 // et app/exercices.js) : des objectifs par chapitre, l'idée reçue de départ, ce que le chapitre ne change pas,
-// un exercice « À vous de jouer » avec l'explication tout de suite, une question « Et vous ? » reliée au questionnaire,
+// un exercice « À vous de jouer » avec l'explication tout de suite, une question « Et vous ? » reliée au test,
 // puis un test final. Tout le fond vient des chapitres docs/01 à docs/08 : ces textes ne font que l'accompagner.
 // Rien n'est noté ni enregistré : l'état des exercices ne vit que dans la page.
 
@@ -10,7 +10,7 @@ const escF = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', 
 const lettre = (j) => String.fromCharCode(65 + j);
 
 /** Ce que la lecture complète doit permettre (affiché sur la page d'entrée). */
-export const OBJECTIF_GENERAL = 'À la fin de Comprendre, vous saurez dire ce qui pèse vraiment sur le bonheur durable, repérer les illusions qui font faire de mauvais choix, et choisir par où commencer, sans chercher à tout changer à la fois.';
+export const OBJECTIF_GENERAL = 'À la fin des racines, vous saurez dire ce qui pèse vraiment sur le bonheur durable, repérer les illusions qui font faire de mauvais choix, et choisir par où commencer, sans chercher à tout changer à la fois.';
 
 /** Les quatre temps de la lecture : un bandeau au premier chapitre de chaque temps. */
 export const TEMPS = {
@@ -23,7 +23,7 @@ export const TEMPS = {
 /**
  * Accompagnement de chaque chapitre.
  * objectifs : ce que vous saurez faire ; arrive : l'idée de départ ; rassure : ce que le chapitre ne change pas ;
- * question : « Et vous ? » (dernier écran de l'exercice) ; domaines : parties du questionnaire liées au chapitre.
+ * question : « Et vous ? » (dernier écran de l'exercice) ; domaines : parties du test liées au chapitre.
  */
 export const ACCOMP = {
   definir: {
@@ -78,7 +78,7 @@ export const ACCOMP = {
   variables: {
     objectifs: ['Nommer les dix variables qui comptent sur plusieurs décennies, et leur ordre.', 'Choisir la variable prioritaire selon son profil, en tenant compte de leurs interactions.'],
     arrive: '« Il faudrait que je règle tout. » Ce dernier chapitre ramène l’ensemble à dix variables, et montre qu’en améliorer une, bien choisie, en fait bouger plusieurs.',
-    rassure: 'Le classement est une <b>moyenne</b>. La bonne variable pour vous dépend de votre situation : c’est ce que le questionnaire aide à repérer.',
+    rassure: 'Le classement est une <b>moyenne</b>. La bonne variable pour vous dépend de votre situation : c’est ce que le test aide à repérer.',
     question: 'Si vous ne deviez améliorer qu’une variable ce mois-ci, laquelle casserait le plus de boucles négatives chez vous ?',
     domaines: ['relations', 'sommeil', 'autonomie'],
   },
@@ -96,7 +96,7 @@ export const EXERCICES = {
       ['Marc n’a aucun trouble psychique. Mais depuis des mois, il a peu d’énergie, peu d’envies, et se sent loin de ses proches. Avec les deux curseurs, comment décrire sa situation ?', ['Il va bien, puisqu’il n’a aucun trouble psychique.', 'Il manque surtout de volonté pour se remotiver.', 'Pas de trouble, mais il « languit ».'], 2, 'Les deux curseurs sont séparés : pas de trouble, mais peu d’énergie, de sens et de lien. Keyes distingue la maladie mentale et la santé mentale positive. L’absence de trouble ne garantit pas un bon fonctionnement : faible énergie, faible sens, faible lien. Ce n’est pas un diagnostic, c’est une raison de regarder ce qui manque.'],
       ['Pour suivre son bien-être, Sophie se donne chaque soir une note d’humeur sur 10, et rien d’autre. Qu’est-ce qui lui échappe ?', ['Le sommeil, les relations, l’autonomie, le sens…', 'Rien d’important : l’humeur résume bien le reste.', 'Seulement les jours où elle oublie de noter.'], 0, 'Le bonheur mesuré scientifiquement a plusieurs dimensions. Le chapitre propose de suivre plusieurs indicateurs en parallèle : humeur, mais aussi satisfaction de vie, relations, sommeil, activité, autonomie, compétence, sens et stress matériel.'],
     ],
-    fin: 'Plaisir, satisfaction, fonctionnement, sens : <b>des choses différentes</b>, qui peuvent aller dans des directions opposées. C’est pour cela que le questionnaire regarde douze domaines et non une seule note.',
+    fin: 'Plaisir, satisfaction, fonctionnement, sens : <b>des choses différentes</b>, qui peuvent aller dans des directions opposées. C’est pour cela que le test regarde douze domaines et non une seule note.',
   },
   neuroscience: {
     titre: 'Les raccourcis de Karim',
@@ -166,7 +166,7 @@ export const EXERCICES = {
       ['Aïcha est fatiguée, irritable, et manque d’énergie toute la journée.', ['L’autonomie.', 'Le sens.', 'Le sommeil.'], 2, 'Fatigue, irritabilité, faible énergie : le sommeil a un effet transversal rapide. Il agit aussi sur les relations, par la régulation émotionnelle.'],
       ['Vincent a un bon salaire et des amis, mais se sent vide et sans direction.', ['L’activité physique.', 'Le sens et la contribution.', 'L’environnement attentionnel.'], 1, 'Vide subjectif : le sens organise les efforts et les rend supportables. À surveiller : sans récupération, le sens peut aussi servir à justifier le surmenage.'],
     ],
-    fin: 'Les dix variables <b>forment un système</b>. Le meilleur choix est celui qui en améliore plusieurs à la fois ou <b>casse une boucle négative</b>. C’est ce que votre plan, à la fin du questionnaire, aide à faire.',
+    fin: 'Les dix variables <b>forment un système</b>. Le meilleur choix est celui qui en améliore plusieurs à la fois ou <b>casse une boucle négative</b>. C’est ce que votre plan, à la fin du test, aide à faire.',
   },
 };
 
@@ -184,16 +184,16 @@ export const QUIZ = [
   ['Dans le modèle de gestion des risques, un risque dépend :', ['de l’exposition, de la vulnérabilité et de la durée.', 'surtout de la chance.', 'de la gravité du dernier événement vécu, seulement.'], 0, 'Risque = exposition × vulnérabilité × durée. C’est pourquoi une petite exposition chronique peut peser plus qu’un choc bref.', 'Chapitre 6'],
   ['Une nouvelle habitude dégrade votre sommeil et vous fait culpabiliser. Que dit le plan d’action ?', ['Tenir bon : c’est le prix à payer pour changer.', 'La revoir : elle coûte plus qu’elle n’apporte.', 'En ajouter une autre pour compenser.'], 1, 'Une action se révise si elle dégrade durablement le sommeil, devient une obligation rigide ou produit plus de culpabilité que de changement observable.', 'Chapitre 7'],
   ['D’après le classement des dix variables, laquelle est la plus transversale ?', ['Les relations proches fiables.', 'La richesse au-delà de la sécurité.', 'Le statut social.'], 0, 'Les relations proches fiables arrivent en tête : soutien, santé, régulation émotionnelle, appartenance et sens.', 'Chapitre 8'],
-  ['À quoi sert le questionnaire de ce site ?', ['À poser un diagnostic sur votre bonheur.', 'À repérer 1 à 3 domaines où agir d’abord.', 'À vous comparer à la moyenne de la population.'], 1, 'C’est une aide à l’orientation, ni un diagnostic ni une échelle validée. Il vous aide à choisir quoi tester pendant 7 jours.', 'Le questionnaire'],
+  ['À quoi sert le test de ce site ?', ['À poser un diagnostic sur votre bonheur.', 'À repérer 1 à 3 domaines où agir d’abord.', 'À vous comparer à la moyenne de la population.'], 1, 'C’est une aide à l’orientation, ni un diagnostic ni une échelle validée. Il vous aide à choisir quoi tester pendant 7 jours.', 'Le test'],
 ];
 
-/** Phrase « Ce chapitre éclaire la partie … » (liens vers le questionnaire), ou '' si aucun domaine. */
+/** Phrase « Ce chapitre éclaire la partie … » (liens vers le test), ou '' si aucun domaine. */
 export function liensQuestionnaire(id, domains = []) {
   const links = (ACCOMP[id]?.domaines || []).map((d) => domains.find((x) => x.id === d)).filter(Boolean);
-  return links.length ? `Ce chapitre éclaire ${links.length > 1 ? 'les pétales' : 'le pétale'} ${links.map((d, i) => `${i ? (i === links.length - 1 ? ' et ' : ', ') : ''}<a href="#questionnaire/${domains.indexOf(d) + 1}">${escF(d.title)}</a>`).join('')} : vous les retrouverez dans le questionnaire.` : '';
+  return links.length ? `Ce chapitre éclaire ${links.length > 1 ? 'les pétales' : 'le pétale'} ${links.map((d, i) => `${i ? (i === links.length - 1 ? ' et ' : ', ') : ''}<a href="#questionnaire/${domains.indexOf(d) + 1}">${escF(d.title)}</a>`).join('')} : vous les retrouverez dans le test.` : '';
 }
 
-/** Rappel de Comprendre à l'ouverture de chaque partie du questionnaire : [chapitre, phrase]. */
+/** Rappel des racines à l'ouverture de chaque partie du test : [chapitre, phrase]. */
 export const RAPPELS = {
   sommeil: ['determinants', 'Le sommeil fait partie des leviers les mieux démontrés sur la santé mentale.'],
   relations: ['variables', 'Des relations proches fiables : la variable la plus transversale du classement.'],
@@ -228,7 +228,7 @@ export const MI_CHEMIN = `<aside class="pre-mi" aria-label="Point d’étape"><p
  * @param {string} id chapitre
  * @param {{key?: string, piece?: {n: number, total: number, nom: string, idee: string, rapport: string, svg: string},
  *   links?: string, next?: [string, string], done?: boolean}} x key : « À retenir » (HTML) ; piece : la pièce de la
- *   fleur ; links : parties du questionnaire (HTML) ; next : [adresse, libellé] du chapitre suivant ; done : déjà terminé.
+ *   fleur ; links : parties du test (HTML) ; next : [adresse, libellé] du chapitre suivant ; done : déjà terminé.
  */
 export function exerciceHTML(id, x = {}) {
   const ex = EXERCICES[id], a = ACCOMP[id];
@@ -283,7 +283,7 @@ export function quizHTML() {
   const n = QUIZ.length;
   return `<section class="pre-quiz" id="ch-quiz" data-quiz aria-labelledby="ch-quiz-t">
     <h2 id="ch-quiz-t" data-sub="Le test final">Le test final : qu’en avez-vous retenu ?</h2>
-    <p class="pre-quiz-lead">${n} questions sur les idées fortes des huit chapitres. Si vous vous trompez, l’explication s’affiche et vous pouvez réessayer. <b>Rien n’est noté</b> : c’est pour vous. Le terminer vous donne votre diplôme, qui ouvre le questionnaire.</p>
+    <p class="pre-quiz-lead">${n} questions sur les idées fortes des huit chapitres. Si vous vous trompez, l’explication s’affiche et vous pouvez réessayer. <b>Rien n’est noté</b> : c’est pour vous. Le terminer vous donne votre diplôme, qui ouvre le test.</p>
     <div class="pre-quiz-box">
       <div class="pre-quiz-top"><p class="pre-quiz-count" aria-live="polite"><b data-quiz-ok>0</b> sur ${n}</p><i class="pre-quiz-bar" aria-hidden="true"><b style="width:0%"></b></i></div>
       <div class="pre-quiz-qs">
@@ -296,7 +296,7 @@ export function quizHTML() {
         <div class="pre-quiz-end" hidden tabindex="-1">
           <p class="pre-label">Test terminé</p>
           <p><b>Vous avez parcouru l’essentiel du guide.</b> <span data-quiz-score></span></p>
-          <p>Vous avez de quoi répondre au questionnaire, et de quoi lire votre fleur comme une piste à tester, pas comme un verdict.</p>
+          <p>Vous avez de quoi répondre au test, et de quoi lire votre fleur comme une piste à tester, pas comme un verdict.</p>
           <div class="actions"><a class="btn primary" href="#ch-diplome" data-anchor="ch-diplome">Voir mon diplôme ↓</a><button type="button" class="btn pre-quiz-again">Recommencer le test</button></div>
         </div>
       </div>

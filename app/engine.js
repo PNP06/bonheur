@@ -1,4 +1,4 @@
-// Moteur du questionnaire d'auto-orientation : scores par domaine, classement et plan d'action.
+// Moteur du test d'auto-orientation : scores par domaine, classement et plan d'action.
 // Fonctions pures, sans accès au navigateur (testées par tests/engine.test.mjs).
 // Échelle : 0 « Non, pas du tout » → 4 « Oui, tout à fait » (toutes les questions sont posées dans le sens favorable). Score d'un domaine = moyenne des réponses données.
 
@@ -98,13 +98,13 @@ export function statusText(d) {
 export function textSummary(cfg, state) {
   const prio = priorities(cfg, state), plan = actionPlan(cfg, state), prot = protectors(cfg, state), cons = consolidations(cfg, state);
   return [
-    'Synthèse personnelle du questionnaire - Guide opérationnel du bonheur',
+    'Synthèse personnelle du test - La méthode Fleur',
     '',
     'Priorités probables :',
     ...(prio.length ? prio.map((d, i) => `${i + 1}. ${d.title} - ${statusText(d)}`) : [`Aucune priorité calculée : complétez au moins ${cfg.thresholds.minAnswers} réponses dans un domaine.`]),
     '',
     'Actions à essayer cette semaine :',
-    ...(plan.length ? plan.map(({ domain, action }) => `- ${domain.title} : ${action}`) : ['Complétez davantage le questionnaire pour obtenir un plan d’action.']),
+    ...(plan.length ? plan.map(({ domain, action }) => `- ${domain.title} : ${action}`) : ['Complétez davantage le test pour obtenir un plan d’action.']),
     '',
     'À maintenir :',
     ...(prot.length ? prot.map((d) => `- ${d.title} - ${d.score.toFixed(1).replace('.', ',')}/4 : ${d.maintain}`) : ['Aucun domaine protecteur complet pour le moment.']),

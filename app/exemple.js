@@ -1,6 +1,6 @@
 // Camille, 41 ans : l'exemple fictif du site (comme Julie pour Papillon). Ses réponses sont inventées ; son rapport
 // (#exemple) est calculé par le même moteur que le vôtre. Sert à l'accueil (histoire en six temps), au rapport exemple,
-// et à la fleur qui se construit au fil de Comprendre (une pièce par chapitre, comme le papillon de la chrysalide).
+// et à la fleur qui se construit au fil des racines (une pièce par chapitre, comme le papillon de la chrysalide).
 
 import { fleurSVG, lvlOf } from './fleur.js';
 
@@ -26,10 +26,10 @@ export function camilleState(cfg) {
 export const HISTOIRE = [
   { k: 'Le raccourci', t: '« Je suis fatiguée de tout. »', p: 'Il me faudrait des vacances, un autre travail, une autre vie. Quand tout pèse, on cherche une seule cause, et un seul grand changement pour la régler.', show: 'none' },
   { k: 'Douter de l’évidence', t: 'Le bonheur ne tient pas à un grand changement.', p: 'Avant de répondre, je découvre ce que la recherche sait : les leviers les plus solides sont peu spectaculaires, et on s’habitue vite aux grands changements.', show: 'none' },
-  { k: 'Tout regarder ensemble', t: 'Douze domaines, une seule fleur.', p: 'Le questionnaire passe en revue sommeil, relations, corps, santé, travail, argent, écrans… Chaque pétale montre ce que vaut un domaine pour moi, en ce moment.', show: 'all' },
+  { k: 'Tout regarder ensemble', t: 'Douze domaines, une seule fleur.', p: 'Le test passe en revue sommeil, relations, corps, santé, travail, argent, écrans… Chaque pétale montre ce que vaut un domaine pour moi, en ce moment.', show: 'all' },
   { k: 'Voir ce qui pèse', t: 'Trois pétales courts.', p: 'Mon sommeil, mes écrans, mon activité physique. Ce n’était pas « tout » : c’était surtout là, et ces trois-là s’entretiennent.', show: 'all', hl: ['sommeil', 'numerique', 'activite'] },
   { k: 'Voir ce qui tient', t: 'Et des pétales longs.', p: 'Mes relations et le sens de ce que je fais me portent déjà. Ils ne sont pas à optimiser : ils sont à protéger pendant que je corrige le reste.', show: 'all', hl: ['relations', 'sens', 'competence'] },
-  { k: 'Un plan, pas un verdict', t: 'Quatre actions pour la semaine.', p: 'Une heure de réveil stable, la lumière du matin, moins de notifications, une marche courte. Je teste sept jours, puis je repasse le questionnaire dans un mois.', show: 'plan', hl: ['sommeil', 'numerique', 'activite'] },
+  { k: 'Un plan, pas un verdict', t: 'Quatre actions pour la semaine.', p: 'Une heure de réveil stable, la lumière du matin, moins de notifications, une marche courte. Je teste sept jours, puis je repasse le test dans un mois.', show: 'plan', hl: ['sommeil', 'numerique', 'activite'] },
 ];
 
 /** Plan de Camille (repris tel que le calcule le moteur, pour l'accueil). */
@@ -41,7 +41,7 @@ export const CAMILLE_PLAN = [
 ];
 
 /**
- * La fleur se construit au fil de Comprendre : chaque chapitre ajoute une pièce, et dit où on la retrouve dans le
+ * La fleur se construit au fil des racines : chaque chapitre ajoute une pièce, et dit où on la retrouve dans le
  * rapport (comme le papillon de la chrysalide, qui gagne une pièce par chapitre). Dans l'ordre des chapitres.
  * nom : la pièce ; idee : comment la fleur tient compte de l'idée du chapitre ; rapport : où la retrouver.
  */
@@ -57,9 +57,9 @@ export const PIECES = [
 ];
 
 /**
- * La fleur de Camille au stade n de sa construction (1 à 8), pour les synthèses de Comprendre.
+ * La fleur de Camille au stade n de sa construction (1 à 8), pour les synthèses des racines.
  * @param {number} n nombre de pièces en place
- * @param {object} cfg configuration du questionnaire (domaines et seuils)
+ * @param {object} cfg configuration du test (domaines et seuils)
  * @param {{labels?: boolean}} o labels : noms des domaines autour (oui par défaut)
  */
 export function fleurEtape(n, cfg, o = {}) {
