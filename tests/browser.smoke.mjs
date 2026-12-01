@@ -59,7 +59,8 @@ try {
 
   // Petit téléphone (320 px) : pas de défilement horizontal, menu du haut entièrement visible.
   {
-    const small = await browser.newContext({ viewport: { width: 320, height: 700 } });
+    // Comme un vrai téléphone : barres de défilement superposées (sinon certains Chromium sans écran retirent 15 px).
+    const small = await browser.newContext({ viewport: { width: 320, height: 700 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
     const p = await small.newPage();
     p.on('pageerror', (err) => failures.push('320: ' + err.message));
     for (const h of ['#', '#comprendre', '#comprendre/definir', '#comprendre/garder', '#questionnaire', '#methode', '#art/adulte', '#exemple']) {
@@ -69,10 +70,10 @@ try {
       await p.waitForTimeout(150);
       const r = await p.evaluate(() => {
         const nav = document.querySelector('.site-nav');
-        return { over: document.documentElement.scrollWidth - document.documentElement.clientWidth, navOver: nav ? nav.scrollWidth - nav.clientWidth : 0 };
+        return { over: document.documentElement.scrollWidth - document.documentElement.clientWidth, navOver: nav ? nav.scrollWidth - nav.clientWidth : 0, sizes: nav ? `nav ${nav.scrollWidth}/${nav.clientWidth}, page ${document.documentElement.clientWidth}` : '' };
       });
       assert.equal(r.over, 0, '320 px : débordement horizontal sur ' + h);
-      assert.ok(r.navOver <= 1, '320 px : menu du haut coupé sur ' + h);
+      assert.ok(r.navOver <= 1, '320 px : menu du haut coupé sur ' + h + ' (' + r.sizes + ')');
     }
     await small.close();
   }
