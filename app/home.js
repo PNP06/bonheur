@@ -104,7 +104,7 @@ function etapesHTML(cfg, c) {
         <div class="bh-extrait">
           <p class="bh-extrait-k">Extrait du chapitre 4 · Illusions et biais</p>
           <p class="bh-extrait-q">« Quand j’aurai cette maison, ce poste, cette personne, ce sera bon. »</p>
-          <p>On imagine le futur à partir de ce qu’on ressent aujourd’hui, et on s’habitue plus vite qu’on ne le croit. Chaque chapitre part d’une idée comme celle-ci, puis la met à l’épreuve avec trois situations.</p>
+          <p>On imagine le futur à partir de ce qu’on ressent aujourd’hui, et on s’habitue plus vite qu’on ne le croit. Chaque chapitre part d’une idée comme celle-ci, l’explique avec ce que montre la recherche, puis vous la fait appliquer à des situations concrètes.</p>
           <a class="hv-more" href="#comprendre/illusions">Essayer ce chapitre →</a>
         </div>
       </div>

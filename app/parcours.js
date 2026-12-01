@@ -33,7 +33,7 @@ export function parcoursLoad() {
   } catch { /* état illisible : on repart de zéro */ }
 }
 
-/** Vrai si les trois situations du chapitre ont été réussies (pendant cette visite ou une précédente). */
+/** Vrai si les trois notions du chapitre ont été appliquées (pendant cette visite ou une précédente). */
 export const chapitreFini = (id) => pState.done.has(id);
 /** Chapitres pas encore terminés, dans l'ordre. */
 export const chapitresRestants = () => CHAPTERS.filter((c) => !pState.done.has(c.id)).map((c) => c.id);

@@ -4,6 +4,8 @@
 // puis un test final. Tout le fond vient des chapitres docs/01 à docs/08 : ces textes ne font que l'accompagner.
 // Rien n'est noté ni enregistré : l'état des exercices ne vit que dans la page.
 
+import { LECONS } from './lecons.js';
+
 const escF = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const lettre = (j) => String.fromCharCode(65 + j);
 
@@ -88,10 +90,10 @@ export const ACCOMP = {
 export const EXERCICES = {
   definir: {
     titre: 'Trois façons d’aller bien',
-    intro: 'Trois situations où « être heureux » ne veut pas dire la même chose. Que montre chacune ?',
+    intro: 'Trois notions pour savoir de quoi l’on parle quand on dit « être heureux ». Chacune est expliquée, puis appliquée à une personne.',
     sits: [
       ['Inès vient de passer une soirée très drôle avec des amis. Le lendemain, elle se dit pourtant que sa vie ne ressemble pas du tout à ce qu’elle voulait. Que montre cette situation ?', ['Que sa soirée n’était pas vraiment agréable.', 'Que plaisir et satisfaction de vie sont distincts.', 'Qu’elle souffre probablement d’une forme de dépression.'], 1, 'Le plaisir est une expérience immédiate ; la satisfaction de vie est un jugement global sur sa vie. Les deux sont liés mais ne se remplacent pas : on peut avoir l’un sans l’autre.'],
-      ['Marc n’a aucun trouble psychique. Mais depuis des mois, il a peu d’énergie, peu d’envies, et se sent loin de ses proches. Que permet de dire le modèle de Keyes ?', ['Il est en bonne santé mentale puisqu’il n’a pas de trouble.', 'Il manque surtout de volonté pour se remotiver.', 'Il peut « languir » sans avoir de trouble.'], 2, 'Keyes distingue la maladie mentale et la santé mentale positive. L’absence de trouble ne garantit pas un bon fonctionnement : faible énergie, faible sens, faible lien. Ce n’est pas un diagnostic, c’est une raison de regarder ce qui manque.'],
+      ['Marc n’a aucun trouble psychique. Mais depuis des mois, il a peu d’énergie, peu d’envies, et se sent loin de ses proches. Avec les deux curseurs, comment décrire sa situation ?', ['Il va bien, puisqu’il n’a aucun trouble psychique.', 'Il manque surtout de volonté pour se remotiver.', 'Pas de trouble, mais il « languit ».'], 2, 'Les deux curseurs sont séparés : pas de trouble, mais peu d’énergie, de sens et de lien. Keyes distingue la maladie mentale et la santé mentale positive. L’absence de trouble ne garantit pas un bon fonctionnement : faible énergie, faible sens, faible lien. Ce n’est pas un diagnostic, c’est une raison de regarder ce qui manque.'],
       ['Pour suivre son bien-être, Sophie se donne chaque soir une note d’humeur sur 10, et rien d’autre. Qu’est-ce qui lui échappe ?', ['Le sommeil, les relations, l’autonomie, le sens…', 'Rien d’important : l’humeur résume bien le reste.', 'Seulement les jours où elle oublie de noter.'], 0, 'Le bonheur mesuré scientifiquement a plusieurs dimensions. Le chapitre propose de suivre plusieurs indicateurs en parallèle : humeur, mais aussi satisfaction de vie, relations, sommeil, activité, autonomie, compétence, sens et stress matériel.'],
     ],
     fin: 'Plaisir, satisfaction, fonctionnement, sens : <b>des choses différentes</b>, qui peuvent aller dans des directions opposées. C’est pour cela que le questionnaire regarde douze domaines et non une seule note.',
@@ -207,20 +209,11 @@ export const RAPPELS = {
   environnement: ['plan-action', 'Le plan d’action commence par ce qui rapporte beaucoup pour peu d’effort.'],
 };
 
-/** Noms courts des situations, pour les onglets et le plan de la page (comme les étapes nommées de la chrysalide). */
-export const SIT_NOMS = {
-  definir: ['La soirée d’Inès', 'Le vide de Marc', 'La note de Sophie'],
-  neuroscience: ['Dopamine et téléphone', 'Sérotonine et traitement', 'Reprogrammer en trois jours'],
-  determinants: ['300 contacts', 'Une augmentation', 'Six heures de sommeil'],
-  illusions: ['Le poste lointain', 'Les vacances des autres', 'Le projet raté'],
-  philosophies: ['Épicure', 'Les stoïciens', 'Viktor Frankl'],
-  systeme: ['La petite dette', 'La boucle', 'Le premier levier'],
-  'plan-action': ['Dix habitudes', 'Réveil ou capteur', 'Courir à 6 h'],
-  variables: ['Romain', 'Aïcha', 'Vincent'],
-};
+/** Noms courts des notions, pour les onglets et le plan de la page (comme les étapes nommées de la chrysalide). */
+export const SIT_NOMS = Object.fromEntries(Object.entries(LECONS).map(([id, l]) => [id, l.map((x) => x.nom)]));
 const sitNom = (id, i) => SIT_NOMS[id]?.[i] || `Situation ${i + 1}`;
 
-/** Étapes d'un chapitre : point de départ, une situation par écran, synthèse (comme les chapitres de la chrysalide). */
+/** Étapes d'un chapitre : point de départ, une notion par écran (enseignée puis appliquée), synthèse (comme les chapitres de la chrysalide). */
 export const cxSteps = (id) => (EXERCICES[id] ? ['Point de départ', ...EXERCICES[id].sits.map((_, i) => `${i + 1} · ${sitNom(id, i)}`), 'Synthèse'] : []);
 
 /** Point d'étape entre le deuxième et le troisième temps (synthèse du chapitre 4), comme dans la chrysalide. */
@@ -244,7 +237,7 @@ export function exerciceHTML(id, x = {}) {
   const go = (k, label, cls = 'btn primary') => `<button type="button" class="${cls}" data-cx-go="${k}">${label}</button>`;
   const pc = x.piece;
   return `<section class="cx${x.done ? ' is-done' : ''}" data-cx="${id}" aria-label="Le chapitre pas à pas">
-    <div class="cx-top"><p class="cx-count" role="status"><b data-cx-ok>0</b> situation réussie sur ${n}</p><i class="cx-bar" aria-hidden="true"><b></b></i></div>
+    <div class="cx-top"><p class="cx-count" role="status"><b data-cx-ok>0</b> notion acquise sur ${n}</p><i class="cx-bar" aria-hidden="true"><b></b></i></div>
     <ol class="cx-tabs">${steps.map((s, k) => `<li><button type="button" data-cx-go="${k}"${k ? '' : ' aria-current="step"'}${k > 1 && !x.done ? ' disabled' : ''}>${escF(s)}</button></li>`).join('')}</ol>
     <div class="cx-panel" data-cx-step="0">
       <p class="cx-k">Point de départ</p>
@@ -253,16 +246,24 @@ export function exerciceHTML(id, x = {}) {
       <div class="cx-obj"><p class="pre-label">À la fin de ce chapitre, vous saurez</p><ul>${a.objectifs.map((o) => `<li>${escF(o)}</li>`).join('')}</ul></div>
       ${pc ? `<p class="cx-piece-next"><span aria-hidden="true">✿</span> Ce chapitre ajoute une pièce à votre fleur : <b>${escF(pc.nom.toLowerCase())}</b>. Vous la verrez à la synthèse.</p>` : ''}
       <p class="cx-lead">${escF(ex.intro)}</p>
-      <div class="cx-nav">${go(1, 'Première situation →')}</div>
+      <div class="cx-nav">${go(1, 'Première notion →')}</div>
     </div>
-    ${ex.sits.map((s, i) => `<div class="cx-panel cx-sit" data-cx-step="${i + 1}" data-sit="${i}" hidden>
-      <p class="cx-k">Situation ${i + 1} sur ${n} · ${escF(sitNom(id, i))}</p>
-      <p class="cx-case" tabindex="-1">${escF(s[0])}</p>
-      <div class="pre-exo-ans" role="group" aria-label="Réponses de la situation ${i + 1}">${s[1].map((t, j) => `<button type="button" data-ans="${j}" aria-pressed="false"><b>${lettre(j)}</b><span>${escF(t)}</span></button>`).join('')}</div>
-      <p class="pre-exo-fb" role="status" hidden></p>
-      <div class="cx-nav">${go(i, '← Précédent', 'btn ghost')}${go(i + 2, i + 1 < n ? 'Situation suivante →' : 'Voir la synthèse →', 'btn primary cx-next')}</div>
-      <p class="cx-hint muted small">Trouvez la réponse la plus juste pour continuer. Une erreur n’est pas grave : l’explication s’affiche, et vous pouvez réessayer.</p>
-    </div>`).join('')}
+    ${ex.sits.map((s, i) => { const l = LECONS[id]?.[i]; return `<div class="cx-panel cx-sit" data-cx-step="${i + 1}" data-sit="${i}" hidden>
+      <p class="cx-k">Notion ${i + 1} sur ${n} · ${escF(sitNom(id, i))}</p>
+      ${l ? `<h2 class="cx-h" tabindex="-1">${escF(l.titre)}</h2>
+      <p class="cx-recu"><span class="pre-label">On entend souvent</span>${escF(l.recu)}</p>
+      <div class="pre-key cx-learn"><p class="pre-label">Ce qu’il faut savoir</p><p><b>${escF(l.key[0])}</b></p><p>${l.key[1]}</p></div>
+      <div class="cx-ex"><p class="pre-label">Un exemple</p><p>${l.exemple}</p></div>
+      ${l.plus ? `<details class="cx-plus"><summary>Pour aller plus loin : ${escF(l.plus[0])}</summary><p>${l.plus[1]}</p></details>` : ''}` : ''}
+      <div class="cx-apply"><p class="pre-label">À vous · appliquez cette notion</p>
+        <p class="cx-case"${l ? '' : ' tabindex="-1"'}>${escF(s[0])}</p>
+        <div class="pre-exo-ans" role="group" aria-label="Réponses de la notion ${i + 1}">${s[1].map((t, j) => `<button type="button" data-ans="${j}" aria-pressed="false"><b>${lettre(j)}</b><span>${escF(t)}</span></button>`).join('')}</div>
+        <p class="pre-exo-fb" role="status" hidden></p>
+        <div class="cx-retry-box" hidden></div>
+      </div>
+      <div class="cx-nav">${go(i, '← Précédent', 'btn ghost')}${go(i + 2, i + 1 < n ? 'Notion suivante →' : 'Voir la synthèse →', 'btn primary cx-next')}</div>
+      <p class="cx-hint muted small">Lisez la notion, puis appliquez-la. Une erreur n’est pas grave : l’explication s’affiche, et un autre exemple vous permet de vous entraîner.</p>
+    </div>`; }).join('')}
     <div class="cx-panel cx-syn" data-cx-step="${last}" hidden>
       <p class="cx-k">Synthèse · <span data-cx-sum>chapitre terminé</span></p>
       <h2 class="cx-h" tabindex="-1">Ce qu’il faut retenir</h2>
@@ -321,10 +322,10 @@ export function wireFormation(root = document, cb = {}) {
     let cur = 0;
     const count = () => {
       box.querySelector('[data-cx-ok]').textContent = String(ok.size);
-      box.querySelector('.cx-count').lastChild.textContent = ` situation${ok.size > 1 ? 's' : ''} réussie${ok.size > 1 ? 's' : ''} sur ${n}`;
+      box.querySelector('.cx-count').lastChild.textContent = ` notion${ok.size > 1 ? 's' : ''} acquise${ok.size > 1 ? 's' : ''} sur ${n}`;
       box.querySelector('.cx-bar b').style.width = `${Math.round((100 * ok.size) / n)}%`;
       const sum = box.querySelector('[data-cx-sum]');
-      if (sum) sum.textContent = first.size === n ? `${n} situations réussies du premier coup` : `chapitre terminé · ${first.size} sur ${n} du premier coup`;
+      if (sum) sum.textContent = first.size === n ? `${n} notions appliquées du premier coup` : `chapitre terminé · ${first.size} sur ${n} du premier coup`;
       tabs.forEach((t, k) => {
         t.classList.toggle('done', ok.has(k - 1) || (k === panels.length - 1 && (ok.size === n || already)));
         t.disabled = !canGo(k);
@@ -349,25 +350,52 @@ export function wireFormation(root = document, cb = {}) {
     box.querySelectorAll('.cx-sit').forEach((li) => {
       const i = Number(li.dataset.sit);
       const [, , good, why] = ex.sits[i];
-      const fb = li.querySelector('.pre-exo-fb');
+      const retry = LECONS[box.dataset.cx]?.[i]?.retry;
+      const fb = li.querySelector('.pre-exo-fb'), rb = li.querySelector('.cx-retry-box');
+      const acquire = () => {
+        ok.add(i);
+        if (!tried.has(i)) first.add(i);
+        count();
+        li.querySelector('.cx-next')?.focus({ preventScroll: true });
+      };
+      // Comme dans Papillon : une réponse par question ; après une erreur, l'explication puis un autre exemple.
+      const renderRetry = () => {
+        const [q, choices, g] = retry;
+        rb.hidden = false;
+        rb.innerHTML = `<p class="pre-label">Un autre exemple</p><p class="cx-case" tabindex="-1">${escF(q)}</p>
+          <div class="pre-exo-ans" role="group" aria-label="Réponses de l’autre exemple">${choices.map((t, j) => `<button type="button" data-rans="${j}" aria-pressed="false"><b>${lettre(j)}</b><span>${escF(t)}</span></button>`).join('')}</div>
+          <p class="pre-exo-fb" role="status" hidden></p>`;
+        const rfb = rb.querySelector('.pre-exo-fb');
+        rb.querySelectorAll('button[data-rans]').forEach((b) => b.addEventListener('click', () => {
+          if (ok.has(i)) return;
+          const right = Number(b.dataset.rans) === g;
+          b.setAttribute('aria-pressed', 'true');
+          rb.querySelectorAll('button[data-rans]').forEach((x) => { x.disabled = true; });
+          b.classList.add(right ? 'is-good' : 'is-bad');
+          rfb.hidden = false;
+          if (right) { rfb.innerHTML = '<b>Exact.</b> Vous avez appliqué la notion à un autre exemple : elle est acquise.'; acquire(); return; }
+          rfb.innerHTML = '<b>Pas encore.</b> Relisez « Ce qu’il faut savoir » plus haut, puis réessayez. <button type="button" class="btn small cx-again">Réessayer</button>';
+          rfb.querySelector('.cx-again').addEventListener('click', () => { renderRetry(); rb.querySelector('button[data-rans]')?.focus(); });
+        }));
+        rb.querySelector('.cx-case')?.focus({ preventScroll: true });
+      };
       li.querySelectorAll('button[data-ans]').forEach((b) => b.addEventListener('click', () => {
-        if (ok.has(i)) return;
+        if (ok.has(i) || tried.has(i)) return;
         const j = Number(b.dataset.ans);
         b.setAttribute('aria-pressed', 'true');
+        li.querySelectorAll('button[data-ans]').forEach((x) => { x.disabled = true; });
         fb.hidden = false;
         if (j === good) {
           b.classList.add('is-good');
-          li.querySelectorAll('button[data-ans]').forEach((x) => { x.disabled = true; });
-          ok.add(i);
-          if (!tried.has(i)) first.add(i);
           fb.innerHTML = `<b>Exact.</b> ${escF(why)}`;
-          count();
-          li.querySelector('.cx-next')?.focus({ preventScroll: true });
+          acquire();
         } else {
           tried.add(i);
           b.classList.add('is-bad');
-          b.disabled = true;
-          fb.innerHTML = `<b>Pas tout à fait.</b> ${escF(why)} <span class="cx-retry">Relisez l’explication, puis choisissez une autre réponse.</span>`;
+          li.querySelector(`button[data-ans="${good}"]`)?.classList.add('is-good');
+          fb.innerHTML = `<b>Pas tout à fait.</b> La réponse la plus juste est en vert. ${escF(why)}${retry ? ' <button type="button" class="btn small cx-other">Appliquer à un autre exemple</button>' : ''}`;
+          fb.querySelector('.cx-other')?.addEventListener('click', (e) => { e.currentTarget.disabled = true; renderRetry(); });
+          if (!retry) acquire();
         }
       }));
     });
