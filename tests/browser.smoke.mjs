@@ -64,6 +64,8 @@ try {
     p.on('pageerror', (err) => failures.push('320: ' + err.message));
     for (const h of ['#', '#comprendre', '#comprendre/definir', '#comprendre/garder', '#questionnaire', '#methode', '#art/adulte', '#exemple']) {
       await p.goto(base + '/' + h, { waitUntil: 'load' });
+      // Mesurer avec les polices du site, pas la police de secours (plus large) affichée pendant leur chargement.
+      await p.evaluate(() => document.fonts.ready);
       await p.waitForTimeout(150);
       const r = await p.evaluate(() => {
         const nav = document.querySelector('.site-nav');
