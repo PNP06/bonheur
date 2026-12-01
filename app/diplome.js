@@ -49,7 +49,7 @@ export function diplomeCle(date, premier) {
 }
 /** Vrai si la clé est bien formée et que son code correspond. */
 export function cleValide(k) {
-  return !!k && /^\d{4}-\d{2}-\d{2}$/.test(k.date) && (k.premier === null || Number.isInteger(k.premier)) && k.code === dipCodeDe(k.date, k.premier);
+  return !!k && /^\d{4}-\d{2}-\d{2}$/.test(k.date) && (k.premier === null || (Number.isInteger(k.premier) && k.premier >= 0 && k.premier <= 12)) && k.code === dipCodeDe(k.date, k.premier);
 }
 /** Écriture courte de la clé (stockage et fichier de reprise) : 2026-12-01.11.7C3F (score vide si absent). */
 export const cleTexte = (k) => `${k.date}.${k.premier ?? ''}.${k.code}`;
@@ -152,25 +152,36 @@ export function ajouterCle(bytes, cle) {
   return out;
 }
 
-/** Relit la clé d'une image : undefined si ce n'est pas un PNG, null si c'est un PNG sans clé, sinon { date, premier, code }. */
+/** Relit les blocs PNG en contrôlant leurs bornes et le CRC du bloc de diplôme. */
 export function lireCle(buffer) {
   const b = new Uint8Array(buffer);
   if (b.length < 8 || DIP_SIG.some((x, i) => b[i] !== x)) return undefined;
+  if (b.length > 10 * 1024 * 1024) throw new Error('Image trop volumineuse (maximum 10 Mo).');
   const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  let iend = false;
   for (let o = 8; o + 12 <= b.length;) {
     const len = dv.getUint32(o);
+    if (len > b.length - o - 12) throw new Error('Fichier PNG tronqué ou endommagé.');
     const type = String.fromCharCode(...b.subarray(o + 4, o + 8));
     if (type === 'tEXt') {
+      if (len > 1024) throw new Error('Métadonnées PNG trop volumineuses.');
+      const bytes = b.subarray(o + 4, o + 8 + len);
+      if (dipCrc32(bytes) !== dv.getUint32(o + 8 + len)) throw new Error('Métadonnées PNG corrompues (CRC incorrect).');
       const s = String.fromCharCode(...b.subarray(o + 8, o + 8 + len));
       const z = s.indexOf('\0');
-      if (s.slice(0, z) === DIP_MOT) {
+      if (z >= 0 && s.slice(0, z) === DIP_MOT) {
         const kv = Object.fromEntries(s.slice(z + 1).split(';').map((x) => x.split('=')));
         return { date: kv.date ?? '', premier: kv.premier === '' || kv.premier === undefined ? null : Number(kv.premier), code: kv.code ?? '' };
       }
     }
-    if (type === 'IEND') break;
+    if (type === 'IEND') {
+      if (len !== 0) throw new Error('Fichier PNG endommagé (IEND invalide).');
+      iend = true;
+      break;
+    }
     o += 12 + len;
   }
+  if (!iend) throw new Error('Fichier PNG incomplet (bloc de fin introuvable).');
   return null;
 }
 
