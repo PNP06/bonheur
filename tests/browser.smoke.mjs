@@ -35,7 +35,8 @@ try {
     if (await welcome.count()) await welcome.click();
     await page.evaluate(() => {
       localStorage.setItem('bonheur-questionnaire-v3', JSON.stringify({
-        answers: { sommeil: [0, null, null, null, null] }, skipped: {},
+        // Une réponse dans un autre domaine autorise la reprise sans préremplir le sommeil.
+        answers: { relations: [2, null, null, null, null] }, skipped: {},
       }));
     });
     // Le changement de fragment seul ne relit pas localStorage : recharger le document.
