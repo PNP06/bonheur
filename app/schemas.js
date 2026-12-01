@@ -362,10 +362,51 @@ function sxProfil() {
     <figcaption>La table du chapitre 8 : un profil, une variable, un premier geste. Choisis le profil qui te ressemble.</figcaption></figure>`;
 }
 
+// ——— 9. Comment décider (chapitre bonus) ———
+// Hugo, exemple fictif : [ligne, valeur A, valeur B, texte A, texte B, visible dès la première vue].
+const SX_SEMAINE = [['Salaire net par mois', 2600, 3000, '2 600 €', '3 000 €', 1], ['Trajet par semaine', 100, 450, '1 h 40', '7 h 30', 0],
+  ['Soirs à la maison', 5, 3, '5 soirs', '3 soirs', 0], ['Séances de sport', 3, 1, '3 séances', '1 séance', 0]];
+function sxSemaine() {
+  const max = (r) => Math.max(r[1], r[2]);
+  return sxFig('semaine', sxSvg('Hugo compare deux postes. Au moment de choisir, il voit le salaire : 2 600 € contre 3 000 €. Une semaine ordinaire montre le reste : 1 h 40 de trajet contre 7 h 30, 5 soirs à la maison contre 3, 3 séances de sport contre 1.',
+    `${SX_SEMAINE.map((r, i) => { const y = 14 + i * 56, w = (v) => Math.max(6, (v / max(r)) * 250);
+      return `<g class="${r[5] ? '' : 'sx-vue sx-vue1'}">${sxTxt(166, y + 24, r[0], 'sx-k', 'end')}
+        <rect class="sx-fa" x="178" y="${y + 6}" width="${w(r[1]).toFixed(1)}" height="16" rx="4"/>${sxTxt(184 + w(r[1]), y + 19, `A · ${r[3]}`, 'sx-note')}
+        <rect class="sx-fb" x="178" y="${y + 26}" width="${w(r[2]).toFixed(1)}" height="16" rx="4"/>${sxTxt(184 + w(r[2]), y + 39, `B · ${r[4]}`, 'sx-note')}</g>`; }).join('')}
+    <g class="sx-vue sx-vue0">${sxTxt(280, 120, 'Au moment de choisir, l’attention se fixe', 'sx-note', 'middle')}${sxTxt(280, 140, 'sur ce qui change et se voit : le salaire.', 'sx-note', 'middle')}</g>`, 240),
+  'Exemple fictif : les deux postes de Hugo. Le poste B paie plus, mais le trajet revient chaque jour. Les longs trajets vont avec une satisfaction de vie plus basse, que le salaire ne compense pas (Stutzer et Frey, 2008).',
+  { opts: ['Ce que j’imagine', 'Une semaine ordinaire'], note: 'Le poste B semble meilleur : 400 € de plus par mois.', cles: [['a', 'Poste A'], ['c', 'Poste B']] });
+}
+
+function sxAssez() {
+  const Q = sxPts([.12, .45, .62, .72, .77, .8, .82, .83, .84, .84, .85]), S = sxPts([.12, .44, .6, .68, .66, .6, .54, .48, .43, .39, .36]);
+  return sxFig('assez', sxSvg('Plus on compare d’options, plus la meilleure trouvée est un peu meilleure, mais de moins en moins. La satisfaction, elle, monte puis baisse : chaque option écartée laisse un regret.',
+    `${sxAxes('nombre d’options comparées', 'niveau')}
+    <line class="sx-guide" x1="${Q[3][0]}" y1="${SX_T}" x2="${Q[3][0]}" y2="${SX_B}"/>${sxTxt(Q[3][0] + 6, SX_T + 4, 'critères remplis : on s’arrête', 'sx-note')}
+    <path class="sx-l sx-a" d="${sxLisse(Q)}"/><path class="sx-l sx-b" d="${sxLisse(S)}"/>
+    ${sxTxt(SX_R - 4, Q[10][1] - 10, 'Qualité de l’option choisie', 'sx-k sx-ka', 'end')}${sxTxt(SX_R - 4, S[10][1] + 22, 'Satisfaction avec ce choix', 'sx-k sx-kb', 'end')}`),
+  'Au-delà d’un certain point, comparer encore rapporte peu et coûte beaucoup : du temps, du doute, des regrets. Les études sur les « maximiseurs » (Schwartz, 2002 ; Iyengar, 2006) vont dans ce sens.',
+  { cles: [['a', 'Ce que l’on obtient'], ['c', 'Ce que l’on en ressent']] });
+}
+
+function sxRegret() {
+  const A = sxPts([.85, .7, .5, .36, .28, .24, .22]), N = sxPts([.25, .3, .4, .54, .66, .74, .8]);
+  const t = ['1 semaine', '1 mois', '6 mois', '1 an', '5 ans', '10 ans', '20 ans'];
+  return sxFig('regret', sxSvg('Le regret d’avoir agi est fort au début puis s’efface. Le regret de ne pas avoir agi est faible au début, puis grandit avec les années.',
+    `${sxAxes('', 'regret')}
+    ${t.map((x, i) => (i % 2 ? '' : sxTxt(A[i][0], SX_B + 18, x, 'sx-note', i === 0 ? 'start' : i === t.length - 1 ? 'end' : 'middle'))).join('')}
+    ${sxTxt(280, SX_B + 38, 'temps écoulé depuis la décision', 'sx-lab', 'middle')}
+    <path class="sx-l sx-b" d="${sxLisse(A)}"/><path class="sx-l sx-a" d="${sxLisse(N)}"/>
+    ${sxTxt(A[0][0] + 10, A[0][1] - 8, '« Je n’aurais pas dû »', 'sx-k sx-kb')}${sxTxt(SX_R - 4, N[6][1] - 10, '« Si j’avais osé »', 'sx-k sx-ka', 'end')}`, 256),
+  'D’après Gilovich et Medvec (1995) : à court terme on regrette ce qu’on a fait, à long terme ce qu’on n’a pas fait. Les courbes montrent cette tendance, pas des valeurs mesurées.',
+  { cles: [['c', 'Regret d’avoir changé'], ['a', 'Regret de ne pas avoir changé']] });
+}
+
 const SX_FIGS = { plaisir: sxPlaisir, curseurs: sxCurseurs, tableau: sxTableau, vouloir: sxVouloir, serotonine: sxSerotonine, plasticite: sxPlasticite,
   liens: sxLiens, argent: sxArgent, sommeil: sxSommeil, adaptation: sxAdaptation, comparaison: sxComparaison, controle: sxControle,
   epicure: sxEpicure, stoiciens: sxStoiciens, sens: sxSens, exposition: sxExposition, boucles: sxBoucles, signaux: sxSignaux,
-  habitude: sxHabitude, choisir: sxChoisir, arret: sxArret, dix: sxDix, interactions: sxInteractions, profil: sxProfil };
+  habitude: sxHabitude, choisir: sxChoisir, arret: sxArret, dix: sxDix, interactions: sxInteractions, profil: sxProfil,
+  semaine: sxSemaine, assez: sxAssez, regret: sxRegret };
 
 export const SCHEMAS = Object.keys(SX_FIGS);
 export function schemaHTML(id) { return SX_FIGS[id] ? SX_FIGS[id]() : ''; }
@@ -380,6 +421,7 @@ const SX_ACTIONS = {
   adaptation: (f, i) => { const [, reel, imagine, note] = SX_ADAPT[i]; f.querySelector('[data-sx-reel]').setAttribute('d', sxLisse(sxPts(reel))); f.querySelector('[data-sx-imagine]').setAttribute('d', sxLisse(sxPts(imagine))); return note; },
   comparaison: () => '',
   sens: (f, i) => ['Les quatre piliers tiennent : le sens peut porter l’effort.', 'Sans sommeil, le toit penche : le même projet, porteur hier, devient écrasant. Le sens ne remplace pas les conditions de base.'][i],
+  semaine: (f, i) => ['Le poste B semble meilleur : <b>400 € de plus</b> par mois.', 'La semaine ordinaire change la balance : <b>près de 6 heures de trajet en plus</b>, deux soirs de moins à la maison, deux séances de sport en moins. Ce qui revient chaque jour pèse plus que ce qui brille au moment de choisir.'][i],
   exposition: (f, i) => ['Regarde la hauteur : la dispute semble bien plus grave.', 'Regarde maintenant la surface : la tension de chaque jour pèse <b>bien plus lourd</b> au total. C’est ce qui use le sommeil et l’humeur.'][i],
   boucles: (f, i) => {
     const [, m, fac, note] = SX_BOUCLE[i], n = m.length, cx = 280, cy = 116;

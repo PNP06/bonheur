@@ -5,13 +5,15 @@
 // Comme les réponses du test, cet état reste dans ce navigateur (localStorage) et voyage dans le fichier de
 // reprise (app/resume.js). Rien n'est envoyé. Les personnes qui avaient déjà commencé le test gardent l'accès.
 
-import { CHAPTERS } from './content.js';
+import { CHAPTERS, TOUS_CHAPITRES } from './content.js';
 import { diplomeCle, cleValide, cleTexte, cleDepuisTexte, dipAujourdhui } from './diplome.js';
 
 const PARCOURS_KEY = 'bonheur-comprendre-v1';
 // cle : la clé du diplôme, dès le test final terminé ; ouvert : le diplôme a été téléchargé ou chargé.
 // encours : pour chaque chapitre, les réponses déjà données et l'étape où l'on était ; qz : les réponses du test final.
 // Ils permettent de reprendre exactement où l'on s'était arrêté après avoir fermé l'onglet (demande de David, 1er décembre 2026).
+/** Vrai pour un chapitre à pas à pas, du parcours ou bonus. */
+const estChapitre = (id) => TOUS_CHAPITRES.some((c) => c.id === id);
 const pState = { done: new Set(), quiz: false, premier: null, cle: null, ouvert: false, encours: {}, qz: null };
 
 /** Stockage du navigateur, s'il existe (absent dans les tests node). */
@@ -26,14 +28,14 @@ export function parcoursLoad() {
   try {
     const raw = JSON.parse(pStore()?.getItem(PARCOURS_KEY) || 'null');
     if (!raw) return;
-    (raw.done || []).forEach((id) => { if (CHAPTERS.some((c) => c.id === id)) pState.done.add(id); });
+    (raw.done || []).forEach((id) => { if (estChapitre(id)) pState.done.add(id); });
     pState.quiz = !!raw.quiz && chapitresRestants().length === 0;
     pState.premier = Number.isInteger(raw.premier) ? raw.premier : null;
     const k = cleDepuisTexte(raw.cle);
     if (k && cleValide(k)) { pState.cle = k; pState.ouvert = !!raw.ouvert; if (raw.ouvert) { CHAPTERS.forEach((c) => pState.done.add(c.id)); pState.quiz = true; } }
     else if (pState.quiz) pState.cle = diplomeCle(dipAujourdhui(), pState.premier);
     const ec = raw.encours && typeof raw.encours === 'object' ? raw.encours : {};
-    Object.keys(ec).forEach((id) => { if (CHAPTERS.some((c) => c.id === id) && enCoursValide(ec[id])) pState.encours[id] = ec[id]; });
+    Object.keys(ec).forEach((id) => { if (estChapitre(id) && enCoursValide(ec[id])) pState.encours[id] = ec[id]; });
     if (enCoursValide(raw.qz)) pState.qz = raw.qz;
   } catch { /* état illisible : on repart de zéro */ }
 }
@@ -47,7 +49,7 @@ function enCoursValide(x) {
 export const chapitreEnCours = (id) => pState.encours[id] || null;
 /** Garde la progression d'un chapitre dans ce navigateur, à chaque réponse et à chaque étape. */
 export function noteChapitre(id, x) {
-  if (!CHAPTERS.some((c) => c.id === id) || !enCoursValide(x)) return;
+  if (!estChapitre(id) || !enCoursValide(x)) return;
   pState.encours[id] = { ev: x.ev, step: x.step }; pSave();
 }
 /** Où l'on en était dans le test final, ou null. */
@@ -69,7 +71,7 @@ export const quizPremier = () => pState.premier;
 
 /** Le chapitre vient d'être terminé. Renvoie vrai s'il ne l'était pas encore. */
 export function chapitreTermine(id) {
-  if (pState.done.has(id) || !CHAPTERS.some((c) => c.id === id)) return false;
+  if (pState.done.has(id) || !estChapitre(id)) return false;
   pState.done.add(id); pSave();
   return true;
 }

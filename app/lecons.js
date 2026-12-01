@@ -1446,5 +1446,211 @@ export const LECONS = {
    ],
    "essai": "Réponds aux trois questions pour toi : qu’est-ce qui pèse le plus ? quelle variable est en amont ? quel geste est possible cette semaine ? Écris ce geste. Le test te dira ensuite si ton intuition était juste."
   }
+ ],
+ "decider": [
+  {
+   "nom": "Prévoir",
+   "titre": "Sais-tu ce qui te rendra heureux ?",
+   "recu": "« Je sais ce qui me rendra heureux : il suffit d’y penser sérieusement. »",
+   "vecu": "Tu as peut-être attendu un changement avec impatience (un poste, un appartement, une voiture) et constaté, quelques mois plus tard, que ta vie ressemblait beaucoup à avant. Ou redouté un événement qui, finalement, a pesé moins longtemps que prévu.",
+   "key": [
+    "On prévoit mal l’intensité et la durée de l’effet d’un changement.",
+    "On se fixe sur <b>ce qui change</b> (le salaire, la vue, le titre) et l’on oublie <b>tout ce qui fait une journée</b> : le trajet, les horaires, les gens, le sommeil. Deux parades sont étayées : imaginer <b>une semaine ordinaire</b> de chaque option, et <b>demander à quelqu’un qui la vit déjà</b>."
+   ],
+   "exemple": "Hugo hésite entre deux postes. Le poste B paie 400 € de plus par mois. Quand il écrit une semaine ordinaire, il voit le reste : 1 h 30 de trajet par jour au lieu de 20 minutes, des réunions tardives deux soirs par semaine, donc moins de sport et des dîners avec ses enfants qui sautent. Il appelle une ancienne collègue qui occupe un poste semblable : « Le salaire, on l’oublie au bout de trois mois. Le trajet, jamais. »",
+   "plus": [
+    "Et l’intuition ?",
+    "L’intuition est fiable là où l’on a souvent décidé avec un retour rapide, comme dans un métier pratiqué depuis des années. Pour un changement de vie, rare et dont on voit l’effet tard, elle s’appuie surtout sur l’image du moment fort. La semaine ordinaire lui donne de meilleures données."
+   ],
+   "retry": [
+    "Clara rêve de s’installer à la campagne : un jardin, du calme, le grand air. Que lui conseiller avant de décider ?",
+    [
+     "Visiter la maison un beau dimanche de juin.",
+     "Faire la liste des avantages du jardin et du calme.",
+     "Interroger un voisin, imaginer un mardi d’hiver."
+    ],
+    2
+   ],
+   "fig": "semaine",
+   "detail": [
+    [
+     "Le biais d’impact",
+     "On devine bien si un événement sera agréable ou pénible, mais on surestime <b>de combien</b>, et surtout <b>combien de temps</b>. L’adaptation (chapitre 4) fait son travail, et on l’oublie au moment de prévoir. Timothy Wilson et Daniel Gilbert appellent cette erreur le biais d’impact."
+    ],
+    [
+     "L’illusion de focalisation",
+     "Ce à quoi l’on pense au moment de choisir paraît plus important qu’il ne le sera dans la vie de tous les jours. Des étudiants du Midwest imaginaient ceux de Californie plus heureux, à cause du soleil ; les deux groupes étaient en fait aussi satisfaits de leur vie (Schkade et Kahneman, 1998)."
+    ],
+    [
+     "Pourquoi la semaine ordinaire marche",
+     "Décrire une semaine heure par heure oblige à remettre dans le tableau ce que l’attention avait laissé de côté. Ce qui revient chaque jour, comme un long trajet ou des horaires décalés, pèse plus qu’il n’y paraît : c’est une exposition chronique, comme au chapitre 6. Penser à tout ce que l’on fera d’autre ce jour-là rend les prévisions plus justes (Wilson et ses collègues, 2000)."
+    ],
+    [
+     "Le témoin bat l’imagination",
+     "Dans une expérience de Daniel Gilbert, l’avis d’une inconnue qui venait de vivre la situation prédisait mieux le plaisir des participantes que la description détaillée de l’option. Presque toutes pensaient pourtant l’inverse. Quelqu’un qui vit l’option voit la semaine ordinaire ; toi, tu vois la vitrine."
+    ]
+   ],
+   "etudes": [
+    [
+     "Wilson et Gilbert",
+     "2005",
+     "Synthèse : on surestime l’intensité et la durée de l’effet émotionnel des événements futurs (biais d’impact).",
+     "B"
+    ],
+    [
+     "Schkade et Kahneman",
+     "1998",
+     "Étudiants du Midwest et de Californie : satisfaction de vie semblable, mais tous imaginent les Californiens plus heureux, à cause du climat.",
+     "B"
+    ],
+    [
+     "Gilbert et ses collègues",
+     "2009",
+     "L’avis d’une personne qui vient de vivre la situation prédit mieux le plaisir futur que la description de l’option.",
+     "B"
+    ],
+    [
+     "Stutzer et Frey",
+     "2008",
+     "Les longs trajets domicile-travail vont avec une satisfaction de vie plus basse, que le salaire ne compense pas.",
+     "B"
+    ]
+   ],
+   "essai": "Pense à un changement que tu envisages, même petit. Écris en trois lignes un mardi ordinaire dans cette nouvelle situation : à quelle heure tu pars, avec qui tu passes la journée, ce que tu fais le soir. Qu’est-ce qui apparaît, que tu n’avais pas en tête ?"
+  },
+  {
+   "nom": "Assez bien",
+   "titre": "Faut-il chercher la meilleure option ?",
+   "recu": "« Il faut comparer toutes les options pour être sûr de trouver la meilleure. »",
+   "vecu": "Tu as peut-être passé une soirée à comparer des avis pour un achat banal, puis douté de ton choix le lendemain. Plus il y avait d’options, plus il était difficile de s’arrêter, et moins tu étais content du résultat.",
+   "key": [
+    "Choisir une option « assez bonne » rend souvent plus satisfait que chercher la meilleure.",
+    "Les personnes qui veulent toujours <b>le meilleur</b> obtiennent parfois un meilleur résultat, mais en sont <b>moins satisfaites</b> et ont plus de regrets. La parade : <b>écrire ses critères avant</b> de regarder les options, se fixer une limite, et <b>retenir la première</b> qui les remplit."
+   ],
+   "exemple": "Léa cherche un appartement depuis trois semaines. Elle en a visité quinze, en garde trois en tête et n’arrive pas à trancher : chaque fois qu’elle penche pour l’un, elle pense à ce qu’avait l’autre. Elle écrit quatre critères : moins de 30 minutes du travail, une chambre calme, moins de 900 € par mois, un parc à côté pour courir. Un seul des trois les remplit tous. Elle signe, et arrête de regarder les annonces.",
+   "plus": [
+    "Quand vaut-il la peine de chercher plus ?",
+    "Quand la décision est lourde et difficile à défaire (un achat immobilier, un traitement médical), comparer davantage est raisonnable. Même là, fixer les critères et le nombre d’options à examiner avant de commencer évite de tourner en rond."
+   ],
+   "retry": [
+    "Malik doit choisir une salle de sport. Il a déjà comparé douze salles sur trois sites d’avis, et hésite encore. Que lui propose ce chapitre ?",
+    [
+     "Trois critères, puis la première salle qui va.",
+     "Visiter les douze salles pour comparer sur place.",
+     "Attendre une promotion pour trancher."
+    ],
+    0
+   ],
+   "fig": "assez",
+   "detail": [
+    [
+     "Maximiser ou se contenter du suffisant",
+     "Chercher le meilleur oblige à tout comparer, et chaque option écartée laisse un « et si ? ». Se contenter du suffisant n’est pas viser bas : c’est fixer la barre <b>avant</b>, puis s’arrêter quand elle est atteinte. L’économiste Herbert Simon avait déjà décrit ces deux façons de choisir."
+    ],
+    [
+     "Mieux payés, moins contents",
+     "Chez de jeunes diplômés, ceux qui cherchaient le meilleur emploi possible ont obtenu des salaires de départ plus élevés d’environ 20 %, mais étaient moins satisfaits de leur emploi et plus anxieux pendant la recherche (Iyengar, Wells et Schwartz, 2006). Ces résultats sont des corrélations : c’est surtout la difficulté à trancher et le regret qui pèsent, pas le fait d’avoir des exigences."
+    ],
+    [
+     "Trop de choix : un effet réel, mais pas toujours",
+     "L’expérience des confitures (24 parfums attirent plus de monde, 6 font davantage acheter) est célèbre. Une méta-analyse de 50 expériences trouve pourtant un effet moyen proche de zéro. Trop de choix gêne surtout quand les options sont difficiles à comparer et qu’on n’a pas de critères clairs. D’où l’intérêt de les écrire."
+    ],
+    [
+     "Des critères venus des racines",
+     "Les meilleurs critères sont ceux qui pèsent chaque jour : sommeil, relations, autonomie, trajet, sécurité financière. Trois à cinq suffisent. Au-delà, on recommence à tout comparer."
+    ]
+   ],
+   "etudes": [
+    [
+     "Schwartz et ses collègues",
+     "2002",
+     "Les « maximiseurs » rapportent moins de satisfaction de vie et d’optimisme, et plus de regrets, que ceux qui se contentent du suffisant.",
+     "B-C"
+    ],
+    [
+     "Iyengar, Wells et Schwartz",
+     "2006",
+     "Jeunes diplômés : les maximiseurs gagnent environ 20 % de plus, mais sont moins satisfaits de leur emploi.",
+     "B-C"
+    ],
+    [
+     "Scheibehenne et ses collègues",
+     "2010",
+     "Méta-analyse de 50 expériences : la surcharge de choix n’apparaît que dans certaines conditions ; l’effet moyen est proche de zéro.",
+     "B"
+    ]
+   ],
+   "essai": "Pense à un choix que tu repousses : un achat, un séjour, une formation. Écris trois critères indispensables et une date limite. La première option qui les remplit avant la date sera la bonne."
+  },
+  {
+   "nom": "Oser changer",
+   "titre": "Dans le doute, faut-il ne rien changer ?",
+   "recu": "« Dans le doute, mieux vaut ne rien changer. »",
+   "vecu": "Tu as peut-être hésité longtemps avant un changement puis, une fois fait, pensé « j’aurais dû le faire plus tôt ». Ou tu repenses encore, des années après, à une occasion que tu n’as pas saisie.",
+   "key": [
+    "La peur de perdre pousse à garder le statu quo, même quand changer rendrait plus heureux.",
+    "Une perte pèse environ <b>deux fois plus</b> qu’un gain de même taille. Pourtant, des personnes indécises qui ont changé après un pile ou face étaient, six mois plus tard, <b>plus heureuses en moyenne</b>. La parade : rendre le changement <b>réversible avant</b> de décider, puis <b>s’engager</b> une fois décidé, avec une date pour faire le point."
+   ],
+   "exemple": "Sami hésite depuis deux ans à quitter un travail qui l’use : il dort mal, et le dimanche soir est lourd. Mais il a peur de perdre son ancienneté. Il demande un congé de six mois pour essayer une formation, ce qui rend le changement réversible. Il se donne trois mois sans revenir sur la question, puis fait le point avec trois critères : son sommeil, son énergie le soir, ses finances.",
+   "plus": [
+    "Et si le changement est une erreur ?",
+    "Une erreur est rarement définitive, surtout si le changement a été préparé pour être réversible. Le point à trois mois sert à cela : si les critères (sommeil, liens, énergie) se dégradent nettement, on corrige, comme pour une action du plan qui coûte plus qu’elle n’apporte (chapitre 7)."
+   ],
+   "retry": [
+    "Nora a accepté un poste avec six mois d’essai. Deux semaines plus tard, elle consulte encore chaque soir les offres d’emploi « au cas où ». Que lui dire ?",
+    [
+     "Continuer : garder toutes les portes ouvertes est plus sûr.",
+     "Fixer une date de bilan, ne plus comparer d’ici là.",
+     "Démissionner tout de suite, puisqu’elle doute."
+    ],
+    1
+   ],
+   "fig": "regret",
+   "detail": [
+    [
+     "L’aversion à la perte",
+     "Ce que l’on quitte se voit comme une perte certaine ; ce que l’on gagnerait, comme un gain incertain. Daniel Kahneman et Amos Tversky ont estimé qu’une perte pèse environ deux fois plus qu’un gain de même taille. Le chiffre varie selon les situations et reste discuté, mais le penchant pour le statu quo est bien établi."
+    ],
+    [
+     "Le pile ou face de Levitt",
+     "L’économiste Steven Levitt a proposé à des milliers de personnes indécises de tirer leur décision à pile ou face. Celles à qui la pièce disait « change » ont plus souvent changé et, pour les décisions importantes comme quitter un emploi, celles qui ont changé se disaient plus heureuses six mois plus tard. L’échantillon est volontaire : c’est un indice, pas une loi. Il suggère que <b>les indécis restent trop souvent sur place</b>."
+    ],
+    [
+     "Les regrets changent avec le temps",
+     "À court terme, on regrette surtout ce qu’on a fait : « je n’aurais pas dû ». Avec les années, ce sont les occasions manquées qui reviennent : « si j’avais osé ». Thomas Gilovich et Victoria Medvec l’ont observé en interrogeant des personnes sur leurs regrets."
+    ],
+    [
+     "Pouvoir revenir, puis s’engager",
+     "Une porte de sortie rassure et rend le changement moins risqué : période d’essai, congé, location avant achat. Mais une fois le choix fait, la garder ouverte coûte : Daniel Gilbert et Jane Ebert ont montré qu’on est <b>moins satisfait</b> d’un choix que l’on peut encore défaire, parce qu’on continue de comparer. Donc : réversible pour décider, engagé pour vivre le choix."
+    ]
+   ],
+   "etudes": [
+    [
+     "Kahneman et Tversky",
+     "1979, 1992",
+     "Une perte pèse environ deux fois plus qu’un gain de même taille (aversion à la perte), d’où le penchant pour le statu quo.",
+     "A-B"
+    ],
+    [
+     "Levitt",
+     "2021",
+     "Des indécis tirent à pile ou face un grand changement. Pour une décision importante, ceux qui changent sont en moyenne plus heureux six mois plus tard.",
+     "B-C"
+    ],
+    [
+     "Gilovich et Medvec",
+     "1995",
+     "À court terme, on regrette ce qu’on a fait ; à long terme, ce qu’on n’a pas fait.",
+     "B"
+    ],
+    [
+     "Gilbert et Ebert",
+     "2002",
+     "Un choix que l’on peut encore défaire satisfait moins qu’un choix définitif.",
+     "B"
+    ]
+   ],
+   "essai": "Pense à une décision que tu repousses. Écris ce que tu perdrais en changeant, puis ce que tu perdrais, dans cinq ans, en ne changeant pas. Cherche ensuite un moyen d’essayer sans tout risquer : un essai, un congé, une première étape."
+  }
  ]
 };
