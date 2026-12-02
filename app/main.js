@@ -11,7 +11,7 @@ import { fleurSVG, petalsOf } from './fleur.js';
 import { comprendreHTML, comprendreSpy, resetComprendreSpy, comprendrePageOf } from './comprendre.js';
 import { wireFormation, RAPPELS, cxSteps } from './formation.js';
 import { presentationHTML } from './presentation.js';
-import { parcoursLoad, chapitreFini, chapitreTermine, chapitreEnCours, noteChapitre, quizEnCours, noteQuiz, quizFini, comprendreFini, chapitresRestants, parcoursCode, parcoursFromCode, diplomeActuel, diplomeOuvert, diplomeTelecharge, diplomeCharge } from './parcours.js';
+import { parcoursLoad, chapitreFini, chapitreTermine, chapitreEnCours, noteChapitre, quizEnCours, noteQuiz, quizFini, comprendreFini, chapitresRestants, parcoursCode, parcoursFromCode, parcoursDetails, parcoursRestore, diplomeActuel, diplomeOuvert, diplomeTelecharge, diplomeCharge } from './parcours.js';
 import { dessinerDiplome, dipPolicesPretes, diplomePNG, diplomeNomFichier, lireCle, cleValide } from './diplome.js';
 import { QUIZ } from './formation.js';
 import { artHTML, artBind } from './art.js';
@@ -172,7 +172,7 @@ function progressBar() {
 function siteNav() {
   const cur = navOf(state.view);
   return `<nav class="site-nav" aria-label="Pages du site">${PAGES.map(([v, hash, long, short]) =>
-    `<a href="${hash}"${cur === v ? ' aria-current="page"' : ''}>${long !== short ? `<span class="lbl-long">${long}</span><span class="lbl-short">${short}</span>` : long}</a>`).join('')}</nav>`;
+    `<a href="${hash}"${v === 'home' ? ' class="nav-home"' : ''}${cur === v ? ' aria-current="page"' : ''}>${long !== short ? `<span class="lbl-long">${long}</span><span class="lbl-short">${short}</span>` : long}</a>`).join('')}</nav>`;
 }
 
 // Parcours des racines dans l'en-tête (comme la chrysalide) : une case par page, celles déjà ouvertes en sapin.
@@ -762,7 +762,7 @@ function dialog(html) {
 }
 
 function openPause() {
-  const text = serialize(cfg, state.q, state.screen, new Date(), parcoursCode());
+  const text = serialize(cfg, state.q, state.screen, new Date(), parcoursCode(), parcoursDetails());
   const pr = progress(cfg, state.q);
   const inC = state.view === 'comprendre';
   const faits = CHAPTERS.length - chapitresRestants().length;
@@ -792,28 +792,35 @@ function openResume() {
     try {
       const r = parse(cfg, text);
       if (r.parcours) parcoursFromCode(r.parcours);
-      const pr = progress(cfg, r.state), has = pr.answered > 0;
-      if (has || !started()) { state.q = r.state; saveAnswers(); }
+      if (r.progression) parcoursRestore(r.progression);
+      const incoming = progress(cfg, r.state);
+      if (incoming.answered > 0 || !started()) { state.q = r.state; saveAnswers(); }
+      const pr = progress(cfg, state.q);
       state.notice = r.warnings.length ? esc(r.warnings.join(' ')) : null;
       d.close();
       // Un fichier avec des réponses ramène au test (à la fleur s'il est complet) ; sinon, là où l'on en était dans les racines.
-      if (qOpen() && pr.answered === pr.total) goHash('#plan');
+      if (qOpen() && pr.done === pr.total) goHash('#plan');
       else if (qOpen()) goScreen(r.screen);
       else { const reste = chapitresRestants(); goHash(reste.length ? `#comprendre/${reste[0]}` : '#comprendre/garder'); }
     } catch (e) { $('#resume-error', d).textContent = e.message; }
   };
   // Une image : on y cherche la clé du diplôme ; un texte : c'est un fichier de reprise.
   const loadFile = async (f) => {
-    if (/\.png$/i.test(f.name) || f.type === 'image/png') {
-      const cle = lireCle(await f.arrayBuffer());
-      if (!cle) { $('#resume-error', d).textContent = 'Cette image ne contient pas de clé de diplôme. Choisis le fichier « diplome-comprendre-bonheur-….png » téléchargé à la fin des racines.'; return; }
-      if (!cleValide(cle) || !diplomeCharge(cle)) { $('#resume-error', d).textContent = 'La clé de ce diplôme ne correspond pas : l’image a peut-être été abîmée ou modifiée. Essaie ton fichier de pause, ou refaites le test final.'; return; }
-      state.notice = 'Diplôme chargé : le test est ouvert.';
-      d.close();
-      goHash('#questionnaire');
-      return;
+    try {
+      if (f.size > 10 * 1024 * 1024) throw new Error('Fichier trop volumineux (maximum 10 Mo).');
+      if (/\.png$/i.test(f.name) || f.type === 'image/png') {
+        const cle = lireCle(await f.arrayBuffer());
+        if (!cle) { $('#resume-error', d).textContent = 'Cette image ne contient pas de clé de diplôme. Choisis le fichier « diplome-comprendre-bonheur-….png » téléchargé à la fin des racines.'; return; }
+        if (!cleValide(cle) || !diplomeCharge(cle)) { $('#resume-error', d).textContent = 'La clé de ce diplôme ne correspond pas : l’image a peut-être été abîmée ou modifiée. Essaie ton fichier de pause, ou refais le test final.'; return; }
+        state.notice = 'Diplôme chargé : le test est ouvert.';
+        d.close();
+        goHash('#questionnaire');
+        return;
+      }
+      load(await f.text());
+    } catch (e) {
+      $('#resume-error', d).textContent = e?.message || 'Ce fichier est illisible. Aucune réponse n’a été importée.';
     }
-    load(await f.text());
   };
   $('#resume-file', d).addEventListener('change', async (e) => { const f = e.target.files[0]; if (f) loadFile(f); });
   $('#resume-paste', d).addEventListener('click', () => load($('#resume-text', d).value));
