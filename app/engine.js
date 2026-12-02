@@ -46,8 +46,12 @@ export function classify(cfg, score) {
 export function summaries(cfg, state) {
   return cfg.domains.map((d, index) => {
     const s = domainScore(state, d);
-    const status = s.skipped ? { key: 'skipped', label: 'ignoré', lvl: 'na' } : classify(cfg, s.score);
-    return { ...d, index, ...s, status };
+    // Une moyenne calculable n'est pas nécessairement exploitable : en dessous
+    // du seuil, aucune couleur ni priorité ne doit être affichée.
+    const eligible = !s.skipped && s.answered >= cfg.thresholds.minAnswers;
+    const score = eligible ? s.score : null;
+    const status = s.skipped ? { key: 'skipped', label: 'ignoré', lvl: 'na' } : classify(cfg, score);
+    return { ...d, index, ...s, rawScore: s.score, eligible, score, status };
   });
 }
 

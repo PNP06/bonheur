@@ -36,6 +36,7 @@
   "domains": [
     {
       "id": "sommeil",
+      "questionIds": ["sommeil-q01","sommeil-q02","sommeil-q03","sommeil-q04","sommeil-q05"],
       "title": "Sommeil et rythmes",
       "focus": "Régularité, récupération et conditions qui protègent le sommeil.",
       "actions": "Heure de réveil stable, lumière matinale, marche courte, limitation des écrans tardifs, réduction de la caféine tardive, routine de coucher simple.",
@@ -77,6 +78,7 @@
     },
     {
       "id": "relations",
+      "questionIds": ["relations-q01","relations-q02","relations-q03","relations-q04","relations-q05"],
       "title": "Relations proches",
       "focus": "Présence de liens fiables, réguliers et émotionnellement sûrs.",
       "actions": "Programmer un contact précis, reprendre un lien fiable, proposer une activité simple, privilégier qualité plutôt que quantité.",
@@ -118,6 +120,7 @@
     },
     {
       "id": "activite",
+      "questionIds": ["activite-q01","activite-q02","activite-q03","activite-q04","activite-q05"],
       "title": "Activité physique et corps",
       "focus": "Mouvement soutenable, énergie corporelle et autonomie physique.",
       "actions": "Marche courte quotidienne, activité choisie plutôt qu’imposée, progression graduelle, association avec lumière ou relation sociale.",
@@ -158,6 +161,7 @@
     },
     {
       "id": "sante",
+      "questionIds": ["sante-q01","sante-q02","sante-q03","sante-q04","sante-q05"],
       "title": "Santé et récupération",
       "focus": "Douleur, fatigue, stress, comportements de compensation et récupération.",
       "actions": "Traiter la cause corporelle ou psychique, réduire les expositions aggravantes, restaurer sommeil et activité douce, demander une aide compétente si le fonctionnement quotidien se détériore.",
@@ -199,6 +203,7 @@
     },
     {
       "id": "autonomie",
+      "questionIds": ["autonomie-q01","autonomie-q02","autonomie-q03","autonomie-q04","autonomie-q05"],
       "title": "Autonomie",
       "focus": "Marge de décision réelle, limites et choix volontaires.",
       "actions": "Identifier une contrainte modifiable, négocier une marge, supprimer une obligation non nécessaire, reconstruire un espace de décision hebdomadaire.",
@@ -237,6 +242,7 @@
     },
     {
       "id": "competence",
+      "questionIds": ["competence-q01","competence-q02","competence-q03","competence-q04","competence-q05"],
       "title": "Compétence et progression",
       "focus": "Progrès visible, maîtrise, feedback et objectifs réalistes.",
       "actions": "Choisir une compétence précise, définir un micro-progrès, demander feedback, travailler en blocs courts, éviter perfectionnisme et objectifs irréalistes.",
@@ -275,6 +281,7 @@
     },
     {
       "id": "sens",
+      "questionIds": ["sens-q01","sens-q02","sens-q03","sens-q04","sens-q05"],
       "title": "Sens, cohérence et contribution",
       "focus": "Cohérence des efforts, valeurs, contribution et direction.",
       "actions": "Clarifier les valeurs, identifier une contribution concrète, supprimer un engagement incohérent, relier une action quotidienne à une finalité réelle.",
@@ -314,6 +321,7 @@
     },
     {
       "id": "finances",
+      "questionIds": ["finances-q01","finances-q02","finances-q03","finances-q04","finances-q05"],
       "title": "Sécurité financière",
       "focus": "Sécurité matérielle, marge de choix et réduction du stress financier.",
       "actions": "Budget simple, priorisation des dettes coûteuses, épargne de sécurité, réduction des dépenses statutaires, recherche d’aide spécialisée si les contraintes dépassent les marges individuelles.",
@@ -355,6 +363,7 @@
     },
     {
       "id": "numerique",
+      "questionIds": ["numerique-q01","numerique-q02","numerique-q03","numerique-q04","numerique-q05"],
       "title": "Environnement numérique et attentionnel",
       "focus": "Attention disponible, comparaison sociale, notifications et usages subis.",
       "actions": "Notifications désactivées, plages sans téléphone, audit des comptes suivis, remplacement par contact direct, réduction des contenus de comparaison.",
@@ -397,6 +406,7 @@
     },
     {
       "id": "travail",
+      "questionIds": ["travail-q01","travail-q02","travail-q03","travail-q04","travail-q05"],
       "title": "Travail, charge et récupération",
       "focus": "Charge soutenable, autonomie, reconnaissance réaliste et récupération.",
       "actions": "Clarifier les priorités, réduire les tâches à faible valeur, négocier autonomie, planifier récupération, documenter la charge réelle, étudier une transition progressive.",
@@ -437,6 +447,7 @@
     },
     {
       "id": "couple",
+      "questionIds": ["couple-q01","couple-q02","couple-q03","couple-q04","couple-q05"],
       "title": "Couple, sexualité et intimité",
       "optional": true,
       "focus": "Sécurité relationnelle, coopération, intimité et équilibre des responsabilités.",
@@ -478,6 +489,7 @@
     },
     {
       "id": "environnement",
+      "questionIds": ["environnement-q01","environnement-q02","environnement-q03","environnement-q04","environnement-q05"],
       "title": "Environnement physique et loisirs",
       "focus": "Friction quotidienne, lumière, espace, loisirs actifs et récupération réelle.",
       "actions": "Simplifier l’environnement, créer une zone de sommeil, rendre la marche facile, programmer un loisir actif, réduire bruit et interruptions.",

@@ -4,7 +4,7 @@ import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CHAPTERS } from '../app/content.js';
-import { chapitreTermine, chapitresRestants, quizFini, comprendreFini, parcoursCode, parcoursFromCode, parcoursReset, chapitreFini, diplomeActuel, diplomeOuvert, diplomeTelecharge, diplomeCharge } from '../app/parcours.js';
+import { chapitreTermine, chapitresRestants, quizFini, comprendreFini, parcoursCode, parcoursFromCode, parcoursReset, chapitreFini, parcoursDetails, parcoursRestore, noteChapitre, chapitreEnCours, noteQuiz, quizEnCours, diplomeActuel, diplomeOuvert, diplomeTelecharge, diplomeCharge } from '../app/parcours.js';
 import { diplomeCle, cleValide, ajouterCle, lireCle, cleTexte } from '../app/diplome.js';
 import { PIECES, fleurEtape, camilleState } from '../app/exemple.js';
 import { exerciceHTML } from '../app/formation.js';
@@ -108,4 +108,49 @@ test('la clé du diplôme se range dans l’image PNG et se relit ; une clé mod
   assert.equal(diplomeCharge({ ...cle, code: 'ZZZZ' }), false);
   assert.equal(diplomeCharge(back), true);
   assert.ok(diplomeOuvert() && comprendreFini() && chapitresRestants().length === 0);
+});
+
+
+test('une deuxième tentative améliore le score du diplôme sans invalider la précédente clé', () => {
+  CHAPTERS.forEach((c) => chapitreTermine(c.id));
+  quizFini(7);
+  const before = diplomeActuel();
+  quizFini(11);
+  const after = diplomeActuel();
+  assert.equal(before.premier, 7);
+  assert.equal(after.premier, 11);
+  assert.equal(after.date, before.date);
+  assert.ok(cleValide(before) && cleValide(after));
+});
+
+test('le transfert v2 restaure les exercices et l’étape ouverte sur un autre navigateur', () => {
+  noteChapitre('definir', { ev: [['a', 0, 1], ['o', 0]], step: 1 });
+  noteQuiz({ ev: [['a', 0, 2]] });
+  const saved = parcoursDetails();
+  const file = serialize(cfg, emptyState(cfg), 0, new Date(), parcoursCode(), saved);
+  parcoursReset();
+  const parsed = parse(cfg, file);
+  parcoursFromCode(parsed.parcours);
+  parcoursRestore(parsed.progression);
+  assert.deepEqual(chapitreEnCours('definir'), { ev: [['a', 0, 1], ['o', 0]], step: 1 });
+  assert.deepEqual(quizEnCours(), { ev: [['a', 0, 2]] });
+});
+
+test('un bloc d’exercices inconnu ne remplace pas un état valide', () => {
+  noteChapitre('definir', { ev: [['a', 0, 1]], step: 1 });
+  const previous = chapitreEnCours('definir');
+  parcoursRestore({ encours: { definir: { ev: [['inject', 900000]], step: -1 } } });
+  assert.deepEqual(chapitreEnCours('definir'), previous);
+});
+
+test('un PNG avec des métadonnées altérées est rejeté, sans erreur JavaScript non contrôlée', () => {
+  const png = Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64'));
+  const b = ajouterCle(png, diplomeCle('2026-12-01', 9));
+  const pos = Buffer.from(b).indexOf('bonheur-diplome-comprendre');
+  assert.ok(pos > 0);
+  b[pos] ^= 1;
+  assert.throws(() => lireCle(b), /CRC/);
+  const wrong = b.slice();
+  new DataView(wrong.buffer).setUint32(8, 0xffffffff);
+  assert.throws(() => lireCle(wrong), /tronqué/);
 });

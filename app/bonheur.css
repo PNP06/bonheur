@@ -106,6 +106,9 @@ main:not(.wide) .site-nav .lbl-long { display: none; }
 main:not(.wide) .site-nav .lbl-short { display: inline; }
 @media (max-width: 1060px) { .site-nav .lbl-long { display: none; } .site-nav .lbl-short { display: inline; } }
 @media (max-width: 560px) { .site-nav { overflow-x: auto; scrollbar-width: none; justify-content: flex-start; } .site-nav a { padding: 8px 7px; } }
+/* Petit téléphone : le logo DD ramène déjà à l'accueil ; sans le lien « Accueil », les quatre autres tiennent sans défiler (« …cueil » coupé). */
+@media (max-width: 420px) { .site-nav .nav-home { display: none; } }
+@media (max-width: 360px) { .site-nav a { padding: 8px 4px; font-size: 12.5px; } .top-row { gap: 6px; } }
 .art-rule-head .pre-num { margin-bottom: 4px; }
 .pre-key ul, .pre-key ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
 .pre-key li::marker { color: var(--anis); }
@@ -208,7 +211,7 @@ dialog.start-dialog { max-width: min(600px, calc(100vw - 24px)); max-height: cal
 .pre-objectif { display: grid; gap: 4px; margin: 0; padding: 12px 16px; border-radius: var(--radius-sm); background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--anis); font-size: 16.5px; line-height: 1.5; font-weight: 600; }
 .pre-contrat { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; color: var(--muted); }
 .pre-contrat b { color: var(--fg); }
-.bh-temps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.bh-temps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 12px; }
 .bh-temps > li { display: grid; gap: 8px; align-content: start; padding: 14px 16px; border-radius: var(--radius-sm); background: var(--card); border: 1px solid var(--line); }
 .bh-temps-k { margin: 0; font: 700 11.5px/1.3 var(--font); letter-spacing: .09em; text-transform: uppercase; color: var(--hot-ink); }
 .bh-temps ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
@@ -225,7 +228,7 @@ dialog.start-dialog { max-width: min(600px, calc(100vw - 24px)); max-height: cal
 .pre-obj ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15.5px; line-height: 1.5; }
 .pre-arrive { display: grid; gap: 6px; padding: 14px 18px; border-radius: var(--radius-sm); background: var(--bg-sunk); }
 .pre-arrive p { margin: 0; font-size: 16.5px; line-height: 1.55; }
-.pre-after { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.pre-after { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; }
 .pre-after > div { display: grid; gap: 6px; align-content: start; padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--card); min-width: 0; }
 .pre-after p { margin: 0; font-size: 15.5px; line-height: 1.55; }
 .pre-after-note { font-size: 13px; color: var(--muted); }
@@ -617,7 +620,7 @@ dialog.start-dialog { max-width: min(600px, calc(100vw - 24px)); max-height: cal
 .pre-verrou .actions { margin: 4px 0 0; }
 .pre-verrou-t { font-size: 16px; line-height: 1.5; }
 .pre-verrou[hidden], #ch-quiz-wrap[hidden], .pre-sortie[hidden] { display: none; }
-.pre-ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); font-size: 15px; }
+.pre-ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px 14px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); font-size: 15px; }
 .pre-ticks li { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
 .pre-ticks li > span[aria-hidden] { font-weight: 700; width: 1.1em; flex: none; }
 .pre-ticks li.ok > span[aria-hidden] { color: var(--ok); }
@@ -643,13 +646,13 @@ dialog.start-dialog { max-width: min(600px, calc(100vw - 24px)); max-height: cal
 .bh-porte-track li.bh-porte-q { flex: 1.6; }
 .bh-porte-n { font-size: 14px; opacity: .85; }
 .bh-porte .hv-ctas { margin-top: 4px; }
-.pre-conv .bh-errors { list-style: none; padding: 0; counter-reset: v; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.pre-conv .bh-errors { list-style: none; padding: 0; counter-reset: v; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
 .pre-conv .bh-errors li::before { content: "✕"; background: var(--orange); color: var(--sapin-deep); }
 
 /* Rapport : « Avant de lire » et étapes en questions (comme le parcours du rapport de Papillon) */
 .bh-step-intro { margin: 14px 0 18px; font-size: 16.5px; line-height: 1.6; color: var(--muted); max-width: 70ch; }
 .bh-avant h2 { margin: 4px 0 8px; }
-.bh-avant-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 16px 0; }
+.bh-avant-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; margin: 16px 0; }
 .bh-avant-cols > div { padding: 16px 18px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
 .bh-avant-cols h3, .bh-rappels h3, .bh-apres h3 { margin: 0 0 8px; font-size: 17px; }
 .bh-avant-cols ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
@@ -663,7 +666,7 @@ dialog.start-dialog { max-width: min(600px, calc(100vw - 24px)); max-height: cal
 .bh-chap a { font-weight: 700; color: var(--fg); margin-right: 4px; }
 .bh-ask1 { padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--anis) 20%, var(--card)); font-style: italic; }
 .bh-ask1 span { font-style: normal; }
-.bh-apres { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.bh-apres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 14px; }
 .bh-apres > div { padding: 16px 18px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
 .bh-apres p { margin: 0; font-size: 15.5px; line-height: 1.55; }
 .bh-relire { margin-top: 16px; padding: 14px 18px; border-radius: 12px; background: var(--bg-sunk); }
