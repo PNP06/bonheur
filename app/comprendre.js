@@ -5,7 +5,7 @@
 // pas, le lien vers le test, puis « précédent / suivant ». Les accompagnements sont dans app/formation.js.
 // Fils d'Ariane latéraux : les pages à gauche, les sous-parties de la page à droite. Classes .pre-* (home.css, bonheur.css).
 
-import { CHAPTERS, ESSENTIEL, SUMMARY_ACTIONS, SUMMARY_ERRORS } from './content.js';
+import { CHAPTERS, BONUS, TOUS_CHAPITRES, ESSENTIEL, SUMMARY_ACTIONS, SUMMARY_ERRORS } from './content.js';
 import { escapeHtml, renderMarkdown, splitTitle, keyIdeaOf } from './markdown.js';
 import { OBJECTIF_GENERAL, TEMPS, exerciceHTML, quizHTML, cxSteps, liensQuestionnaire } from './formation.js';
 import { preuveHTML } from './schemas.js';
@@ -19,7 +19,8 @@ export function readingMinutes(md) {
 }
 
 /** Les pages des racines, dans l'ordre : [clé, adresse, numéro, libellé]. */
-const cPages = () => [['intro', '#comprendre', '', 'Introduction'], ...CHAPTERS.map((c, i) => [c.id, `#comprendre/${c.id}`, String(i + 1).padStart(2, '0'), c.short]), ['garder', '#comprendre/garder', '', 'Pour finir']];
+const cPages = () => [['intro', '#comprendre', '', 'Introduction'], ...CHAPTERS.map((c, i) => [c.id, `#comprendre/${c.id}`, String(i + 1).padStart(2, '0'), c.short]), ['garder', '#comprendre/garder', '', 'Pour finir'],
+  ...BONUS.map((c, i) => [c.id, `#comprendre/${c.id}`, String(CHAPTERS.length + i + 1).padStart(2, '0'), `${c.short} (bonus)`])];
 export const comprendrePageOf = (sub) => (cPages().some(([k]) => k === sub) ? sub : 'intro');
 
 const cFil = (listId, cur) => {
@@ -35,7 +36,7 @@ function pager(cur) {
   const prev = P[i - 1], next = P[i + 1];
   const lab = ([, , n, t]) => `${n ? `${Number(n)} · ` : ''}${escapeHtml(t)}`;
   const prevK = prev ? (prev[0] === 'intro' ? 'Retour à' : 'Chapitre précédent') : '';
-  const nextK = !next ? '' : cur === 'intro' ? 'Commencer la lecture' : next[0] === 'garder' ? 'Pour finir' : 'Chapitre suivant';
+  const nextK = !next ? '' : cur === 'intro' ? 'Commencer la lecture' : next[0] === 'garder' ? 'Pour finir' : BONUS.some((c) => c.id === next[0]) ? 'Pour aller plus loin, en bonus' : 'Chapitre suivant';
   // Comme dans la chrysalide : « Chapitre suivant » n'apparaît qu'une fois le chapitre terminé (la liste reste libre).
   const locked = CHAPTERS.some((c) => c.id === cur) && !chapitreFini(cur);
   return `<nav class="pre-pager" aria-label="Changer de page">
@@ -87,6 +88,7 @@ function introHTML(docs) {
     <p class="pre-objectif"><span class="pre-label">L’objectif</span>${escapeHtml(OBJECTIF_GENERAL)}</p>
     <h2 id="ch-intro-parcours" data-sub="Le parcours">Le parcours, en quatre temps</h2>
     <ol class="bh-temps">${groups.map((g) => `<li><p class="bh-temps-k">${escapeHtml(g.temps)}</p><ul>${g.items.map(([c, i]) => `<li><a href="#comprendre/${c.id}"><span class="num">${String(i + 1).padStart(2, '0')}</span><span>${escapeHtml(c.short)}</span><span class="muted">${mins[i]} min</span></a></li>`).join('')}</ul></li>`).join('')}</ol>
+    ${BONUS.map((c) => `<p class="pre-bonus-intro"><span class="pre-label">En bonus</span><a href="#comprendre/${c.id}">Chapitre ${CHAPTERS.length + BONUS.indexOf(c) + 1} · ${escapeHtml(c.short)}</a> : sachant tout ça, comment prendre une grande décision. Facultatif, à lire quand tu veux.</p>`).join('')}
     <h2 id="ch-intro-chap" data-sub="Comment se passe un chapitre">Comment se passe un chapitre</h2>
     <ol class="cx-how">
       <li><b>Point de départ</b><span>L’idée avec laquelle on arrive souvent, et ce que tu sauras faire à la fin.</span></li>
@@ -137,18 +139,21 @@ function etatHTML() {
 
 function chapterHTML(docs, resolveDoc, domains, id) {
   const i = CHAPTERS.findIndex((c) => c.id === id);
-  const c = CHAPTERS[i];
+  const bonus = i < 0;
+  const c = bonus ? BONUS.find((b) => b.id === id) : CHAPTERS[i];
   const md = docs[c.doc] || '';
   const { title, body } = splitTitle(md);
   const key = keyIdeaOf(md);
   const html = renderMarkdown(body, { prefix: `ch-${c.id}-`, resolveDoc }, { shift: 1, subLevel: 2 });
   const n = CHAPTERS.length;
-  const next = CHAPTERS[i + 1] ? [`#comprendre/${CHAPTERS[i + 1].id}`, `Chapitre ${i + 2} · ${CHAPTERS[i + 1].short}`] : ['#comprendre/garder', 'Pour finir : le test final'];
-  const pc = PIECES[i];
+  const next = bonus ? (diplomeOuvert() ? ['#questionnaire', 'Aller au test'] : ['#comprendre/garder', 'Pour finir : le test final'])
+    : CHAPTERS[i + 1] ? [`#comprendre/${CHAPTERS[i + 1].id}`, `Chapitre ${i + 2} · ${CHAPTERS[i + 1].short}`] : ['#comprendre/garder', 'Pour finir : le test final'];
+  const pc = bonus ? null : PIECES[i];
   return `<section id="ch-${c.id}" class="pre-sec" aria-labelledby="ch-${c.id}-t">
     ${TEMPS[c.id] ? `<p class="pre-temps">${escapeHtml(TEMPS[c.id])}</p>` : ''}
-    <div class="cx-head"><p class="cx-where">Chapitre ${i + 1} sur ${n} · environ 10 minutes pas à pas</p><button type="button" class="pre-keep" data-keep>Enregistrer ma progression</button></div>
+    <div class="cx-head"><p class="cx-where">${bonus ? `Chapitre ${CHAPTERS.length + BONUS.indexOf(c) + 1} · bonus · environ 10 minutes pas à pas` : `Chapitre ${i + 1} sur ${n} · environ 10 minutes pas à pas`}</p><button type="button" class="pre-keep" data-keep>Enregistrer ma progression</button></div>
     <h1 id="ch-${c.id}-t" class="pre-h">${escapeHtml(title || c.short)}</h1>
+    ${bonus ? `<p class="pre-bonus"><b>Chapitre bonus, facultatif.</b> Il ne compte ni pour le test final ni pour le diplôme. Il sert le jour où ton plan demande une décision plus lourde qu’une habitude : changer de poste, déménager, se lancer.</p>` : ''}
     ${exerciceHTML(c.id, {
       key: key ? renderMarkdown(key, { resolveDoc }, { subLevel: 0 }) : '',
       piece: pc && domains.length ? { ...pc, n: i + 1, total: PIECES.length, svg: fleurEtape(i + 1, cfgOf(), { labels: false }) } : null,
@@ -224,6 +229,7 @@ function garderHTML() {
     ${sortieHTML()}
     <div class="home-links">
       <a href="#lire/synthese-detail"><b>Synthèse exécutive</b><span>Vingt enseignements, dix erreurs et dix actions, en deux pages.</span></a>
+      <a href="#comprendre/decider"><b>Bonus · Comment décider</b><span>Sachant tout ça, comment choisir un poste, un logement, un changement de vie.</span></a>
       <a href="#exemple"><b>Le rapport de Camille</b><span>Voir, sur un exemple fictif, à quoi ressemble une fleur et son plan.</span></a>
     </div>
   </section>`;
@@ -249,7 +255,7 @@ export function comprendreHTML(docs, resolveDoc, sub = 'intro', cfg = null) {
   ${pager(cur)}
   <p class="muted small pre-foot">Ce guide relève de l’information scientifique générale et de l’aide à la décision. Il ne remplace pas une évaluation médicale, psychologique ou psychiatrique en cas de trouble mental, douleur chronique, insomnie sévère, idées suicidaires, addiction, traumatisme, violence relationnelle ou isolement majeur.</p>
   </article>
-  <aside class="rail rail-right" aria-label="Dans cette page">${CHAPTERS.some((c) => c.id === cur)
+  <aside class="rail rail-right" aria-label="Dans cette page">${TOUS_CHAPITRES.some((c) => c.id === cur)
     ? `<p class="rail-title">Dans ce chapitre</p><ol class="fil" id="cx-fil" data-static="1">${cxSteps(cur).map((t, k) => `<li class="${k ? '' : 'here'}"><button type="button" data-cx-rail="${k}"><span></span><span>${escapeHtml(t)}</span></button></li>`).join('')}<li><a href="#ch-${cur}-long" data-cx-long><span></span><span>Version longue</span></a></li></ol>`
     : '<p class="rail-title">Dans cette page</p><ol class="fil" id="ch-sub"></ol>'}</aside>
 </div>`;

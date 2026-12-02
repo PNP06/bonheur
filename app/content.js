@@ -13,6 +13,14 @@ export const CHAPTERS = [
   { id: 'variables', doc: 'docs/08-dix-variables.md', short: 'Les 10 variables', group: 'Passer à l’action' },
 ];
 
+/** Chapitres bonus (demande de David, 1er décembre 2026 : « comment décider sachant tout ça »). Même format pas à pas,
+ *  mais facultatifs : ils ne comptent ni pour le test final ni pour le diplôme, et n'ajoutent pas de pièce à la fleur. */
+export const BONUS = [
+  { id: 'decider', doc: 'docs/10-decider.md', short: 'Comment décider', group: 'Pour aller plus loin' },
+];
+/** Tous les chapitres à pas à pas : les huit du parcours, puis les bonus. */
+export const TOUS_CHAPITRES = [...CHAPTERS, ...BONUS];
+
 /** Documents complémentaires, lus un par un sur la page « Lire » (#lire/<id>). */
 export const ANNEXES = [
   { id: 'synthese-detail', doc: 'docs/09-synthese-executive.md', title: 'Synthèse exécutive', kicker: 'Comprendre vite', description: 'Synthèse en deux pages, 20 enseignements, 10 erreurs et 10 actions rentables.' },

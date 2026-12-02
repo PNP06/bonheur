@@ -836,3 +836,7 @@ dialog.start-dialog { max-width: min(600px, calc(100vw - 24px)); max-height: cal
 .bh-niv .niv { display: grid; place-items: center; width: 2.2em; height: 2.2em; border-radius: 50%; background: var(--accent-soft); color: var(--brand); font: 700 1.05rem var(--title); }
 .bh-niv p { margin: 0; line-height: 1.5; }
 .bh-niv strong { color: var(--fg); }
+/* Chapitre bonus (chapitre 9 · Comment décider) */
+.pre-bonus { margin: 0 0 18px; padding: 12px 16px; border-radius: 12px; background: var(--accent-soft); }
+.pre-bonus-intro { margin: 10px 0 0; padding: 12px 16px; border-radius: 12px; border: 1px dashed var(--line-strong); }
+.pre-bonus-intro .pre-label { display: block; margin-bottom: 2px; }

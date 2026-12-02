@@ -15,7 +15,7 @@ import { parcoursLoad, chapitreFini, chapitreTermine, chapitreEnCours, noteChapi
 import { dessinerDiplome, dipPolicesPretes, diplomePNG, diplomeNomFichier, lireCle, cleValide } from './diplome.js';
 import { QUIZ } from './formation.js';
 import { artHTML, artBind } from './art.js';
-import { CHAPTERS, ANNEXES } from './content.js';
+import { CHAPTERS, BONUS, TOUS_CHAPITRES, ANNEXES } from './content.js';
 import { escapeHtml, renderMarkdown, splitTitle } from './markdown.js';
 import { textSummary } from './engine.js';
 
@@ -103,7 +103,7 @@ const PAGES = [
 ];
 const navOf = (view) => (view === 'lire' ? 'methode' : view);
 
-const chapterOfDoc = new Map(CHAPTERS.map((c) => [c.doc, c.id]));
+const chapterOfDoc = new Map(TOUS_CHAPITRES.map((c) => [c.doc, c.id]));
 const annexOfDoc = new Map(ANNEXES.map((a) => [a.doc, a.id]));
 /** Adresse du site pour un document du dépôt (liens entre documents Markdown). */
 function resolveDoc(path) {
@@ -124,7 +124,7 @@ function legacy(hash) {
   if (page === 'sources') return '#lire/references';
   if (page === 'art-heureux') return `#art/${[id || 'adulte', ...rest].join('/')}`;
   if (page === 'lire') {
-    if (CHAPTERS.some((c) => c.id === id)) return `#comprendre/${id}`;
+    if (TOUS_CHAPITRES.some((c) => c.id === id)) return `#comprendre/${id}`;
     if (id === 'synthese-detail' || ANNEXES.some((a) => a.id === id)) return `#lire/${id}`;
     return '#comprendre';
   }
@@ -177,11 +177,11 @@ function siteNav() {
 
 // Parcours des racines dans l'en-tête (comme la chrysalide) : une case par page, celles déjà ouvertes en sapin.
 function journeyHTML() {
-  const pages = ['intro', ...CHAPTERS.map((c) => c.id), 'garder'];
+  const pages = ['intro', ...CHAPTERS.map((c) => c.id), 'garder', ...BONUS.map((c) => c.id)];
   const cur = comprendrePageOf(state.sub[0]);
-  const ci = CHAPTERS.findIndex((c) => c.id === cur);
-  const left = ci >= 0 ? `Chapitre ${ci + 1} sur ${CHAPTERS.length} · <span id="cx-jt">${esc(cxSteps(cur)[0])}</span>` : cur === 'intro' ? `Introduction · ${CHAPTERS.length} chapitres` : 'Pour finir · dix actions et le test final';
-  const right = ci >= 0 ? (ci < CHAPTERS.length - 1 ? `${CHAPTERS.length - 1 - ci} chapitre${CHAPTERS.length - 1 - ci > 1 ? 's' : ''} après celui-ci` : 'Dernier chapitre') : cur === 'intro' ? `${CHAPTERS.length} chapitres à parcourir` : '';
+  const ci = CHAPTERS.findIndex((c) => c.id === cur), bonus = BONUS.some((c) => c.id === cur);
+  const left = bonus ? `Chapitre bonus · <span id="cx-jt">${esc(cxSteps(cur)[0])}</span>` : ci >= 0 ? `Chapitre ${ci + 1} sur ${CHAPTERS.length} · <span id="cx-jt">${esc(cxSteps(cur)[0])}</span>` : cur === 'intro' ? `Introduction · ${CHAPTERS.length} chapitres` : 'Pour finir · dix actions et le test final';
+  const right = bonus ? 'Facultatif, hors diplôme' : ci >= 0 ? (ci < CHAPTERS.length - 1 ? `${CHAPTERS.length - 1 - ci} chapitre${CHAPTERS.length - 1 - ci > 1 ? 's' : ''} après celui-ci` : 'Dernier chapitre') : cur === 'intro' ? `${CHAPTERS.length} chapitres à parcourir` : '';
   return `<div class="journey"><p><span>${left}</span><span>${right}</span></p><ol aria-hidden="true">${pages.map((k) => `<li data-j="${k}" class="${k === cur ? 'cur' : ''}${chapitreFini(k) || (k === 'garder' && comprendreFini()) ? ' seen' : ''}"></li>`).join('')}</ol></div>`;
 }
 
@@ -449,7 +449,7 @@ function render() {
   resetComprendreSpy();
   const views = { home: homeView, comprendre: comprendreView, questionnaire: questionnaireView, methode: methodeView, art: artView, lire: lireView, screen: screenView, end: endView, exemple: exempleView };
   app.innerHTML = (views[state.view] || homeView)();
-  document.title = { home: 'Bonheur · La méthode Fleur', comprendre: `${{ intro: 'Les racines', garder: 'Pour finir' }[comprendrePageOf(state.sub[0])] || CHAPTERS.find((c) => c.id === state.sub[0])?.short || 'Les racines'} · Bonheur`, questionnaire: 'Le test · Bonheur', methode: 'Méthode et sources · Bonheur', art: 'L’Art d’être heureux · Bonheur', lire: `${ANNEXES.find((a) => a.id === state.sub[0])?.title || 'Lire'} · Bonheur`, screen: `${cfg.domains[state.screen].title} · Le test`, end: 'Ta fleur · Bonheur', exemple: 'Le rapport de Camille · Bonheur' }[state.view];
+  document.title = { home: 'Bonheur · La méthode Fleur', comprendre: `${{ intro: 'Les racines', garder: 'Pour finir' }[comprendrePageOf(state.sub[0])] || TOUS_CHAPITRES.find((c) => c.id === state.sub[0])?.short || 'Les racines'} · Bonheur`, questionnaire: 'Le test · Bonheur', methode: 'Méthode et sources · Bonheur', art: 'L’Art d’être heureux · Bonheur', lire: `${ANNEXES.find((a) => a.id === state.sub[0])?.title || 'Lire'} · Bonheur`, screen: `${cfg.domains[state.screen].title} · Le test`, end: 'Ta fleur · Bonheur', exemple: 'Le rapport de Camille · Bonheur' }[state.view];
   bind();
   // Menu défilant sur téléphone : la page en cours reste visible.
   const nav = document.querySelector('.site-nav'), curLink = nav?.querySelector('[aria-current]');

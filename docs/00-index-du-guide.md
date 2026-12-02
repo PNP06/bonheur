@@ -29,6 +29,7 @@ Produire un document de niveau expert, rigoureux, critique et orienté action su
 8. [`07-plan-action.md`](07-plan-action.md) — actions par niveau d'effort et d'effet.
 9. [`08-dix-variables.md`](08-dix-variables.md) — dix variables à optimiser sur plusieurs décennies.
 10. [`09-synthese-executive.md`](09-synthese-executive.md) — synthèse opérationnelle.
+10 bis. [`10-decider.md`](10-decider.md) — bonus : comment prendre une grande décision, sachant tout ça (prévision, choix « assez bon », oser changer).
 11. [`questionnaire-operationnel.md`](questionnaire-operationnel.md) — auto-évaluation et orientation vers actions.
 12. [`tableau-de-bord-risques-bonheur.md`](tableau-de-bord-risques-bonheur.md) — suivi hebdomadaire.
 13. [`matrice-actions.md`](matrice-actions.md) — matrice effet/effort/preuve/délai/risques.

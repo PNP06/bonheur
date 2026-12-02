@@ -83,6 +83,13 @@ export const ACCOMP = {
     question: 'Si tu ne devais améliorer qu’une variable ce mois-ci, laquelle casserait le plus de boucles négatives chez toi ?',
     domaines: ['relations', 'sommeil', 'autonomie'],
   },
+  decider: {
+    objectifs: ['Corriger deux erreurs de prévision : imaginer une semaine ordinaire, interroger quelqu’un qui vit l’option.', 'Choisir une option assez bonne à partir de critères écrits, au lieu de chercher la meilleure.', 'Rendre un changement réversible, puis s’engager et faire le point.'],
+    arrive: '« Je sais ce qui me rendra heureux ; il faut juste trouver la meilleure option. » Ce chapitre bonus montre pourquoi on prévoit mal son bonheur futur, et comment décider quand même, avec ce que les racines t’ont appris.',
+    rassure: 'Ce chapitre ne dit pas <b>quoi</b> décider. Il donne une méthode pour que la décision serve ce qui compte au quotidien. Les décisions médicales, juridiques ou financières lourdes demandent aussi l’avis d’un professionnel.',
+    question: 'Quelle décision repousses-tu en ce moment ? Quel serait ton premier critère, venu des racines ?',
+    domaines: ['autonomie', 'travail'],
+  },
 };
 
 // Exercices de fin de chapitre. Chaque situation : [texte, [réponses], index de la réponse la plus juste, explication].
@@ -168,6 +175,16 @@ export const EXERCICES = {
       ['Vincent a un bon salaire et des amis, mais se sent vide et sans direction.', ['L’activité physique.', 'Le sens et la contribution.', 'L’environnement attentionnel.'], 1, 'Vide subjectif : le sens organise les efforts et les rend supportables. À surveiller : sans récupération, le sens peut aussi servir à justifier le surmenage.'],
     ],
     fin: 'Les dix variables <b>forment un système</b>. Le meilleur choix est celui qui en améliore plusieurs à la fois ou <b>casse une boucle négative</b>. C’est ce que ton plan, à la fin du test, aide à faire.',
+  },
+  decider: {
+    titre: 'Décider sans se tromper de cible',
+    intro: 'Trois notions pour prendre une grande décision avec ce que les racines t’ont appris. Chacune est expliquée, puis appliquée à une personne.',
+    sits: [
+      ['Hugo hésite entre deux postes. Le poste B paie 400 € de plus par mois, mais impose 1 h 30 de trajet par jour au lieu de 20 minutes. Que lui conseille ce chapitre ?', ['Prendre le B : l’argent compte, il s’habituera au trajet.', 'Écrire une semaine ordinaire dans chaque poste.', 'Suivre son premier élan, qui est souvent le bon.'], 1, 'Le salaire attire l’attention ; le trajet revient chaque jour, et l’on s’y habitue mal (Stutzer et Frey, 2008). Une semaine ordinaire écrite heure par heure remet le trajet, les soirées et le sport dans la balance. Ensuite, demander à quelqu’un qui occupe un poste semblable.'],
+      ['Léa a visité quinze appartements en trois semaines. Elle en garde trois en tête et, dès qu’elle penche pour l’un, elle pense à ce qu’avait l’autre. Que faire ?', ['En visiter d’autres, jusqu’à trouver le parfait.', 'Laisser une amie choisir à sa place.', 'Fixer ses critères, prendre le premier qui va.'], 2, 'Comparer encore nourrit le regret : chaque option écartée laisse un « et si ? ». Des critères écrits (trajet, calme, budget) transforment une comparaison sans fin en une simple vérification. Le premier appartement qui les remplit est le bon.'],
+      ['Sami hésite depuis deux ans à quitter un travail qui l’use et lui gâche le sommeil. Il a peur de perdre son ancienneté. Que lui propose ce chapitre ?', ['Rendre le changement réversible, puis s’engager.', 'Rester : dans le doute, mieux vaut ne rien changer.', 'Démissionner demain, sans rien préparer.'], 0, 'La peur de perdre pousse à rester, et à long terme on regrette surtout ce qu’on n’a pas osé. Un congé ou une période d’essai rend le changement réversible et diminue le risque. Une fois décidé, il s’engage trois mois sans revenir sur la question, puis fait le point sur son sommeil, son énergie et ses finances.'],
+    ],
+    fin: 'Une méthode en quatre temps pour une grande décision : <b>1. écrire trois à cinq critères</b> venus des racines (sommeil, liens, autonomie, trajet, sécurité) ; <b>2. imaginer une semaine ordinaire</b> de chaque option ; <b>3. interroger quelqu’un qui la vit</b> ; <b>4. retenir la première option assez bonne</b>, la rendre réversible si possible, puis s’engager et faire le point dans trois mois, comme une action du chapitre 7.',
   },
 };
 
