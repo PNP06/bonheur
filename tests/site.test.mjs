@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { Script } from 'node:vm';
+import worker from '../worker.js';
 import { CHAPTERS, ANNEXES, ESSENTIEL } from '../app/content.js';
 import { renderMarkdown, keyIdeaOf, splitTitle } from '../app/markdown.js';
 
@@ -17,6 +18,10 @@ test('questionnaire : 12 domaines de 5 questions, identifiants uniques, un seul 
   assert.equal(new Set(cfg.domains.map((d) => d.id)).size, 12);
   assert.deepEqual(cfg.domains.filter((d) => d.optional).map((d) => d.id), ['couple']);
   assert.deepEqual(cfg.scale.map((s) => s.code), [0, 1, 2, 3, 4]);
+  const ids = cfg.domains.flatMap((d) => d.questionIds);
+  assert.equal(ids.length, 60, 'un ID par question');
+  assert.equal(new Set(ids).size, 60, 'IDs uniques et stables');
+  assert.ok(cfg.domains.every((d) => d.questionIds.length === d.questions.length));
 });
 
 test('chaque chapitre et document complémentaire existe, avec un titre et un « À retenir »', () => {
@@ -49,4 +54,15 @@ test('scripts/bundle.py produit une page dont le script se compile', () => {
   for (const id of ['bonheur-config', 'bonheur-docs', 'bonheur-art']) assert.match(page, new RegExp(`id="${id}"`));
   assert.ok(existsSync(new URL('site/art/adult/rule-01.webp', root)));
   assert.ok(existsSync(new URL('site/downloads/artheureux-adulte.pdf', root)));
+});
+
+
+test('le Worker ne transforme pas les assets manquants en page d’accueil', async () => {
+  const request = new Request('https://bonheur.ddlab.fr/downloads/absent.pdf');
+  const response = await worker.fetch(request, {
+    ASSETS: { fetch: async () => new Response('Introuvable', { status: 404 }) },
+  });
+  assert.equal(response.status, 404);
+  const post = await worker.fetch(new Request('https://bonheur.ddlab.fr/', { method: 'POST' }), { ASSETS: {} });
+  assert.equal(post.status, 405);
 });
