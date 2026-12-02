@@ -132,7 +132,7 @@ export const LECONS = {
    "recu": "« Il suffit de noter son humeur. »",
    "key": [
     "Le bonheur a plusieurs dimensions, qui ne bougent pas ensemble.",
-    "Le guide en retient cinq : les <b>émotions</b>, le <b>jugement</b> sur sa vie, le <b>fonctionnement</b> (agir avec autonomie, compétence et lien), le <b>sens</b>, et la présence ou non d’une <b>souffrance</b>. La théorie de l’autodétermination ajoute trois besoins de base, présents dans de nombreux pays : autonomie, compétence, relation."
+    "Le guide en retient cinq, chacune répondant à une question différente : les <b>émotions</b> (comment je me sens, jour après jour ?), le <b>jugement</b> (suis-je satisfait de ma vie ?), le <b>fonctionnement</b> (est-ce que j’avance, je choisis, je suis relié aux autres ?), le <b>sens</b> (ce que je fais compte-t-il ?) et la <b>souffrance</b> (y a-t-il quelque chose qui fait mal, comme une anxiété ou une douleur ?). On peut être haut sur l’une et bas sur une autre : c’est pour cela qu’on les regarde séparément."
    ],
    "exemple": "Comme un tableau de bord : la vitesse ne dit rien du niveau d’huile. Une bonne humeur peut cacher un sommeil qui se dégrade ; une humeur moyenne peut accompagner une vie qui avance. D’où une dizaine d’indicateurs suivis en parallèle : humeur, satisfaction, relations, sommeil, activité, autonomie, progrès, sens, stress matériel.",
    "plus": [
@@ -140,17 +140,25 @@ export const LECONS = {
     "PERMA (Seligman) : émotions positives, engagement, relations, sens, accomplissement. Ryff : six dimensions, dont l’acceptation de soi. VanderWeele : le « flourishing », qui inclut santé et stabilité matérielle. Ce sont des grilles utiles, pas des lois."
    ],
    "retry": [
-    "Un ami te dit : « Mon humeur est bonne, donc tout va bien. » Pourtant, il dort mal depuis des semaines. Que lui répondre ?",
+    "Une amie te dit : « Je suis satisfaite de ma vie, donc tout va bien. » Pourtant, elle fait des crises d’angoisse depuis des semaines. Que lui répondre ?",
     [
-     "Il a raison : une bonne humeur résume tout le reste.",
-     "Le sommeil n’a aucun lien démontré avec le bien-être.",
-     "L’humeur ne dit pas tout : le sommeil compte aussi."
+     "Elle a raison : la satisfaction résume tout le reste.",
+     "L’angoisse n’a aucun lien avec le bien-être.",
+     "La satisfaction ne dit pas tout : la souffrance se regarde à part."
     ],
     2
    ],
    "vecu": "Quand quelqu’un te demande « ça va ? », tu réponds souvent « oui » sans réfléchir. Mais si on te demandait « tu dors bien ? », « tu vois tes amis ? », « ton travail a du sens ? », les réponses ne seraient peut-être pas toutes au même niveau. Tu sens la différence entre une note globale et un vrai bilan.",
    "fig": "tableau",
    "detail": [
+    [
+     "Pourquoi ces cinq-là",
+     "Ce ne sont pas cinq idées choisies au hasard : chacune vient d’une grande tradition de recherche, qui la mesure avec ses propres questionnaires. Les <b>émotions</b> et le <b>jugement</b> forment le « bien-être subjectif » d’Ed Diener ; ils ne se confondent pas, puisqu’on peut passer une bonne soirée en jugeant sa vie ratée (notion 1). Le <b>fonctionnement</b> vient de Carol Ryff, d’Edward Deci et de Richard Ryan : bien vivre, c’est aussi agir avec autonomie, compétence et lien. Le <b>sens</b> se mesure à part (Michael Steger), car il peut rester haut pendant une période dure. La <b>souffrance</b> est le second curseur de Keyes (notion 2) : son absence ne suffit pas, sa présence change tout. Ce qui les réunit : chacune répond à une question distincte, se mesure, et prédit des choses que les autres ne prédisent pas (la santé, la façon de traverser une crise, le risque de rechute)."
+    ],
+    [
+     "Pourquoi pas plus, ni moins",
+     "Les autres modèles (PERMA de Seligman, les six dimensions de Ryff, le « flourishing » de VanderWeele) se rangent presque entièrement dans ces cinq cases. Avec moins de cinq, on perdrait quelque chose d’important : sans le sens, on oublie les vies dures mais habitées ; sans la souffrance, on oublie qu’on peut être satisfait de sa vie et anxieux à la fois."
+    ],
     [
      "Pourquoi plusieurs indicateurs",
      "Les dimensions du bien-être ne bougent pas ensemble et ne réagissent pas aux mêmes leviers. Le sommeil peut se dégrader des semaines avant l’humeur. Le sens peut rester haut pendant une période difficile. Une seule note mélange tout et cache ce qui décroche, comme une moyenne de classe qui cache l’élève en difficulté."
@@ -162,16 +170,22 @@ export const LECONS = {
    ],
    "etudes": [
     [
+     "Diener et ses collègues",
+     "1999",
+     "Trente ans de recherche : émotions agréables, émotions désagréables et satisfaction de vie sont liées, mais distinctes. Elles ne réagissent pas aux mêmes événements.",
+     "B"
+    ],
+    [
      "Ryff",
      "1989",
      "Propose six dimensions du bien-être psychologique : acceptation de soi, relations positives, autonomie, maîtrise de son environnement, but dans la vie, développement personnel.",
      "B"
     ],
     [
-     "Seligman",
-     "2011",
-     "Le modèle PERMA : émotions positives, engagement, relations, sens, accomplissement. Une grille de lecture utile, plus qu’une loi démontrée.",
-     "C"
+     "Steger et ses collègues",
+     "2006",
+     "Le sens de la vie se mesure par un questionnaire court et fiable, et se distingue des émotions du moment.",
+     "B"
     ],
     [
      "Martela et ses collègues",
@@ -180,7 +194,7 @@ export const LECONS = {
      "B"
     ]
    ],
-   "essai": "Note de 0 à 10 : humeur, sommeil, relations, activité, sens. Regarde l’écart entre le plus haut et le plus bas. Plus il est grand, plus une note unique t’aurait trompé."
+   "essai": "Note de 0 à 10 les cinq curseurs pour ta semaine : tes émotions (plutôt agréables ?), ton jugement sur ta vie, ton fonctionnement (tu avances, tu choisis, tu es entouré ?), le sens, et l’absence de souffrance (10 = rien ne fait mal). Regarde l’écart entre le plus haut et le plus bas. Plus il est grand, plus une note unique t’aurait trompé."
   }
  ],
  "neuroscience": [
@@ -496,8 +510,8 @@ export const LECONS = {
      "Pendant le sommeil, le cerveau « trie » les émotions de la journée. Privé de sommeil, il réagit plus fort aux contrariétés et se calme moins bien : une étude d’imagerie a mesuré une réaction de l’amygdale, une zone qui détecte les menaces, environ 60 % plus forte après une nuit blanche. D’où l’irritabilité, l’anxiété et le pessimisme du lendemain."
     ],
     [
-     "Comment lire une « taille d’effet »",
-     "Les chercheurs comparent les groupes avec une mesure standard, la taille d’effet. Par convention, 0,2 est un petit effet (perceptible en moyenne, pas toujours dans une vie), 0,5 un effet moyen (visible), 0,8 un grand effet. L’amélioration du sommeil atteint 0,63 sur les symptômes dépressifs : c’est beaucoup pour un levier aussi accessible."
+     "Comment lire le graphique",
+     "Les chercheurs comparent les personnes qui ont amélioré leur sommeil à celles qui n’ont rien changé. Le graphique traduit le résultat en une question simple : sur 100 personnes qui ont mieux dormi, combien vont mieux que la moyenne de celles qui n’ont rien changé ? Sans aucun effet, la réponse serait 50 : une chance sur deux, comme à pile ou face. Pour les symptômes dépressifs, c’est 74 sur 100. Autrement dit : oui, ça s’améliore, et nettement, pour un levier aussi accessible."
     ]
    ],
    "etudes": [
@@ -765,10 +779,10 @@ export const LECONS = {
    "titre": "Que garder des stoïciens ?",
    "recu": "« Il suffit de ne pas se laisser atteindre. »",
    "key": [
-    "Distinguer ce qui dépend de nous est utile. Étouffer ses émotions ne l’est pas.",
-    "Sénèque et Marc Aurèle séparent ce qui dépend de nous (nos jugements, nos actions) de ce qui n’en dépend pas. Les thérapies cognitives confirment que l’interprétation change l’émotion. Mais une maîtrise rigide peut tourner à l’évitement ou à la <b>suppression des émotions</b>, qui ont pourtant une fonction. Et certaines situations demandent de changer l’environnement, pas seulement son regard : violence, dette, insomnie, isolement."
+    "Trois réflexes à garder, une caricature à laisser.",
+    "<b>À garder.</b> 1. Séparer le <b>fait</b> de ce que tu en penses : c’est souvent l’interprétation qui fait le plus mal. 2. Trier ce qui <b>dépend de toi</b> (tes jugements, tes actions) de ce qui n’en dépend pas, et mettre ton énergie dans la première colonne. 3. <b>Accepter</b> ce qui reste hors de portée, au lieu de le ressasser. <b>À laisser.</b> L’idée de ne rien ressentir : étouffer une émotion ne la fait pas disparaître, et certaines situations (violence, dette, isolement) demandent de changer les choses, pas seulement son regard."
    ],
-   "exemple": "La méthode en cinq temps : 1. le fait (« mon chef a annulé la réunion ») ; 2. l’interprétation (« il ne me respecte pas ») ; 3. ce que je contrôle, influence ou subis ; 4. agir sur le levier réel (proposer une nouvelle date) ; 5. accepter l’incertitude qui reste.",
+   "exemple": "Les trois réflexes, appliqués à une réunion annulée par ton chef. 1. Le fait : « la réunion est annulée » ; l’interprétation : « il ne me respecte pas ». Une autre lecture est possible : « il est débordé ». 2. Ce qui dépend de toi : proposer une nouvelle date, préparer ton dossier. Ce qui n’en dépend pas : son agenda. 3. Accepter l’incertitude qui reste : tu ne sauras peut-être jamais pourquoi. Et si l’agacement est là, il a le droit d’être là : il passera d’autant mieux que tu ne le combats pas.",
    "plus": [
     "Le bouddhisme, voisin",
     "Attention, impermanence, compassion : la recherche sur la pleine conscience montre moins de rumination chez certaines personnes. La méditation n’est cependant pas bénéfique pour tous, dans toutes les conditions."
@@ -786,11 +800,19 @@ export const LECONS = {
    "fig": "stoiciens",
    "detail": [
     [
-     "Ce qui est utile chez les stoïciens",
-     "Épictète, Sénèque et Marc Aurèle proposent de séparer le <b>fait</b> du <b>jugement</b> qu’on porte sur lui, et de concentrer son effort sur ce qui dépend de soi. Les thérapies cognitives du XXe siècle (Aaron Beck, Albert Ellis) ont repris cette idée : changer l’interprétation change l’émotion. Leur efficacité est bien établie dans l’anxiété et la dépression."
+     "Réflexe 1 : le fait et l’interprétation",
+     "Épictète l’écrit vers l’an 125 : ce ne sont pas les choses qui nous troublent, mais les jugements que nous portons sur elles. Les thérapies cognitives du XXe siècle (Aaron Beck, Albert Ellis) ont repris cette idée : changer l’interprétation change l’émotion. Leur efficacité est bien établie dans l’anxiété et la dépression. Le geste : décrire ce qu’une caméra aurait filmé, puis chercher une deuxième lecture."
     ],
     [
-     "Ce qui est risqué",
+     "Réflexe 2 : ce qui dépend de toi",
+     "Le Manuel d’Épictète commence par ce tri. Il protège de deux pièges : s’épuiser sur ce qu’on ne peut pas changer, et négliger ce qu’on peut changer. Exemple d’un entretien d’embauche : ce qui dépend de toi, c’est préparer, dormir, arriver à l’heure ; ce qui n’en dépend pas, ce sont les autres candidats et l’humeur du recruteur. Le chapitre 4 en tire les trois cercles : contrôle, influence, subi."
+    ],
+    [
+     "Réflexe 3 : accepter, sans se résigner",
+     "Accepter, c’est cesser de lutter contre ce qui est déjà là (la pluie, le passé, une émotion) pour garder ses forces pour ce qui peut changer. Ce n’est pas se résigner : on accepte la tristesse d’une rupture, on n’accepte pas d’être maltraité. Les thérapies d’acceptation et d’engagement reposent sur cette nuance."
+    ],
+    [
+     "Ce qu’il faut laisser",
      "La caricature stoïcienne (« ne rien ressentir ») est l’inverse de ce qui aide. Réprimer une émotion la laisse active dans le corps et abîme les relations, parce que les autres sentent qu’on se ferme. Les émotions ont une fonction : la tristesse signale une perte, la colère une injustice. On peut les accueillir, puis choisir quoi faire."
     ]
    ],
@@ -808,9 +830,9 @@ export const LECONS = {
      "A"
     ],
     [
-     "Goyal et ses collègues",
-     "2014",
-     "47 essais : la méditation de pleine conscience réduit modérément l’anxiété, la dépression et la douleur. Pas pour tout le monde, ni dans toutes les conditions.",
+     "A-Tjak et ses collègues",
+     "2015",
+     "39 essais randomisés : la thérapie d’acceptation et d’engagement réduit l’anxiété, la dépression et d’autres difficultés, avec des effets comparables aux traitements établis.",
      "A-B"
     ]
    ],
@@ -879,10 +901,10 @@ export const LECONS = {
    "titre": "Pourquoi un petit souci permanent peut-il peser lourd ?",
    "recu": "« Tant que rien de grave n’arrive, ça va. »",
    "key": [
-    "Risque = exposition × vulnérabilité × durée.",
-    "Le chapitre propose de piloter son bien-être comme on gère des risques. Une exposition <b>faible mais chronique</b> (une dette, un conflit qui revient, de la comparaison chaque soir) peut peser plus qu’un choc intense mais bref, parce qu’elle entretient une vigilance permanente. Dans l’autre sens, une protection ne compte que si elle est disponible et fiable."
+    "Risque = intensité × durée × vulnérabilité.",
+    "Le chapitre propose de piloter son bien-être comme on gère des risques, avec trois questions : <b>à quel point</b> ça pèse (l’intensité), <b>combien de temps</b> ça dure (la durée), et <b>à quel point tu es fragilisé</b> en ce moment (la vulnérabilité : fatigue, isolement, aucune marge). Un souci faible mais permanent (une dette, un conflit qui revient, de la comparaison chaque soir) peut donc peser plus qu’un choc fort mais bref : sa petite intensité est multipliée par une très longue durée."
    ],
-   "exemple": "Une dispute violente mais unique, réglée le lendemain, laisse peu de traces. Une tension sourde avec un collègue, tous les jours pendant un an, use le sommeil, l’humeur et l’envie de sortir.",
+   "exemple": "C’est comme le bruit pour l’oreille : un coup de tonnerre ne rend pas sourd, mais un bruit moyen huit heures par jour, pendant des années, abîme l’audition. De même, une dispute violente mais unique, réglée le lendemain, laisse peu de traces. Une tension sourde avec un collègue, tous les jours pendant un an, use le sommeil, l’humeur et l’envie de sortir.",
    "plus": [
     "Le tableau de bord",
     "Le guide sépare les expositions (solitude, dette, conflit, manque de sommeil), les protections (relations, santé, routines, sens), les signaux précoces (irritabilité, retrait, réveils nocturnes) et les indicateurs retardés (satisfaction de vie, santé)."
@@ -904,8 +926,16 @@ export const LECONS = {
      "Face à un stress, le corps se mobilise (cœur, hormones, vigilance), puis récupère. Un choc bref laisse le temps de récupérer. Un stress faible mais permanent, non : le corps reste en alerte basse, jour après jour. Bruce McEwen a appelé ce coût cumulé la <b>charge allostatique</b>. Elle se voit dans le sommeil, l’immunité, la tension, l’humeur."
     ],
     [
-     "Penser en gestionnaire de risques",
-     "Le chapitre propose une formule simple : <b>risque = exposition × vulnérabilité × durée</b>. On peut agir sur chacun des trois : réduire l’exposition (couper une source), réduire la vulnérabilité (mieux dormir, être soutenu), ou réduire la durée (traiter le problème plutôt que le supporter)."
+     "Les trois facteurs, un par un",
+     "<b>L’intensité</b> : la force du souci à un moment donné (une dispute violente est intense ; une remarque sèche l’est peu). <b>La durée</b> : depuis combien de temps il est là, et combien de temps il occupe chaque jour, y compris quand tu y repenses. <b>La vulnérabilité</b> : ce qui te rend plus ou moins solide face à lui (un sommeil correct, quelqu’un à qui en parler, une marge d’argent ou de temps). Le même souci pèse beaucoup plus sur quelqu’un d’épuisé et seul. Comme c’est une multiplication, réduire un seul des trois fait baisser tout le risque."
+    ],
+    [
+     "Pourquoi on le sous-estime",
+     "Deux pièges. D’abord, on s’habitue : au bout de quelques semaines, on ne « remarque » plus le souci, mais le corps, lui, continue de payer. Ensuite, la mémoire néglige la durée : Barbara Fredrickson et Daniel Kahneman ont montré que, pour juger un épisode passé, on retient surtout son moment le plus fort et sa fin, presque pas sa longueur. On se souvient donc de la grosse dispute, et on oublie l’année de petites tensions."
+    ],
+    [
+     "Ce que ça change en pratique",
+     "Traiter en priorité les petits soucis <b>chroniques</b>, même s’ils paraissent moins graves qu’un problème spectaculaire. Un levier par facteur : baisser l’intensité (poser une limite, couper une source), raccourcir la durée (régler le problème au lieu de le supporter : un appel, un rendez-vous, un échéancier), réduire la vulnérabilité (dormir, en parler, se garder une marge). Souvent, le geste qui raccourcit la durée est le plus simple et le plus rentable."
     ]
    ],
    "etudes": [
@@ -919,6 +949,12 @@ export const LECONS = {
      "Cohen et ses collègues",
      "1998",
      "Exposées volontairement à un virus du rhume, les personnes qui vivaient un stress durable (plus d’un mois) tombaient plus souvent malades ; un stress bref n’avait pas cet effet.",
+     "B"
+    ],
+    [
+     "Fredrickson et Kahneman",
+     "1993",
+     "Pour juger après coup des films désagréables, les participants retenaient surtout le moment le plus pénible et la fin ; la durée comptait à peine. C’est la « négligence de la durée ».",
      "B"
     ],
     [
@@ -936,28 +972,32 @@ export const LECONS = {
    "recu": "« Il faut tout régler d’un coup. »",
    "key": [
     "Les domaines forment des boucles. En casser une vaut mieux que tout changer.",
-    "Boucle négative fréquente : stress au travail, puis sommeil réduit, irritabilité, moins de sport, retrait, moins de soutien, et plus de stress. Elle se casse au <b>maillon le plus facile</b>. La boucle inverse existe : réveil stable, plus d’énergie, une marche, un meilleur sommeil, une meilleure humeur, des relations plus faciles, moins de stress."
+    "Chaque domaine en entraîne d’autres, qui reviennent sur le premier : c’est une boucle. Elle peut partir du travail, de la solitude, de l’argent ou d’une tâche repoussée. Elle se casse au <b>maillon le plus facile</b>, pas forcément au plus grave. Et la même boucle peut ensuite tourner dans le bon sens."
    ],
-   "exemple": "Tu ne peux pas changer de travail cette semaine. Mais tu peux fixer l’heure du réveil et marcher 15 minutes le matin. Deux maillons faciles, qui relancent la boucle positive.",
+   "exemple": "Quatre boucles fréquentes, à voir dans le schéma. <b>Le stress</b> : stress au travail, nuits courtes, irritabilité, moins de sport et d’amis, moins de soutien, plus de stress. <b>La solitude</b> : on se sent seul, on devient méfiant, on décline les invitations, on voit moins de monde, on se sent plus seul. <b>L’argent</b> : une dette inquiète, on n’ouvre plus les courriers, les frais s’ajoutent, la dette grossit. <b>La tâche repoussée</b> : on repousse, on culpabilise, on se concentre moins, la tâche grossit, on repousse encore. Dans chacune, un maillon se casse en un quart d’heure : se lever à heure fixe, accepter une invitation, ouvrir le courrier et appeler, travailler dix minutes sur la tâche.",
    "plus": [
     "Les signaux précoces",
     "Irritabilité, évitement, procrastination, réveils nocturnes, achats compulsifs, cynisme : ils apparaissent avant que la satisfaction de vie baisse. Les repérer tôt permet d’agir avant le rouge."
    ],
    "retry": [
-    "Malo dort mal, ce qui le rend irritable, ce qui crée des disputes avec sa compagne, qui l’empêchent de dormir. Par où commencer ?",
+    "Karim a une dette. L’inquiétude le pousse à ne plus ouvrir son courrier, et les frais de retard s’accumulent. Par où commencer ?",
     [
-     "Par un maillon facile, comme le rythme de sommeil.",
-     "Par une grande discussion de couple sur leur avenir commun.",
-     "Attendre que tout s’arrange de lui-même, en même temps."
+     "Attendre une augmentation pour tout régler d’un coup.",
+     "Ouvrir le courrier et appeler son créancier ou un conseiller budget.",
+     "Se changer les idées pour moins y penser."
     ],
-    0
+    1
    ],
    "vecu": "Tu l’as peut-être déjà vécu : une semaine où tout s’enchaîne mal. On dort moins, on s’énerve plus, on annule le sport, on voit moins les amis, et le stress grimpe encore. On a l’impression de glisser. L’inverse existe aussi : une bonne nuit, une marche, et la journée suivante paraît plus légère.",
    "fig": "boucles",
    "detail": [
     [
      "Les boucles se renforcent",
-     "Chaque domaine de la vie en influence d’autres, qui en retour l’influencent. Un mauvais sommeil rend plus irritable ; l’irritabilité crée des tensions ; les tensions empêchent de dormir. Ces <b>boucles</b> expliquent qu’un problème isolé puisse finir par toucher toute la vie, et qu’un petit changement puisse avoir de grands effets."
+     "Chaque domaine de la vie en influence d’autres, qui en retour l’influencent. Se sentir seul rend plus attentif aux signes de rejet : un message sans réponse paraît hostile, on sort moins, et l’on se sent encore plus seul. Ces <b>boucles</b> expliquent qu’un problème isolé puisse finir par toucher toute la vie, et qu’un petit changement puisse avoir de grands effets."
+    ],
+    [
+     "Trouver le maillon facile",
+     "Pour chaque maillon, deux questions : puis-je agir dessus cette semaine ? en moins de quinze minutes ? Le maillon facile n’est presque jamais la cause de départ : on ne change pas de travail ni de ville en une semaine. C’est un geste : ouvrir un courrier, envoyer un message, se lever à heure fixe, s’asseoir dix minutes devant la tâche redoutée."
     ],
     [
      "Agir avant d’avoir envie",
@@ -972,15 +1012,15 @@ export const LECONS = {
      "A"
     ],
     [
-     "Kredlow et ses collègues",
-     "2015",
-     "L’activité physique régulière améliore la qualité du sommeil, avec des effets faibles à moyens : un maillon qui entraîne le suivant.",
-     "A-B"
+     "Cacioppo et Hawkley",
+     "2009",
+     "La solitude rend plus attentif aux menaces sociales et fait interpréter les autres plus négativement, ce qui pousse au retrait et entretient la solitude.",
+     "B"
     ],
     [
-     "Gordon et Chen",
-     "2014",
-     "Après une mauvaise nuit, les couples se disputent plus et règlent moins bien leurs conflits.",
+     "Steel",
+     "2007",
+     "Méta-analyse sur la procrastination : plus une tâche est désagréable ou redoutée, plus on la repousse, et le retard nourrit à son tour le stress.",
      "B-C"
     ]
    ],
@@ -1049,13 +1089,13 @@ export const LECONS = {
    "titre": "Combien d’actions lancer pour commencer ?",
    "recu": "« Lundi, je change tout. »",
    "key": [
-    "Une à trois actions, à effet large et faible coût.",
-    "Le chapitre retient les actions qui agissent sur plusieurs domaines, ont un niveau de preuve suffisant, coûtent peu et tiennent dans la durée. Le <b>niveau 1</b>, effet maximal pour effort minimal : marcher 10 à 20 minutes dehors, une heure de réveil régulière, contacter une personne fiable, couper les notifications inutiles."
+    "Commence par une à trois actions. Ajoute la suivante seulement quand la première tient.",
+    "Pourquoi si peu ? Parce que chaque nouvelle habitude demande de l’attention tant qu’elle n’est pas automatique, et qu’un plan trop gros s’effondre d’un bloc. Pour choisir, trois questions : 1. agit-elle sur <b>plusieurs domaines</b> à la fois ? 2. prend-elle <b>moins de 15 minutes</b> ? 3. peux-tu la faire <b>même un mauvais jour</b> ? Les actions du <b>niveau 1</b> passent les trois filtres : marcher 10 à 20 minutes dehors, se lever à heure fixe, écrire à une personne fiable, couper les notifications inutiles."
    ],
-   "exemple": "Une semaine 1 type : choisir une heure de réveil réaliste ; marcher dehors 10 minutes, 4 jours ; couper les notifications des réseaux ; écrire à une personne fiable ; noter son sommeil et son humeur. C’est tout.",
+   "exemple": "Paul veut tout changer. Il passe sa liste aux trois questions. « Courir une heure chaque matin » : trop long, impossible un mauvais jour. « Méditer 30 minutes » : pareil. « Marcher 15 minutes après le déjeuner » : trois oui. « Écrire à un ami chaque dimanche » : trois oui. Il garde ces deux-là pour les premières semaines, et met le reste sur une liste « plus tard ».",
    "plus": [
-    "Les trois niveaux",
-    "Niveau 1 : effet maximal, effort minimal. Niveau 2 : habitudes structurantes (150 minutes d’activité par semaine, 3 à 5 relations proches entretenues). Niveau 3 : optimisation avancée (thérapie, changement de travail), une fois les bases stables."
+    "Et si je rate ?",
+    "Rater un jour ne casse pas une habitude (notion suivante). Rater toute une semaine est un signal : l’action est trop grosse ou mal placée. On la réduit, sans culpabiliser."
    ],
    "retry": [
     "Emma veut commencer la salle de sport, le yoga, un cours d’anglais et un régime la même semaine. Que lui conseiller ?",
@@ -1067,24 +1107,82 @@ export const LECONS = {
     0
    ],
    "vecu": "Tu connais sûrement l’élan du lundi ou du 1er janvier : cette fois, on change tout. Sport, régime, coucher tôt, méditation. Et tu connais peut-être aussi le jeudi suivant, où tout s’effondre d’un coup, avec la petite voix qui dit « tu vois, tu n’y arrives jamais ». Ce n’était pas la volonté qui manquait, mais la taille du plan.",
-   "fig": "habitude",
+   "fig": "choisir",
    "detail": [
     [
      "Pourquoi peu d’actions",
      "Chaque nouvelle habitude demande de l’attention et de l’effort tant qu’elle n’est pas automatique. En lancer cinq à la fois, c’est multiplier les occasions de rater, et un échec en entraîne souvent d’autres. Une à trois actions, bien choisies, laissent le temps à chacune de devenir automatique."
     ],
     [
-     "Le « si… alors… »",
-     "Une action tient mieux quand elle est accrochée à un moment précis : « <b>si</b> je finis mon café du matin, <b>alors</b> je marche 10 minutes ». Les psychologues parlent d’<b>intention de mise en œuvre</b>. Elle évite d’avoir à décider chaque jour, et c’est la décision qui coûte."
+     "Le pas à pas des premières semaines",
+     "<b>Semaine 1</b> : une ou deux actions, à petite dose, à un moment fixe. <b>Semaines 2 à 4</b> : on garde la même dose, sans rien ajouter ; un jour manqué ne compte pas. <b>Quand ajouter la suivante ?</b> Quand la première se fait presque sans y penser, au moins quatre jours sur sept, depuis deux semaines. Alors seulement, on prend l’action suivante sur la liste « plus tard ». En trois mois, on a installé trois ou quatre habitudes qui tiennent, au lieu de dix qui ont tenu une semaine."
+    ],
+    [
+     "Les trois niveaux",
+     "Le chapitre range les actions en trois niveaux. <b>Niveau 1</b> : effet maximal, effort minimal (la liste ci-dessus). <b>Niveau 2</b> : habitudes structurantes, une fois le niveau 1 en place (150 minutes d’activité par semaine, trois à cinq relations proches entretenues). <b>Niveau 3</b> : changements plus lourds (thérapie, changement de travail), quand les bases tiennent ou quand la situation l’exige."
     ]
    ],
    "etudes": [
     [
      "Lally et ses collègues",
      "2010",
-     "96 personnes : une habitude devenait automatique en 66 jours en médiane (de 18 à 254 selon les personnes et les gestes). Rater un jour ne changeait pas la courbe.",
+     "96 personnes : une habitude devenait automatique en 66 jours en médiane, de 18 à 254 selon les personnes. Les gestes simples (boire un verre d’eau) s’installaient plus vite que les gestes lourds (50 abdominaux).",
      "B"
     ],
+    [
+     "Singh et ses collègues",
+     "2023",
+     "Revue de 97 revues : l’activité physique, même modérée comme la marche, réduit la dépression, l’anxiété et la détresse.",
+     "A"
+    ],
+    [
+     "Holt-Lunstad et ses collègues",
+     "2010",
+     "148 études, plus de 300 000 personnes : des relations solides augmentent d’environ 50 % les chances de survie sur la période étudiée. Écrire à une personne fiable n’est pas un détail.",
+     "B"
+    ]
+   ],
+   "essai": "Écris en liste ce que tu aimerais changer. Passe chaque idée aux trois questions : plusieurs domaines ? moins de 15 minutes ? faisable un mauvais jour ? Garde au plus deux actions qui ont trois oui, et mets les autres sur une liste « plus tard »."
+  },
+  {
+   "nom": "Faire tenir",
+   "titre": "Comment faire tenir une action ?",
+   "recu": "« Il suffit d’être motivé. »",
+   "key": [
+    "Une action tient quand elle est accrochée à un moment précis, et facile à faire.",
+    "La motivation monte et descend ; une habitude, elle, se déclenche toute seule quand elle est liée à un <b>moment qui existe déjà</b> dans ta journée. Trois outils : la phrase « <b>si… alors…</b> » (si je sors du déjeuner, alors je marche 10 minutes) ; rendre l’action <b>facile</b> et visible (les chaussures près de la porte) ; et <b>reprendre</b> au moment suivant après un oubli, sans chercher à rattraper."
+   ],
+   "exemple": "Sofia veut marcher « quand elle aura le temps ». En dix jours, elle a marché une fois. Elle écrit : « Si je pose mon plateau à la cantine, alors je fais le tour du parc. » Elle laisse ses baskets sous son bureau. Trois semaines plus tard, elle marche quatre midis sur cinq, sans y penser. Le jour où elle a oublié, elle a simplement repris le lendemain.",
+   "plus": [
+    "Suivre sans se surveiller",
+    "Cocher une case chaque jour aide à voir la régularité. Mais si le suivi devient une source de culpabilité, il coûte plus qu’il n’apporte : c’est l’objet de la notion suivante."
+   ],
+   "retry": [
+    "Léa a manqué son yoga deux jours de suite pendant un voyage. Elle se dit : « C’est fichu, je n’y arrive jamais. » Que lui dire ?",
+    [
+     "Reprendre au prochain moment prévu, à la même dose.",
+     "Doubler les séances la semaine prochaine pour rattraper.",
+     "Arrêter : elle n’est visiblement pas faite pour le yoga."
+    ],
+    0
+   ],
+   "vecu": "Tu as sûrement déjà eu une belle résolution, portée par l’envie, qui a fondu en deux semaines. Pas parce que tu n’y tenais plus, mais parce qu’il fallait chaque jour décider quand, où, comment. Un soir de fatigue, la décision n’a pas été prise, puis un autre. Ce qui a manqué, ce n’est pas la volonté : c’est un moment fixe où l’action se déclenche toute seule.",
+   "fig": "habitude",
+   "detail": [
+    [
+     "Pourquoi la motivation ne suffit pas",
+     "Une grande partie de nos gestes quotidiens se répètent presque chaque jour, au même endroit, au même moment, sans décision consciente. C’est cette mécanique qu’on utilise : à force d’être répétée au même moment, une action finit par être déclenchée par ce moment lui-même. La motivation sert à démarrer ; le moment fixe sert à continuer."
+    ],
+    [
+     "Le « si… alors… »",
+     "Une action tient mieux quand elle est accrochée à un moment précis : « <b>si</b> je finis mon café du matin, <b>alors</b> je marche 10 minutes ». Les psychologues parlent d’<b>intention de mise en œuvre</b>. Elle évite d’avoir à décider chaque jour, et c’est la décision qui coûte."
+    ],
+    [
+     "Rendre facile, et reprendre",
+     "Chaque petite friction compte : chercher ses affaires, choisir l’heure, se demander « aujourd’hui ou demain ? ». On les retire à l’avance (affaires prêtes, heure fixée). Et après un oubli, la règle est simple : reprendre au prochain moment prévu, à la même dose, sans « rattraper » en doublant. Dans l’étude de Lally, un jour manqué ne changeait pas la courbe ; c’est l’abandon qui la casse."
+    ]
+   ],
+   "etudes": [
     [
      "Gollwitzer et Sheeran",
      "2006",
@@ -1092,69 +1190,19 @@ export const LECONS = {
      "A-B"
     ],
     [
-     "Singh et ses collègues",
-     "2023",
-     "Revue de 97 revues : l’activité physique, même modérée comme la marche, réduit la dépression, l’anxiété et la détresse.",
-     "A"
+     "Wood, Quinn et Kashy",
+     "2002",
+     "Des carnets remplis heure par heure : environ 43 % des comportements quotidiens se répétaient presque chaque jour dans le même contexte, souvent en pensant à autre chose.",
+     "B"
+    ],
+    [
+     "Lally et ses collègues",
+     "2010",
+     "Rater un jour ne changeait pas la courbe de l’automatisme : c’est la répétition au même moment qui installe l’habitude.",
+     "B"
     ]
    ],
-   "essai": "Écris une seule phrase « si… alors… » pour demain, avec un moment qui existe déjà dans ta journée (le café, le déjeuner, le retour du travail) et un geste de moins de 10 minutes."
-  },
-  {
-   "nom": "Niveau de preuve",
-   "titre": "Comment reconnaître une action bien soutenue ?",
-   "recu": "« Le plus sophistiqué est le plus efficace. »",
-   "key": [
-    "Les bases bien prouvées passent avant l’optimisation.",
-    "Chaque action du guide porte un niveau de preuve : <b>A</b> (solide, plusieurs essais contrôlés), <b>B</b> (bon), <b>C</b> (plus fragile, surtout observationnel). Une heure de réveil régulière est en A ; couper les notifications en C. L’optimisation avancée (capteurs, protocoles pointus) vient après, quand les bases tiennent."
-   ],
-   "exemple": "Pour mieux dormir : se lever à la même heure, même le week-end (preuve A), prendre la lumière du matin, éviter la caféine l’après-midi. Un capteur peut aider à observer, mais il ne remplace pas un rythme stable.",
-   "plus": [
-    "Un niveau C n’est pas inutile",
-    "C’est une piste plausible, à tester avec prudence, en regardant si elle aide vraiment."
-   ],
-   "retry": [
-    "Pour son humeur, Sofia hésite entre une marche de 15 minutes chaque matin et un complément alimentaire à la mode. Que dit le chapitre ?",
-    [
-     "Le complément, plus récent et plus facile à prendre.",
-     "La marche, mieux soutenue et peu coûteuse.",
-     "Les deux se valent forcément, c’est une affaire de goût."
-    ],
-    1
-   ],
-   "vecu": "Tu as peut-être déjà acheté un complément, une application ou un programme parce qu’il promettait beaucoup, avec des mots savants et des témoignages enthousiastes. Et tu as peut-être senti, après quelques semaines, que rien n’avait vraiment changé. Ce n’est pas toi : la promesse ne reposait sur rien de solide.",
-   "fig": "preuve",
-   "detail": [
-    [
-     "Pourquoi un essai vaut mieux qu’un témoignage",
-     "Un témoignage dit qu’une personne va mieux, pas pourquoi. Peut-être allait-elle mieux de toute façon, ou faisait-elle autre chose en même temps. Une étude d’observation montre un lien (« les gens qui font X vont mieux ») sans dire qui entraîne quoi. Un <b>essai randomisé</b> tire au sort qui fait X : si ce groupe va mieux, c’est bien X qui a agi. Une <b>méta-analyse</b> rassemble tous les essais."
-    ],
-    [
-     "Le piège de la corrélation",
-     "Les personnes qui font du bénévolat sont plus heureuses. Mais les personnes heureuses font aussi plus de bénévolat. Sans essai, impossible de savoir dans quel sens va l’effet. C’est pour cela que le guide signale le niveau de preuve de chaque action : A, B ou C."
-    ]
-   ],
-   "etudes": [
-    [
-     "Scott et ses collègues",
-     "2021",
-     "Exemple de niveau A : 65 essais randomisés réunis sur le sommeil et la santé mentale.",
-     "A"
-    ],
-    [
-     "Bolier et ses collègues",
-     "2013",
-     "39 essais d’interventions de psychologie positive (gratitude, forces…) : des effets réels mais petits, plus faibles dans les essais les plus rigoureux.",
-     "A-B"
-    ],
-    [
-     "Wilkie et ses collègues",
-     "2026",
-     "Méta-analyse « en réseau » : elle compare dans une même analyse pleine conscience, compassion, exercice et yoga pour le bien-être mental, au lieu de les juger chacun séparément.",
-     "A"
-    ]
-   ],
-   "essai": "Pense à un conseil bien-être que tu suis ou que tu as lu récemment. Sur quoi repose-t-il : un témoignage, une étude d’observation, ou des essais ? Si tu ne sais pas, c’est déjà une réponse."
+   "essai": "Écris une seule phrase « si… alors… » pour demain, avec un moment qui existe déjà dans ta journée (le café, le déjeuner, le retour du travail) et un geste de moins de 10 minutes. Prépare ce qu’il faut ce soir."
   },
   {
    "nom": "Règles d’arrêt",
@@ -1181,6 +1229,14 @@ export const LECONS = {
    "vecu": "Tu as peut-être déjà tenu une bonne résolution qui, peu à peu, est devenue un poids : la course qui vole une heure de sommeil, le carnet qu’on remplit par devoir, la culpabilité quand on rate un jour. Tu sentais que quelque chose clochait, sans oser lâcher, de peur de « manquer de volonté ».",
    "fig": "arret",
    "detail": [
+    [
+     "Difficile ou nocif ?",
+     "Les débuts sont souvent inconfortables : se lever plus tôt, marcher sous la pluie. Ce n’est pas une raison d’arrêter. Le signal, c’est un coût qui <b>dure plus de deux semaines</b>, ou qui touche ce qui te protège : le sommeil, les relations, la santé. Inconfortable mais en progrès : on continue. Coûteux et sans progrès : on révise."
+    ],
+    [
+     "La revue du dimanche",
+     "Une fois par semaine, cinq minutes, trois questions par action : l’ai-je faite (combien de jours) ? que m’apporte-t-elle (note sur 10) ? que me coûte-t-elle (note sur 10) ? Puis une seule décision : <b>garder</b> tel quel, <b>alléger</b> (la moitié de la dose), <b>déplacer</b> (un autre moment), ou <b>remplacer</b> par une autre action du même domaine. Arrêter net est rarement la bonne réponse : alléger garde l’habitude vivante."
+    ],
     [
      "Une action a un coût",
      "Toute action prend du temps, de l’énergie, de l’attention. Tant que le bénéfice dépasse le coût, elle vaut la peine. Mais le coût peut grimper sans qu’on le voie : fatigue, culpabilité, tensions. Les <b>règles d’arrêt</b> servent à le repérer : sommeil dégradé, conflits en hausse, obligation rigide, culpabilité plus forte que le changement observé."
@@ -1276,18 +1332,21 @@ export const LECONS = {
    "recu": "« Chaque problème a sa solution à part. »",
    "key": [
     "Améliorer une variable bien choisie en fait bouger plusieurs.",
-    "Sommeil, puis régulation émotionnelle, puis relations. Activité physique, puis sommeil, puis humeur. Argent, puis autonomie, puis stress. Sens, puis effort, puis compétence. Un mauvais sommeil rend plus réactif ; la réactivité crée des conflits ; les conflits dégradent le sommeil."
+    "Les variables forment un réseau : chacune en influence d’autres. Le sommeil agit sur la régulation des émotions, qui agit sur les relations. L’activité physique améliore le sommeil et l’humeur. Des relations fiables amortissent le stress. L’argent donne de l’autonomie, qui allège le stress. Le sens donne l’élan de bouger. Une variable « carrefour », d’où partent beaucoup de flèches, fait bouger tout le réseau."
    ],
-   "exemple": "Profil « fatigue, irritabilité, faible énergie » : le sommeil a l’effet transversal le plus rapide, en quelques jours ou semaines, et il soulage aussi les relations.",
-   "plus": null,
+   "exemple": "Le carrefour n’est pas le même pour tous. Pour Inès, qui vient de déménager et ne connaît personne, c’est la relation : retrouver un ou deux liens fiables fait baisser son stress, remonte son humeur et l’aide à mieux dormir. Pour Yanis, qui ne sort plus depuis le télétravail, c’est l’activité physique : elle améliore son sommeil, puis son humeur. Pour Marc, qui dort cinq heures par nuit, c’est le sommeil.",
+   "plus": [
+    "Les flèches vont souvent dans les deux sens",
+    "Mieux dormir rend plus patient, et des relations apaisées aident à mieux dormir. Ce sont ces allers-retours qui créent les boucles du chapitre 6, dans un sens comme dans l’autre."
+   ],
    "retry": [
-    "Marc est irritable avec ses enfants depuis qu’il dort cinq heures par nuit. Par quelle variable commencer ?",
+    "Yanis télétravaille et ne sort presque plus. Il dort mal, a peu d’énergie et le moral en berne. Quelle variable a le plus de flèches vers ses difficultés ?",
     [
      "Le sens.",
-     "La compétence.",
-     "Le sommeil."
+     "L’activité physique, qui agit sur le sommeil et l’humeur.",
+     "La sécurité financière."
     ],
-    2
+    1
    ],
    "vecu": "Tu as peut-être déjà remarqué qu’une bonne période arrive rarement seule : on dort mieux, on a plus d’énergie pour sortir, on voit plus ses amis, on est plus patient. Et qu’une mauvaise s’étend aussi. Tu sens que tout est lié, sans voir exactement comment.",
    "fig": "interactions",
@@ -1297,8 +1356,12 @@ export const LECONS = {
      "Les variables ne sont pas des cases séparées. Le sommeil agit sur la régulation des émotions, qui agit sur les relations, qui agissent sur le stress, qui agit sur le sommeil. L’activité physique améliore le sommeil et l’humeur. L’argent donne de l’autonomie et réduit le stress. Améliorer une variable « carrefour » fait bouger tout le réseau."
     ],
     [
+     "Effets directs et effets par ricochet",
+     "Dans le schéma, une variable agit d’abord <b>directement</b> (flèches pleines), puis <b>par ricochet</b> sur les suivantes (flèches pointillées). L’activité physique, par exemple, agit directement sur le sommeil et l’humeur ; puis, par le sommeil, sur la régulation des émotions, et de là sur les relations. C’est pour cela qu’un petit changement bien placé finit par se voir dans plusieurs domaines, avec quelques semaines de décalage."
+    ],
+    [
      "Choisir le carrefour",
-     "Si l’on ne peut agir que sur une chose, on choisit celle qui a le plus de flèches sortantes et qui est accessible maintenant. Pour un profil « fatigue, irritabilité, peu d’énergie », c’est souvent le sommeil : il agit en quelques jours ou semaines, et soulage aussi les relations."
+     "Si l’on ne peut agir que sur une chose, on choisit celle qui a des flèches vers ce qui te pèse le plus, et sur laquelle tu peux agir maintenant. Fatigue et irritabilité : souvent le sommeil. Solitude et stress : les relations. Humeur basse et immobilité : l’activité physique. Stress d’argent : la sécurité financière. La notion suivante en fait une méthode."
     ]
    ],
    "etudes": [
@@ -1309,30 +1372,33 @@ export const LECONS = {
      "B"
     ],
     [
-     "Gordon et Chen",
-     "2014",
-     "Moins de sommeil, plus de conflits de couple le lendemain : la flèche sommeil → relations.",
-     "B-C"
-    ],
-    [
      "Kredlow et ses collègues",
      "2015",
      "L’exercice améliore le sommeil : la flèche activité physique → sommeil.",
      "A-B"
+    ],
+    [
+     "Cohen et Wills",
+     "1985",
+     "Le soutien des proches « amortit » l’effet du stress sur la santé : la flèche relations → stress.",
+     "B"
     ]
    ],
    "essai": "Pour la variable qui te pèse le plus, demande-toi : qu’est-ce qui la nourrit, en amont ? Souvent, le vrai levier est une flèche plus haut."
   },
   {
    "nom": "Une seule variable",
-   "titre": "Si l’on ne devait améliorer qu’une variable ?",
-   "recu": "« Je ne manque de rien, pourtant ça ne va pas. »",
+   "titre": "Si tu ne devais améliorer qu’une variable, laquelle ?",
+   "recu": "« Le secret du bonheur est le même pour tout le monde. »",
    "key": [
-    "La bonne variable dépend du profil.",
-    "La table du chapitre : isolement, les <b>relations fiables</b> ; sédentarité et humeur basse, l’<b>activité physique</b> ; stress matériel, la <b>sécurité financière</b> ; travail subi, l’<b>autonomie</b> ; vide subjectif, le <b>sens et la contribution</b>."
+    "La bonne variable dépend de ta situation. Trois questions suffisent pour la trouver.",
+    "1. <b>Qu’est-ce qui te pèse le plus</b> en ce moment ? (le domaine le plus bas, ou deux signaux ensemble, comme au chapitre 6). 2. <b>Quelle variable est en amont</b>, avec des flèches vers ce qui pèse ? (la notion précédente). 3. <b>Sur laquelle peux-tu agir cette semaine</b> ? La table du chapitre donne le point de départ le plus probable : isolement, les <b>relations fiables</b> ; sédentarité et humeur basse, l’<b>activité physique</b> ; stress matériel, la <b>sécurité financière</b> ; travail subi, l’<b>autonomie</b> ; rumination et conflits, la <b>régulation émotionnelle</b> ; vide, « à quoi bon », le <b>sens et la contribution</b>."
    ],
-   "exemple": "Le sens organise les efforts dans le temps et les rend supportables : relations, transmission, travail utile, création, soin, engagement. Il ne remplace ni le sommeil ni les liens, et sans récupération il peut servir à justifier le surmenage.",
-   "plus": null,
+   "exemple": "Deux personnes, deux réponses. Vincent a un bon salaire et des amis, mais se sent vide. Ce qui pèse : le « à quoi bon ». En amont : le sens. Cette semaine : il propose deux heures par mois à l’aide aux devoirs de son quartier. Léa, elle, est épuisée et inquiète : ses dettes l’empêchent de dormir. Ce qui pèse : l’angoisse. En amont : l’argent. Cette semaine : un rendez-vous avec un conseiller budget, souvent gratuit. Pour elle, le sport attendra.",
+   "plus": [
+    "Une variable, pas une vie entière",
+    "Choisir une variable ne veut pas dire négliger les autres : c’est décider où mettre ton énergie ce mois-ci. Dans quelques semaines, une autre deviendra peut-être la plus rentable."
+   ],
    "retry": [
     "Sarah a un travail stable et une vie sociale, mais se demande « à quoi bon ». Quelle piste ?",
     [
@@ -1347,7 +1413,11 @@ export const LECONS = {
    "detail": [
     [
      "Un levier par profil",
-     "Le chapitre propose une table : à chaque profil, sa variable prioritaire. Isolement : des relations fiables. Sédentarité et humeur basse : l’activité physique. Stress matériel : la sécurité financière. Travail subi : l’autonomie. Vide subjectif : le sens et la contribution. Ce n’est pas une ordonnance, mais un point de départ probable."
+     "Le chapitre propose une table : à chaque profil, sa variable prioritaire, et le schéma ci-dessus ajoute un premier geste. Ce n’est pas une ordonnance, mais le point de départ le plus probable. Il se vérifie au bout de deux à quatre semaines : si ce qui pesait s’allège, c’était le bon levier."
+    ],
+    [
+     "Et si plusieurs profils te ressemblent ?",
+     "C’est fréquent. Commence par le plus <b>urgent</b> (ce qui menace ta santé, ta sécurité ou ton logement), puis par celui qui est <b>en amont</b> des autres : une dette qui empêche de dormir passe avant le sommeil lui-même. Le test fait ce tri pour toi à partir de tes réponses, et te propose une à trois priorités."
     ],
     [
      "Le vide et la contribution",
@@ -1374,7 +1444,7 @@ export const LECONS = {
      "B"
     ]
    ],
-   "essai": "Lis les cinq profils et choisis celui qui te ressemble le plus aujourd’hui. Note la variable correspondante : le questionnaire te dira si ton intuition est juste."
+   "essai": "Réponds aux trois questions pour toi : qu’est-ce qui pèse le plus ? quelle variable est en amont ? quel geste est possible cette semaine ? Écris ce geste. Le test te dira ensuite si ton intuition était juste."
   }
  ]
 };
