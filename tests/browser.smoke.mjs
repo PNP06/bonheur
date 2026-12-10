@@ -27,7 +27,7 @@ const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] }
 const failures = [];
 try {
   for (const width of [390, 1280]) {
-    const context = await browser.newContext({ viewport: { width, height: 850 }, reducedMotion: 'reduce' });
+    const context = await browser.newContext({ viewport: { width, height: 850 }, reducedMotion: width === 390 ? 'reduce' : 'no-preference' });
     const page = await context.newPage();
     page.on('pageerror', (err) => failures.push(width + ': ' + err.message));
     await page.goto(base, { waitUntil: 'load' });
@@ -44,7 +44,12 @@ try {
     await page.goto(base + '/#questionnaire/1');
     await page.locator('#begin').click({ timeout: 8000 });
     await page.locator('button[data-a="3"]').click();
-    await page.waitForTimeout(650);
+    if (width === 390) {
+      await page.waitForTimeout(450);
+      assert.equal(await page.locator('button[data-a="3"]').getAttribute('aria-checked'), 'true');
+      await page.locator('#skip').click();
+    }
+    await page.locator('#q-label').filter({ hasText: /heure de réveil/i }).waitFor();
     const answers = await page.evaluate(() => JSON.parse(localStorage.getItem('bonheur-questionnaire-v3')).answers.sommeil);
     assert.equal(answers[0], 3, 'réponse gardée automatiquement');
     assert.match(await page.locator('#q-label').innerText(), /heure de réveil/i);
@@ -103,6 +108,31 @@ try {
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('bonheur-comprendre-v1')));
   assert.deepEqual(saved.encours.definir, { ev: [['a', 0, 1]], step: 1 });
   assert.ok(saved.done.includes('definir'));
+
+  await page.goto(base + '/#methode');
+  await page.locator('#skip-main').press('Enter');
+  assert.ok(await page.evaluate(() => document.activeElement.matches('h1, h2')), 'le lien d’évitement place le focus sur le contenu');
+  await page.evaluate(() => {
+    localStorage.setItem('bonheur-questionnaire-v3', '{}');
+    localStorage.setItem('bonheur-lieu-v1', '{}');
+    localStorage.setItem('autre-donnee', 'conserver');
+  });
+  page.once('dialog', async (dialog) => dialog.accept());
+  await page.locator('#reset-progress').click();
+  assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), ['autre-donnee']);
+
+  const cdnRequests = [];
+  await page.route('https://cdn.jsdelivr.net/**', (route) => {
+    cdnRequests.push(route.request().url());
+    return route.abort();
+  });
+  await page.goto(base + '/#lire/infographies');
+  await page.locator('#load-diagrams').waitFor();
+  assert.equal(cdnRequests.length, 0, 'aucune requête au CDN avant la demande');
+  await page.locator('#load-diagrams').click();
+  await page.getByText('Diagrammes indisponibles.', { exact: false }).waitFor();
+  assert.equal(cdnRequests.length, 1);
+  assert.equal(await page.locator('script[src*="mermaid"]').count(), 0, 'un chargement en échec ne reste pas dans la page');
   await context.close();
   assert.deepEqual(failures, [], 'aucune erreur JS dans les parcours navigateur');
   process.stdout.write('PASS navigateur Chromium : mobile, desktop, reprise, import\n');

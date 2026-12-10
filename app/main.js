@@ -11,7 +11,7 @@ import { fleurSVG, petalsOf } from './fleur.js';
 import { comprendreHTML, comprendreSpy, resetComprendreSpy, comprendrePageOf } from './comprendre.js';
 import { wireFormation, RAPPELS, cxSteps } from './formation.js';
 import { presentationHTML } from './presentation.js';
-import { parcoursLoad, chapitreFini, chapitreTermine, chapitreEnCours, noteChapitre, quizEnCours, noteQuiz, quizFini, comprendreFini, chapitresRestants, parcoursCode, parcoursFromCode, parcoursDetails, parcoursRestore, diplomeActuel, diplomeOuvert, diplomeTelecharge, diplomeCharge } from './parcours.js';
+import { parcoursLoad, parcoursReset, chapitreFini, chapitreTermine, chapitreEnCours, noteChapitre, quizEnCours, noteQuiz, quizFini, comprendreFini, chapitresRestants, parcoursCode, parcoursFromCode, parcoursDetails, parcoursRestore, diplomeActuel, diplomeOuvert, diplomeTelecharge, diplomeCharge } from './parcours.js';
 import { dessinerDiplome, dipPolicesPretes, diplomePNG, diplomeNomFichier, lireCle, cleValide } from './diplome.js';
 import { QUIZ } from './formation.js';
 import { artHTML, artBind } from './art.js';
@@ -191,7 +191,7 @@ function journeyHTML() {
 
 function header(title, sub = '') {
   const reading = !['screen', 'end', 'exemple'].includes(state.view);
-  return `<header class="top"><div class="top-row">
+  return `<header class="top"><a class="skip-main" id="skip-main" href="#app">Aller au contenu</a><div class="top-row">
       <a class="brand" href="#" aria-label="Bonheur, accueil"><i>DD</i><span>Bonheur</span></a>
       ${reading ? siteNav() : `<div class="top-title"><b>${esc(title)}</b>${sub ? `<span>${sub}</span>` : ''}</div>`}
       ${state.view === 'comprendre' ? `<button class="btn small top-keep" data-keep>${icon('download')}<span>Enregistrer<span class="lbl-long"> ma progression</span></span></button>` : ''}
@@ -203,7 +203,9 @@ function header(title, sub = '') {
 }
 
 function siteFooter() {
-  return `<footer class="site"><span>Information générale, pas diagnostic. Un projet <a href="https://ddlab.fr" rel="noopener">DD Lab</a>.</span><span><a href="#comprendre">Les racines</a> · <a href="#questionnaire">Le test</a> · <a href="#art/adulte">L’Art d’être heureux</a> · <a href="#methode">Méthode et sources</a> · Version du test ${esc(cfg.version)}</span></footer>`;
+  return `<footer class="site"><span>Information générale, pas diagnostic. Un projet <a href="https://ddlab.fr" rel="noopener">DD Lab</a>.</span><span><a href="#comprendre">Les racines</a> · <a href="#questionnaire">Le test</a> · <a href="#art/adulte">L’Art d’être heureux</a> · <a href="#methode">Méthode et sources</a> · Version du test ${esc(cfg.version)}</span>
+    <span><a href="https://ddlab.fr/mentions-legales#bonheur">© 2026 David Devesa · Mentions légales</a></span>
+    <span><button type="button" class="hv-linkbtn" id="reset-progress">Effacer ma progression locale</button></span></footer>`;
 }
 
 /** Première partie à faire : la première incomplète (ou la première). */
@@ -240,6 +242,7 @@ function lireView() {
         <p class="eyebrow">${esc(a.kicker)}</p>
         <h1>${esc(title || a.title)}</h1>
         <p class="pre-central">${esc(a.description)}</p>
+        ${html.includes('class="mermaid"') ? '<p>Les diagrammes sont chargés depuis jsDelivr à ta demande. Tes réponses restent dans ton navigateur.</p><button class="btn small" id="load-diagrams" type="button">Afficher les diagrammes</button><p class="muted small" id="diagram-status" role="status"></p>' : ''}
       </header>
       <details class="runhead only-narrow" id="doc-runhead"><summary><span class="rh-k">Documents</span><span class="rh-s">${esc(a.title)}</span></summary>${fil('doc-fil-2')}</details>
       <section class="pre-sec" id="doc"><div class="prose">${html}</div></section>
@@ -460,22 +463,42 @@ function render() {
   if (nav && curLink && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = curLink.offsetLeft - nav.offsetLeft - 40;
   if (state.view === 'home') homeAnim();
   if (state.view === 'art') artBind(ART, state.sub, () => { const y = window.scrollY; render(); window.scrollTo(0, y); });
-  if (document.querySelector('.mermaid')) renderMermaid();
   spy();
 }
 
-/** Diagrammes Mermaid (page Visualisations) : bibliothèque chargée seulement si besoin. */
-async function renderMermaid() {
+let mermaidReady;
+function loadMermaid() {
+  if (!mermaidReady) {
+    mermaidReady = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js';
+      script.integrity = 'sha384-WmdflGW9aGfoBdHc4rRyWzYuAjEmDwMdGdiPNacbwfGKxBW/SO6guzuQ76qjnSlr';
+      script.crossOrigin = 'anonymous';
+      script.onload = () => resolve(window.mermaid);
+      script.onerror = () => { script.remove(); reject(new Error('Mermaid indisponible')); };
+      document.head.append(script);
+    }).then((mermaid) => {
+      mermaid.initialize({ startOnLoad: false, theme: 'base', securityLevel: 'strict', themeVariables: { primaryColor: '#e6efe9', primaryTextColor: '#0f2f2a', primaryBorderColor: '#123a33', lineColor: '#e8794f', secondaryColor: '#f6efe2', tertiaryColor: '#fffdf8', fontFamily: 'Inter, sans-serif' } });
+      return mermaid;
+    }).catch((error) => { mermaidReady = null; throw error; });
+  }
+  return mermaidReady;
+}
+
+async function renderMermaid(event) {
+  const button = event.currentTarget;
+  const status = $('#diagram-status');
   const blocks = [...document.querySelectorAll('.mermaid')];
+  button.disabled = true;
   try {
-    if (!window.mermaid) {
-      const mod = await import('https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs');
-      window.mermaid = mod.default;
-      window.mermaid.initialize({ startOnLoad: false, theme: 'base', securityLevel: 'strict', themeVariables: { primaryColor: '#e6efe9', primaryTextColor: '#0f2f2a', primaryBorderColor: '#123a33', lineColor: '#e8794f', secondaryColor: '#f6efe2', tertiaryColor: '#fffdf8', fontFamily: 'Inter, sans-serif' } });
-    }
-    await window.mermaid.run({ nodes: blocks });
+    const mermaid = await loadMermaid();
+    if (!button.isConnected) return;
+    await mermaid.run({ nodes: blocks });
+    status.textContent = 'Diagrammes affichés.';
   } catch {
     blocks.forEach((b) => b.classList.add('mermaid-fallback'));
+    status.textContent = 'Diagrammes indisponibles. Leur description reste accessible.';
+    button.disabled = false;
   }
 }
 
@@ -586,7 +609,7 @@ function setAnswer(i, v) {
   saveAnswers();
   show(false);
   document.querySelector('.ans.sel')?.focus({ preventScroll: true });
-  advanceTimer = setTimeout(() => { if (state.view === 'screen' && state.pos === i) stepForward(); }, reduced() ? 120 : 380);
+  if (!reduced()) advanceTimer = setTimeout(() => { if (state.view === 'screen' && state.pos === i) stepForward(); }, 380);
 }
 
 // Clavier : chiffres pour répondre, flèches pour avancer ou revenir, Entrée pour continuer.
@@ -637,6 +660,14 @@ const setStatus = (msg) => { const s = $('#sum-status'); if (s) s.innerHTML = `$
 
 function bind() {
   document.querySelectorAll('[data-anchor]').forEach(bindAnchor);
+  $('#load-diagrams')?.addEventListener('click', renderMermaid);
+  $('#skip-main')?.addEventListener('click', (event) => {
+    const heading = $('#app h1, #app h2');
+    if (!heading) return;
+    event.preventDefault();
+    heading.tabIndex = -1;
+    heading.focus();
+  });
   $('#resume')?.addEventListener('click', openResume);
   $('#resume-bottom')?.addEventListener('click', openResume);
   $('#pause')?.addEventListener('click', openPause);
@@ -649,6 +680,25 @@ function bind() {
   $('#reset')?.addEventListener('click', () => {
     if (!confirm('Effacer toutes tes réponses de ce navigateur ?')) return;
     state.q = emptyState(cfg); saveAnswers(); goHash('#questionnaire');
+  });
+  $('#reset-progress')?.addEventListener('click', () => {
+    if (!confirm('Effacer les réponses, la progression et l’accès au test gardés dans ce navigateur ? Garde ton fichier de reprise si tu veux retrouver ta progression.')) return;
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(LIEU_KEY);
+    } catch {
+      toast('Impossible d’effacer les données gardées dans ce navigateur.');
+      return;
+    }
+    parcoursReset();
+    clearTimeout(advanceTimer);
+    state.q = emptyState(cfg);
+    state.screen = 0;
+    state.pos = 'open';
+    state.landing = null;
+    state.meta.who = '';
+    goHash('#');
+    toast('Ta progression locale a été effacée.');
   });
   document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => goScreen(Number(b.dataset.go))));
   if (state.view === 'screen') {

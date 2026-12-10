@@ -78,6 +78,8 @@ b, strong { font-weight: 600; }
 mark { padding: 0 .12em; color: var(--sapin-deep); background: var(--mark); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 8px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-main { position: absolute; left: 12px; top: 8px; z-index: 20; padding: 8px 12px; background: var(--bg); color: var(--fg); }
+.skip-main:not(:focus) { clip-path: inset(50%); }
 .small { font-size: 14px; }
 .muted { color: var(--muted); }
 .eyebrow { display: inline-block; justify-self: start; align-self: start; padding: 4px 12px; border: 2px solid var(--orange); border-radius: 999px; color: var(--hot-ink);
