@@ -78,6 +78,16 @@ try {
     await small.close();
   }
 
+  const routing = await browser.newContext();
+  for (const hash of ['#comprendre/%', '#/lire/%']) {
+    const navigation = await routing.newPage();
+    navigation.on('pageerror', (err) => failures.push('navigation : ' + err.message));
+    await navigation.goto(base + '/' + hash, { waitUntil: 'load' });
+    assert.match(await navigation.title(), /^Les racines · Bonheur$/, 'la page reste accessible avec un fragment incomplet');
+    await navigation.close();
+  }
+  await routing.close();
+
   const context = await browser.newContext({ viewport: { width: 390, height: 850 } });
   const page = await context.newPage();
   page.on('pageerror', (err) => failures.push('import: ' + err.message));

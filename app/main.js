@@ -112,11 +112,15 @@ function resolveDoc(path) {
   return null;
 }
 
+function safeDecode(s) {
+  try { return decodeURIComponent(s); } catch { return s; }
+}
+
 /** Anciennes adresses (#/synthese, #/lire/…, #/art-heureux/…) vers les nouvelles. */
 function legacy(hash) {
   const m = hash.match(/^#\/(.*)$/);
   if (!m) return null;
-  const [page, id = '', ...rest] = decodeURIComponent(m[1]).split('/').filter(Boolean);
+  const [page, id = '', ...rest] = safeDecode(m[1]).split('/').filter(Boolean);
   if (!page || page === 'accueil') return '#';
   if (page === 'synthese' || page === 'guide') return '#comprendre';
   if (page === 'questionnaire') return '#questionnaire';
@@ -134,7 +138,7 @@ function legacy(hash) {
 function route() {
   const old = legacy(location.hash);
   if (old !== null) history.replaceState(null, '', old === '#' ? location.pathname : old);
-  const [page = '', ...sub] = decodeURIComponent(location.hash.replace(/^#/, '')).split('/').filter(Boolean);
+  const [page = '', ...sub] = safeDecode(location.hash.replace(/^#/, '')).split('/').filter(Boolean);
   state.sub = sub;
   if (page === 'comprendre') state.view = 'comprendre';
   else if (page === 'questionnaire' && sub[0] && /^\d+$/.test(sub[0]) && !qOpen()) state.view = 'questionnaire';
