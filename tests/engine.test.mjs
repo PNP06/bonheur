@@ -35,11 +35,23 @@ test('priorités : trois au plus, du plus bas au plus haut, et deux actions pour
   assert.ok(plan.length <= 5);
 });
 
-test('un domaine incomplet passe après les domaines complets', () => {
+test('un domaine incomplet passe après les domaines complets, sauf s’il est rouge', () => {
   const s = emptyState(cfg);
   fill(s, 'relations', 2);
-  s.answers.sommeil = [0, 0, 0, null, null];
+  s.answers.sommeil = [2, 2, 2, null, null];
   assert.deepEqual(priorities(cfg, s).map((d) => d.id), ['relations', 'sommeil']);
+  s.answers.sommeil = [0, 0, 0, null, null];
+  assert.deepEqual(priorities(cfg, s).map((d) => d.id), ['sommeil', 'relations']);
+});
+
+test('FL-04 : un rouge à 0/4 sur quatre réponses n’est pas évincé par trois domaines complets à 2,6', () => {
+  const s = emptyState(cfg);
+  const ids = cfg.domains.filter((d) => !d.optional).map((d) => d.id);
+  for (const id of ids.slice(0, 3)) s.answers[id] = [3, 3, 3, 2, 2];
+  s.answers[ids[3]] = [0, 0, 0, 0, null];
+  const prio = priorities(cfg, s).map((d) => d.id);
+  assert.equal(prio[0], ids[3]);
+  assert.equal(prio.length, 3);
 });
 
 test('protecteurs et domaines à consolider', () => {
@@ -94,4 +106,38 @@ test('un domaine facultatif ignoré permet un test terminé sans 60 réponses do
   const p = progress(cfg, s);
   assert.equal(p.done, p.total);
   assert.equal(p.answered, p.total - 5);
+});
+
+test('FL-03 : un domaine complet à 2,6/4 retenu en priorité ne figure pas aussi dans les consolidations', () => {
+  const s = emptyState(cfg);
+  cfg.domains.forEach((d) => fill(s, d.id, 4));
+  s.answers.sommeil = [3, 3, 3, 2, 2]; // moyenne exacte : 2,6/4
+  assert.deepEqual(priorities(cfg, s).map((d) => d.id), ['sommeil']);
+  assert.deepEqual(consolidations(cfg, s).map((d) => d.id), []);
+  const txt = textSummary(cfg, s);
+  assert.match(txt, /Priorités probables :\n1\. Sommeil et rythmes/);
+  assert.match(txt, /À consolider :\nAucun domaine en consolidation/);
+});
+
+test('FL-03 : un domaine complet à 2,6/4 hors des trois priorités reste éligible à la consolidation sans doublon', () => {
+  const s = emptyState(cfg);
+  cfg.domains.forEach((d) => fill(s, d.id, 4));
+  fill(s, 'sommeil', 1);
+  fill(s, 'relations', 1);
+  fill(s, 'activite', 2);
+  s.answers.travail = [3, 3, 3, 2, 2]; // 2,6/4, hors top 3
+  const prioIds = priorities(cfg, s).map((d) => d.id);
+  const consIds = consolidations(cfg, s).map((d) => d.id);
+  assert.deepEqual(prioIds, ['sommeil', 'relations', 'activite']);
+  assert.deepEqual(consIds, ['travail']);
+  assert.ok(prioIds.every((id) => !consIds.includes(id)));
+});
+
+test('cohérence synthèse texte : un profil tout protecteur ne demande pas de compléter le test', () => {
+  const s = emptyState(cfg);
+  cfg.domains.forEach((d) => fill(s, d.id, 4));
+  const txt = textSummary(cfg, s);
+  assert.doesNotMatch(txt, /complète au moins|Complète davantage/);
+  assert.match(txt, /aucun domaine à 2,6\/4 ou moins/);
+  assert.match(txt, /déjà protecteurs/);
 });
