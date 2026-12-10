@@ -78,6 +78,8 @@ b, strong { font-weight: 600; }
 mark { padding: 0 .12em; color: var(--sapin-deep); background: var(--mark); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 8px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-main { position: absolute; left: 12px; top: 8px; z-index: 20; padding: 8px 12px; background: var(--bg); color: var(--fg); }
+.skip-main:not(:focus) { clip-path: inset(50%); }
 .small { font-size: 14px; }
 .muted { color: var(--muted); }
 .eyebrow { display: inline-block; justify-self: start; align-self: start; padding: 4px 12px; border: 2px solid var(--orange); border-radius: 999px; color: var(--hot-ink);
@@ -430,7 +432,7 @@ footer.site { color: var(--muted); font-size: 14px; border-top: 1px solid var(--
   size: A4; margin: 20mm 20mm 22mm 22mm;
   @top-left { font: 800 7.5pt/1 "Poppins", Arial, sans-serif; letter-spacing: .1em; color: #123a33; vertical-align: bottom; padding-bottom: 4mm; }
   @top-right { font: 600 7.5pt/1 "Poppins", Arial, sans-serif; letter-spacing: .06em; color: #e8794f; vertical-align: bottom; padding-bottom: 4mm; }
-  @bottom-left { content: "Psytest · Autodiag TDAH : document d’orientation, non diagnostique"; font: 600 7pt/1 "Poppins", Arial, sans-serif; letter-spacing: .04em; color: #5c6b67; vertical-align: top; padding-top: 5mm; }
+  @bottom-left { content: "La méthode Fleur · Document d’orientation, non diagnostique"; font: 600 7pt/1 "Poppins", Arial, sans-serif; letter-spacing: .04em; color: #5c6b67; vertical-align: top; padding-top: 5mm; }
   @bottom-right { content: counter(page) " / " counter(pages); font: 800 8pt/1 "Poppins", Arial, sans-serif; color: #123a33; vertical-align: top; padding-top: 5mm; }
   @left-middle { text-align: center; }
   @right-middle { text-align: center; }

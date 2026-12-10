@@ -78,6 +78,16 @@ try {
     await small.close();
   }
 
+  const routing = await browser.newContext();
+  for (const hash of ['#comprendre/%', '#/lire/%']) {
+    const navigation = await routing.newPage();
+    navigation.on('pageerror', (err) => failures.push('navigation : ' + err.message));
+    await navigation.goto(base + '/' + hash, { waitUntil: 'load' });
+    assert.match(await navigation.title(), /^Les racines · Bonheur$/, 'la page reste accessible avec un fragment incomplet');
+    await navigation.close();
+  }
+  await routing.close();
+
   const context = await browser.newContext({ viewport: { width: 390, height: 850 } });
   const page = await context.newPage();
   page.on('pageerror', (err) => failures.push('import: ' + err.message));
@@ -93,6 +103,19 @@ try {
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('bonheur-comprendre-v1')));
   assert.deepEqual(saved.encours.definir, { ev: [['a', 0, 1]], step: 1 });
   assert.ok(saved.done.includes('definir'));
+
+  await page.goto(base + '/#methode');
+  await page.locator('#skip-main').press('Enter');
+  assert.ok(await page.evaluate(() => document.activeElement.matches('h1, h2')), 'le lien d’évitement place le focus sur le contenu');
+  await page.evaluate(() => {
+    localStorage.setItem('bonheur-questionnaire-v3', '{}');
+    localStorage.setItem('bonheur-lieu-v1', '{}');
+    localStorage.setItem('autre-donnee', 'conserver');
+  });
+  page.once('dialog', async (dialog) => dialog.accept());
+  await page.locator('#reset-progress').click();
+  assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), ['autre-donnee']);
+
   await context.close();
   assert.deepEqual(failures, [], 'aucune erreur JS dans les parcours navigateur');
   process.stdout.write('PASS navigateur Chromium : mobile, desktop, reprise, import\n');
