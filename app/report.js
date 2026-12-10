@@ -52,31 +52,36 @@ const chapA = (id, label) => { const i = CHAPTERS.findIndex((c) => c.id === id);
 export function reportHTML(cfg, state, meta, opts = {}) {
   const all = summaries(cfg, state), prio = priorities(cfg, state), prot = protectors(cfg, state), cons = consolidations(cfg, state);
   const plan = actionPlan(cfg, state), p = progress(cfg, state);
+  const hasEligible = all.some((d) => d.eligible);
+  const maxPrio = String(cfg.thresholds.priorityMax).replace('.', ',');
   const need = `Réponds à au moins ${cfg.thresholds.minAnswers} questions dans un domaine pour faire apparaître des priorités.`;
+  const noPrio = hasEligible ? `Aucune priorité sous ${maxPrio} sur 4 pour le moment : protège ce qui te porte déjà.` : need;
+  const noPlan = hasEligible ? 'Aucune action prioritaire nécessaire : les domaines évalués sont déjà protecteurs.' : need;
   const who = opts.example ? 'Camille' : meta.who;
   const ids = new Set([...prio, ...prot].map((d) => d.id));
   const middle = all.filter((d) => !ids.has(d.id) && !d.skipped && d.score !== null && d.answered >= cfg.thresholds.minAnswers).sort((a, b) => a.score - b.score);
   const blank = all.filter((d) => d.skipped || d.score === null || d.answered < cfg.thresholds.minAnswers);
   const asks = (prio.length ? prio : middle).slice(0, 3).filter((d) => d.ask);
-  const col = (k, title, sub, list, empty) => `<div class="bh-col ${k}"><p class="bh-col-k">${title}</p><p class="bh-col-s">${sub}</p>${list.length ? `<ul>${list.map((d) => `<li><a href="#${k === 'c-prio' ? `prio-${d.id}` : k === 'c-prot' ? `maint-${d.id}` : 'scores'}" data-anchor="${k === 'c-prio' ? `prio-${d.id}` : k === 'c-prot' ? `maint-${d.id}` : 'scores'}">${escapeHtml(d.title)}</a> <span>${rScore(d)}</span></li>`).join('')}</ul>` : `<p class="bh-col-none">${empty}</p>`}</div>`;
+  const midSub = middle.some((d) => d.score <= cfg.thresholds.red) ? 'Autres pétales hors des trois premières priorités (dont un signal rouge).' : 'Ni rouges, ni encore protecteurs.';
+  const col = (k, title, sub, list, empty) => `<div class="bh-col ${k}"><p class="bh-col-k">${title}</p><p class="bh-col-s">${sub}</p>${list.length ? `<ul>${list.map((d) => `<li><a href="#${k === 'c-prio' ? `prio-${d.id}` : k === 'c-prot' ? `maint-${d.id}` : 'scores'}" data-anchor="${k === 'c-prio' ? `prio-${d.id}` : k === 'c-prot' ? `maint-${d.id}` : 'scores'}">${escapeHtml(d.title)}</a> <span>${rScore(d)}${d.complete ? '' : ' · provisoire'}</span></li>`).join('')}</ul>` : `<p class="bh-col-none">${empty}</p>`}</div>`;
   const petals = petalsOf(all).map((x, i) => ({ ...x, note: all[i].score === null ? '' : rScore(all[i]) }));
 
   return `<div class="report">
   <section class="rep-page bh-syn" id="resume" data-label="Ta fleur en une page">
     <p class="eyebrow">Synthèse</p>
     <h1 class="rep-title">${opts.example ? 'La fleur de Camille' : 'Ta fleur en une page'}</h1>
-    <p class="bh-status">${p.answered} réponses sur ${p.total} · ${p.covered} domaine${p.covered > 1 ? 's' : ''} sur ${cfg.domains.length} parcourus${p.answered < p.total ? ' · résultats provisoires' : ''}</p>
+    <p class="bh-status">${p.answered} réponses sur ${p.total} · ${p.covered} domaine${p.covered > 1 ? 's' : ''} sur ${cfg.domains.length} parcourus${p.done < p.total ? ' · résultats provisoires' : ''}</p>
     <p class="rep-intro">Chaque pétale est un domaine de ta vie. Plus il est long, plus il te porte ; sa couleur dit par où commencer. Ce n’est ni une note ni un diagnostic : une photographie de ces dernières semaines.</p>
     <figure class="bh-syn-fleur" id="r-fleur" data-sub="La fleur">${fleurSVG(petals, { center: who ? who.slice(0, 12) : 'Toi', title: who ? `La fleur de ${who}` : 'Ta fleur' , cls: 'fl-report' })}${FLEUR_LEGENDE}</figure>
     <p class="muted small bh-syn-cap">Le chiffre sous chaque nom est la moyenne des réponses, sur 4. <a href="#comprendre/systeme">Pourquoi corriger le rouge d’abord : Les racines, chapitre 6</a>.</p>
     <div class="bh-cols" id="r-cols" data-sub="Ce qui pèse, ce qui tient">
-      ${col('c-prio', 'À travailler d’abord', 'Les pétales les plus courts, trois au plus.', prio, need)}
-      ${col('c-mid', 'À surveiller', 'Ni rouges, ni encore protecteurs.', middle, 'Aucun.')}
+      ${col('c-prio', 'À travailler d’abord', 'Les pétales les plus courts, trois au plus.', prio, noPrio)}
+      ${col('c-mid', 'À surveiller', midSub, middle, 'Aucun.')}
       ${col('c-prot', 'Ce qui te porte', 'À protéger, pas à optimiser.', prot, 'Pas encore de pétale protecteur complet.')}
     </div>
     ${blank.length ? `<p class="muted small">Non pris en compte : ${blank.map((d) => escapeHtml(d.title)).join(', ')} (${blank.some((d) => d.skipped) ? 'ignoré ou ' : ''}pas assez de réponses).</p>` : ''}
     <div class="bh-start" id="r-semaine" data-sub="Par quoi commencer"><h2>Par quoi commencer</h2>
-      ${plan.length ? `<ol>${plan.map(({ domain, action }) => `<li><b>${escapeHtml(domain.title)} (${escapeHtml(domain.status.label)})</b> ${escapeHtml(action)}</li>`).join('')}</ol>` : `<p>${need}</p>`}
+      ${plan.length ? `<ol>${plan.map(({ domain, action }) => `<li><b>${escapeHtml(domain.title)} (${escapeHtml(domain.status.label)})</b> ${escapeHtml(action)}</li>`).join('')}</ol>` : `<p>${noPlan}</p>`}
       <p class="muted small">Une à trois actions suffisent. Teste-les sept jours, puis réévalue dans 2 à 4 semaines.</p>
     </div>
     ${asks.length ? `<div class="bh-asks" id="r-asks" data-sub="Trois questions à emporter"><h2>${asks.length === 1 ? 'Une question' : `${asks.length === 2 ? 'Deux' : 'Trois'} questions`} à emporter</h2>
@@ -110,7 +115,7 @@ export function reportHTML(cfg, state, meta, opts = {}) {
 
   <section class="rep-page" id="plan" data-label="À faire cette semaine">
     ${etapeHead('plan', 1)}
-    ${plan.length ? `<ol class="bh-actions">${plan.map(({ domain, action }, i) => `<li id="act-${i + 1}" data-sub="${escapeHtml(domain.title)}"><span class="bh-actions-n">${i + 1}</span><div><b>${escapeHtml(domain.title)}</b><p>${escapeHtml(action)}</p></div></li>`).join('')}</ol>` : `<p>${need}</p>`}
+    ${plan.length ? `<ol class="bh-actions">${plan.map(({ domain, action }, i) => `<li id="act-${i + 1}" data-sub="${escapeHtml(domain.title)}"><span class="bh-actions-n">${i + 1}</span><div><b>${escapeHtml(domain.title)}</b><p>${escapeHtml(action)}</p></div></li>`).join('')}</ol>` : `<p>${noPlan}</p>`}
     <div class="bh-howto"><p class="pre-label">Pour que ça tienne</p><ul>
       <li>Choisis un moment précis de la journée pour chaque action, et accroche-la à une habitude qui existe déjà.</li>
       <li>Garde une dose facile : mieux vaut dix minutes tenues sept jours qu’une heure abandonnée le troisième.</li>
@@ -129,7 +134,7 @@ export function reportHTML(cfg, state, meta, opts = {}) {
       <p class="muted small"><b>Autres pistes :</b> ${escapeHtml(d.actions)}</p>
       ${chapLink(d.id)}
       ${d.ask ? `<p class="bh-ask1"><span>Une question à te poser</span>${escapeHtml(d.ask)}</p>` : ''}
-    </div>`).join('') : `<p>${need}</p>`}
+    </div>`).join('') : `<p>${noPrio}</p>`}
   </section>
 
   <section class="rep-page" id="maintenir" data-label="À maintenir">

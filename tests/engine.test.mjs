@@ -95,3 +95,37 @@ test('un domaine facultatif ignoré permet un test terminé sans 60 réponses do
   assert.equal(p.done, p.total);
   assert.equal(p.answered, p.total - 5);
 });
+
+test('FL-03 : un domaine complet à 2,6/4 retenu en priorité ne figure pas aussi dans les consolidations', () => {
+  const s = emptyState(cfg);
+  cfg.domains.forEach((d) => fill(s, d.id, 4));
+  s.answers.sommeil = [3, 3, 3, 2, 2]; // moyenne exacte : 2,6/4
+  assert.deepEqual(priorities(cfg, s).map((d) => d.id), ['sommeil']);
+  assert.deepEqual(consolidations(cfg, s).map((d) => d.id), []);
+  const txt = textSummary(cfg, s);
+  assert.match(txt, /Priorités probables :\n1\. Sommeil et rythmes/);
+  assert.match(txt, /À consolider :\nAucun domaine en consolidation/);
+});
+
+test('FL-03 : un domaine complet à 2,6/4 hors des trois priorités reste éligible à la consolidation sans doublon', () => {
+  const s = emptyState(cfg);
+  cfg.domains.forEach((d) => fill(s, d.id, 4));
+  fill(s, 'sommeil', 1);
+  fill(s, 'relations', 1);
+  fill(s, 'activite', 2);
+  s.answers.travail = [3, 3, 3, 2, 2]; // 2,6/4, hors top 3
+  const prioIds = priorities(cfg, s).map((d) => d.id);
+  const consIds = consolidations(cfg, s).map((d) => d.id);
+  assert.deepEqual(prioIds, ['sommeil', 'relations', 'activite']);
+  assert.deepEqual(consIds, ['travail']);
+  assert.ok(prioIds.every((id) => !consIds.includes(id)));
+});
+
+test('cohérence synthèse texte : un profil tout protecteur ne demande pas de compléter le test', () => {
+  const s = emptyState(cfg);
+  cfg.domains.forEach((d) => fill(s, d.id, 4));
+  const txt = textSummary(cfg, s);
+  assert.doesNotMatch(txt, /complète au moins|Complète davantage/);
+  assert.match(txt, /Aucune priorité sous 2,6\/4/);
+  assert.match(txt, /déjà protecteurs/);
+});

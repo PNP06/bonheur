@@ -43,7 +43,7 @@ export function methodeHTML(cfg) {
       <div><dt>Zones</dt><dd>≤ ${fr(t.red)} priorité rouge · ≤ ${fr(t.orange)} zone orange · ≤ ${fr(t.ok)} acceptable · au-delà protecteur.</dd></div>
       <div><dt>Priorités probables</dt><dd>Trois domaines au plus, avec au moins ${t.minAnswers} réponses et un score ≤ ${fr(t.priorityMax)} ; les domaines complets passent devant, puis du plus bas au plus haut.</dd></div>
       <div><dt>Plan 7 jours</dt><dd>Deux actions pour un domaine rouge, une pour les autres priorités, cinq actions au plus. Sans priorité, les deux domaines les plus bas sous ${fr(t.protectorMin)}.</dd></div>
-      <div><dt>À maintenir, à consolider</dt><dd>Domaines complets à ${fr(t.protectorMin)} ou plus (protecteurs), et entre ${fr(t.consolidateMin)} et ${fr(t.protectorMin)} (à consolider, trois au plus).</dd></div>
+      <div><dt>À maintenir, à consolider</dt><dd>Domaines complets à ${fr(t.protectorMin)} ou plus (protecteurs), et entre ${fr(t.consolidateMin)} et ${fr(t.protectorMin)} hors priorités probables (à consolider, trois au plus).</dd></div>
       <div class="wide"><dt>Domaine facultatif</dt><dd>« ${escapeHtml(cfg.domains.find((d) => d.optional)?.title || '')} » peut être ignoré : il n’entre alors dans aucun calcul.</dd></div>
     </dl>
     <p class="muted small">Ces seuils sont des repères pratiques pour choisir quoi tester. Ils ne viennent pas d’une validation statistique du test.</p>

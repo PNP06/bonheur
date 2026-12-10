@@ -80,8 +80,9 @@ export function protectors(cfg, state) {
 }
 
 export function consolidations(cfg, state) {
+  const prioIds = new Set(priorities(cfg, state).map((d) => d.id));
   return completed(cfg, state)
-    .filter((d) => d.score >= cfg.thresholds.consolidateMin && d.score < cfg.thresholds.protectorMin)
+    .filter((d) => !prioIds.has(d.id) && d.score >= cfg.thresholds.consolidateMin && d.score < cfg.thresholds.protectorMin)
     .sort((a, b) => a.score - b.score).slice(0, 3);
 }
 
@@ -101,14 +102,18 @@ export function statusText(d) {
 /** Synthèse texte courte (copier / télécharger). */
 export function textSummary(cfg, state) {
   const prio = priorities(cfg, state), plan = actionPlan(cfg, state), prot = protectors(cfg, state), cons = consolidations(cfg, state);
+  const hasEligible = guidanceCandidates(cfg, state).length > 0;
+  const maxPrio = String(cfg.thresholds.priorityMax).replace('.', ',');
   return [
     'Synthèse personnelle du test - La méthode Fleur',
     '',
     'Priorités probables :',
-    ...(prio.length ? prio.map((d, i) => `${i + 1}. ${d.title} - ${statusText(d)}`) : [`Aucune priorité calculée : complète au moins ${cfg.thresholds.minAnswers} réponses dans un domaine.`]),
+    ...(prio.length ? prio.map((d, i) => `${i + 1}. ${d.title} - ${statusText(d)}`)
+      : [hasEligible ? `Aucune priorité sous ${maxPrio}/4 pour le moment : protège ce qui te porte déjà.` : `Aucune priorité calculée : complète au moins ${cfg.thresholds.minAnswers} réponses dans un domaine.`]),
     '',
     'Actions à essayer cette semaine :',
-    ...(plan.length ? plan.map(({ domain, action }) => `- ${domain.title} : ${action}`) : ['Complète davantage le test pour obtenir un plan d’action.']),
+    ...(plan.length ? plan.map(({ domain, action }) => `- ${domain.title} : ${action}`)
+      : [hasEligible ? 'Aucune action prioritaire nécessaire : les domaines évalués sont déjà protecteurs.' : 'Complète davantage le test pour obtenir un plan d’action.']),
     '',
     'À maintenir :',
     ...(prot.length ? prot.map((d) => `- ${d.title} - ${d.score.toFixed(1).replace('.', ',')}/4 : ${d.maintain}`) : ['Aucun domaine protecteur complet pour le moment.']),
