@@ -56,13 +56,20 @@ test('cohérence du rapport : domaine facultatif ignoré, profil tout protecteur
   assert.doesNotMatch(htmlFull, /Réponds à au moins 3 questions/);
 
   // 2. Trois domaines complets à 2,6/4 + un domaine rouge incomplet (4/5 à 0,0/4) :
-  // le caractère provisoire apparaît en synthèse et « À surveiller » ne dit plus « Ni rouges ».
+  // le rouge passe en tête des priorités (FL-04), avec la mention provisoire.
   const edge = emptyState(cfg);
   for (const d of cfg.domains) edge.answers[d.id] = [4, 4, 4, 4, 4];
   for (const id of ['relations', 'activite', 'travail']) edge.answers[id] = [3, 3, 3, 2, 2];
   edge.answers.sommeil = [0, 0, 0, 0, null];
   const htmlEdge = reportHTML(cfg, edge, { date: '10/12/2026', who: 'Test' });
-  assert.match(htmlEdge, /0,0 · provisoire/);
-  assert.match(htmlEdge, /dont un signal rouge/);
-  assert.doesNotMatch(htmlEdge, /Ni rouges, ni encore protecteurs/);
+  assert.match(htmlEdge, /c-prio"><p class="bh-col-k">À travailler d’abord<\/p><p class="bh-col-s">[^<]*<\/p><ul><li><a href="#prio-sommeil"[^>]*>[^<]*<\/a> <span>0,0 · provisoire<\/span>/);
+  assert.match(htmlEdge, /Ni rouges, ni encore protecteurs/);
+
+  // 3. Quatre rouges : le quatrième reste hors du top 3 et « À surveiller » le signale.
+  const reds = emptyState(cfg);
+  for (const d of cfg.domains) reds.answers[d.id] = [4, 4, 4, 4, 4];
+  for (const id of ['sommeil', 'relations', 'activite', 'travail']) reds.answers[id] = [1, 1, 1, 1, 1];
+  const htmlReds = reportHTML(cfg, reds, { date: '10/12/2026', who: 'Test' });
+  assert.match(htmlReds, /dont un signal rouge/);
+  assert.doesNotMatch(htmlReds, /Ni rouges, ni encore protecteurs/);
 });

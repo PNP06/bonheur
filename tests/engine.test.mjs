@@ -35,11 +35,23 @@ test('priorités : trois au plus, du plus bas au plus haut, et deux actions pour
   assert.ok(plan.length <= 5);
 });
 
-test('un domaine incomplet passe après les domaines complets', () => {
+test('un domaine incomplet passe après les domaines complets, sauf s’il est rouge', () => {
   const s = emptyState(cfg);
   fill(s, 'relations', 2);
-  s.answers.sommeil = [0, 0, 0, null, null];
+  s.answers.sommeil = [2, 2, 2, null, null];
   assert.deepEqual(priorities(cfg, s).map((d) => d.id), ['relations', 'sommeil']);
+  s.answers.sommeil = [0, 0, 0, null, null];
+  assert.deepEqual(priorities(cfg, s).map((d) => d.id), ['sommeil', 'relations']);
+});
+
+test('FL-04 : un rouge à 0/4 sur quatre réponses n’est pas évincé par trois domaines complets à 2,6', () => {
+  const s = emptyState(cfg);
+  const ids = cfg.domains.filter((d) => !d.optional).map((d) => d.id);
+  for (const id of ids.slice(0, 3)) s.answers[id] = [3, 3, 3, 2, 2];
+  s.answers[ids[3]] = [0, 0, 0, 0, null];
+  const prio = priorities(cfg, s).map((d) => d.id);
+  assert.equal(prio[0], ids[3]);
+  assert.equal(prio.length, 3);
 });
 
 test('protecteurs et domaines à consolider', () => {

@@ -64,11 +64,13 @@ export function progress(cfg, state) {
 
 const completed = (cfg, state) => summaries(cfg, state).filter((d) => !d.skipped && d.complete && d.score !== null);
 
-/** Domaines assez renseignés pour orienter : complets d'abord, puis du plus bas au plus haut. */
+/** Domaines assez renseignés pour orienter : les rouges d'abord (même incomplets, audit FL-04, 10 décembre 2026),
+ * puis les complets, puis du plus bas au plus haut. */
 export function guidanceCandidates(cfg, state) {
+  const red = (d) => d.score <= cfg.thresholds.red;
   return summaries(cfg, state)
     .filter((d) => !d.skipped && d.score !== null && d.answered >= cfg.thresholds.minAnswers)
-    .sort((a, b) => (a.complete !== b.complete ? (a.complete ? -1 : 1) : a.score - b.score));
+    .sort((a, b) => (red(a) !== red(b) ? (red(a) ? -1 : 1) : a.complete !== b.complete ? (a.complete ? -1 : 1) : a.score - b.score));
 }
 
 export function priorities(cfg, state) {
