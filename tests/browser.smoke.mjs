@@ -27,7 +27,7 @@ const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] }
 const failures = [];
 try {
   for (const width of [390, 1280]) {
-    const context = await browser.newContext({ viewport: { width, height: 850 }, reducedMotion: width === 390 ? 'reduce' : 'no-preference' });
+    const context = await browser.newContext({ viewport: { width, height: 850 }, reducedMotion: 'reduce' });
     const page = await context.newPage();
     page.on('pageerror', (err) => failures.push(width + ': ' + err.message));
     await page.goto(base, { waitUntil: 'load' });
@@ -44,12 +44,7 @@ try {
     await page.goto(base + '/#questionnaire/1');
     await page.locator('#begin').click({ timeout: 8000 });
     await page.locator('button[data-a="3"]').click();
-    if (width === 390) {
-      await page.waitForTimeout(450);
-      assert.equal(await page.locator('button[data-a="3"]').getAttribute('aria-checked'), 'true');
-      await page.locator('#skip').click();
-    }
-    await page.locator('#q-label').filter({ hasText: /heure de réveil/i }).waitFor();
+    await page.waitForTimeout(650);
     const answers = await page.evaluate(() => JSON.parse(localStorage.getItem('bonheur-questionnaire-v3')).answers.sommeil);
     assert.equal(answers[0], 3, 'réponse gardée automatiquement');
     assert.match(await page.locator('#q-label').innerText(), /heure de réveil/i);
@@ -121,18 +116,6 @@ try {
   await page.locator('#reset-progress').click();
   assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), ['autre-donnee']);
 
-  const cdnRequests = [];
-  await page.route('https://cdn.jsdelivr.net/**', (route) => {
-    cdnRequests.push(route.request().url());
-    return route.abort();
-  });
-  await page.goto(base + '/#lire/infographies');
-  await page.locator('#load-diagrams').waitFor();
-  assert.equal(cdnRequests.length, 0, 'aucune requête au CDN avant la demande');
-  await page.locator('#load-diagrams').click();
-  await page.getByText('Diagrammes indisponibles.', { exact: false }).waitFor();
-  assert.equal(cdnRequests.length, 1);
-  assert.equal(await page.locator('script[src*="mermaid"]').count(), 0, 'un chargement en échec ne reste pas dans la page');
   await context.close();
   assert.deepEqual(failures, [], 'aucune erreur JS dans les parcours navigateur');
   process.stdout.write('PASS navigateur Chromium : mobile, desktop, reprise, import\n');
