@@ -126,6 +126,6 @@ test('cohérence synthèse texte : un profil tout protecteur ne demande pas de c
   cfg.domains.forEach((d) => fill(s, d.id, 4));
   const txt = textSummary(cfg, s);
   assert.doesNotMatch(txt, /complète au moins|Complète davantage/);
-  assert.match(txt, /Aucune priorité sous 2,6\/4/);
+  assert.match(txt, /aucun domaine à 2,6\/4 ou moins/);
   assert.match(txt, /déjà protecteurs/);
 });

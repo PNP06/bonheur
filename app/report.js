@@ -55,7 +55,7 @@ export function reportHTML(cfg, state, meta, opts = {}) {
   const hasEligible = all.some((d) => d.eligible);
   const maxPrio = String(cfg.thresholds.priorityMax).replace('.', ',');
   const need = `Réponds à au moins ${cfg.thresholds.minAnswers} questions dans un domaine pour faire apparaître des priorités.`;
-  const noPrio = hasEligible ? `Aucune priorité sous ${maxPrio} sur 4 pour le moment : protège ce qui te porte déjà.` : need;
+  const noPrio = hasEligible ? `Aucune priorité pour le moment : aucun pétale à ${maxPrio} sur 4 ou moins.` : need;
   const noPlan = hasEligible ? 'Aucune action prioritaire nécessaire : les domaines évalués sont déjà protecteurs.' : need;
   const who = opts.example ? 'Camille' : meta.who;
   const ids = new Set([...prio, ...prot].map((d) => d.id));

@@ -109,7 +109,7 @@ export function textSummary(cfg, state) {
     '',
     'Priorités probables :',
     ...(prio.length ? prio.map((d, i) => `${i + 1}. ${d.title} - ${statusText(d)}`)
-      : [hasEligible ? `Aucune priorité sous ${maxPrio}/4 pour le moment : protège ce qui te porte déjà.` : `Aucune priorité calculée : complète au moins ${cfg.thresholds.minAnswers} réponses dans un domaine.`]),
+      : [hasEligible ? `Aucune priorité pour le moment : aucun domaine à ${maxPrio}/4 ou moins.` : `Aucune priorité calculée : complète au moins ${cfg.thresholds.minAnswers} réponses dans un domaine.`]),
     '',
     'Actions à essayer cette semaine :',
     ...(plan.length ? plan.map(({ domain, action }) => `- ${domain.title} : ${action}`)
