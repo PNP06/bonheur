@@ -7,7 +7,7 @@ import { CHAPTERS, BONUS } from '../app/content.js';
 import { ACCOMP, EXERCICES, exerciceHTML, cxSteps } from '../app/formation.js';
 import { LECONS } from '../app/lecons.js';
 import { PIECES } from '../app/exemple.js';
-import { chapitreTermine, chapitreFini, chapitresRestants, parcoursCode, parcoursReset } from '../app/parcours.js';
+import { chapitreTermine, chapitreFini, chapitresRestants, parcoursCode, parcoursReset, parcoursDetails, parcoursRestore, noteChapitre, chapitreEnCours } from '../app/parcours.js';
 
 beforeEach(() => parcoursReset());
 
@@ -34,4 +34,23 @@ test('un chapitre bonus se termine sans compter pour le test final ni pour le fi
   assert.equal(chapitreFini(BONUS[0].id), true);
   assert.deepEqual(chapitresRestants(), avant);
   assert.equal(parcoursCode(), code);
+});
+
+test('le fichier de reprise garde le chapitre bonus commencé ou terminé, et accepte un ancien fichier sans lui', () => {
+  const id = BONUS[0].id;
+  noteChapitre(id, { ev: [['a', 0, 1]], step: 2 });
+  chapitreTermine(id);
+  const details = JSON.parse(JSON.stringify(parcoursDetails()));
+  assert.deepEqual(details.bonus, [id]);
+  const code = parcoursCode();
+  parcoursReset();
+  assert.equal(parcoursRestore(details), true);
+  assert.equal(chapitreFini(id), true);
+  assert.deepEqual(chapitreEnCours(id), { ev: [['a', 0, 1]], step: 2 });
+  assert.equal(parcoursCode(), code, 'le code du parcours (diplôme) ne change pas');
+  parcoursReset();
+  assert.equal(parcoursRestore({ encours: {}, qz: null }), true, 'ancien fichier v2 sans bonus');
+  assert.equal(chapitreFini(id), false);
+  parcoursRestore({ bonus: ['inconnu', CHAPTERS[0].id] });
+  assert.equal(chapitreFini(CHAPTERS[0].id), false, 'un chapitre du parcours ne se valide pas par ce champ');
 });
