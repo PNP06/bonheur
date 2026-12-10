@@ -18,7 +18,9 @@ et L'Art d'être heureux (`Artheureux/`).
 - Le site **tutoie** partout (décision de David, 1er décembre 2026) : accueil, Comprendre, test, rapport, diplôme, fenêtres, méthode, `docs/questionnaire-operationnel.md`. Garder le « tu » dans tout nouveau texte. Seules les règles adultes de L’Art d’être heureux (`Artheureux/data/adult.json`, texte du livre) restent au « vous ».
 - Le questionnaire est une aide à l'orientation, pas un diagnostic ni une échelle validée : ne pas le présenter autrement.
 - Les réponses ne quittent jamais le navigateur (stockage local et fichier de reprise). Ne pas ajouter de service externe ;
-  la seule exception est Mermaid, chargé depuis jsDelivr uniquement sur la page Visualisations.
+  les seules exceptions sont Mermaid, chargé depuis jsDelivr uniquement sur la page Visualisations, et le pied de page
+  commun DDlab `https://ddlab.fr/pied.js` (© et mentions légales, partagé par les sites DDlab ; gardé par décision de David
+  le 10 décembre 2026, à ne pas retirer lors d’un audit).
 - Les noms de premier niveau des modules `app/*.js` doivent rester uniques : `scripts/bundle.py` les concatène dans une seule portée.
 
 ## Vérifier
