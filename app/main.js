@@ -11,7 +11,7 @@ import { fleurSVG, petalsOf } from './fleur.js';
 import { comprendreHTML, comprendreSpy, resetComprendreSpy, comprendrePageOf } from './comprendre.js';
 import { wireFormation, RAPPELS, cxSteps } from './formation.js';
 import { presentationHTML } from './presentation.js';
-import { parcoursLoad, chapitreFini, chapitreTermine, chapitreEnCours, noteChapitre, quizEnCours, noteQuiz, quizFini, comprendreFini, chapitresRestants, parcoursCode, parcoursFromCode, parcoursDetails, parcoursRestore, diplomeActuel, diplomeOuvert, diplomeTelecharge, diplomeCharge } from './parcours.js';
+import { parcoursLoad, parcoursReset, chapitreFini, chapitreTermine, chapitreEnCours, noteChapitre, quizEnCours, noteQuiz, quizFini, comprendreFini, chapitresRestants, parcoursCode, parcoursFromCode, parcoursDetails, parcoursRestore, diplomeActuel, diplomeOuvert, diplomeTelecharge, diplomeCharge } from './parcours.js';
 import { dessinerDiplome, dipPolicesPretes, diplomePNG, diplomeNomFichier, lireCle, cleValide } from './diplome.js';
 import { QUIZ } from './formation.js';
 import { artHTML, artBind } from './art.js';
@@ -191,7 +191,7 @@ function journeyHTML() {
 
 function header(title, sub = '') {
   const reading = !['screen', 'end', 'exemple'].includes(state.view);
-  return `<header class="top"><div class="top-row">
+  return `<header class="top"><a class="skip-main" id="skip-main" href="#app">Aller au contenu</a><div class="top-row">
       <a class="brand" href="#" aria-label="Bonheur, accueil"><i>DD</i><span>Bonheur</span></a>
       ${reading ? siteNav() : `<div class="top-title"><b>${esc(title)}</b>${sub ? `<span>${sub}</span>` : ''}</div>`}
       ${state.view === 'comprendre' ? `<button class="btn small top-keep" data-keep>${icon('download')}<span>Enregistrer<span class="lbl-long"> ma progression</span></span></button>` : ''}
@@ -203,7 +203,8 @@ function header(title, sub = '') {
 }
 
 function siteFooter() {
-  return `<footer class="site"><span>Information générale, pas diagnostic. Un projet <a href="https://ddlab.fr" rel="noopener">DD Lab</a>.</span><span><a href="#comprendre">Les racines</a> · <a href="#questionnaire">Le test</a> · <a href="#art/adulte">L’Art d’être heureux</a> · <a href="#methode">Méthode et sources</a> · Version du test ${esc(cfg.version)}</span></footer>`;
+  return `<footer class="site"><span>Information générale, pas diagnostic. Un projet <a href="https://ddlab.fr" rel="noopener">DD Lab</a>.</span><span><a href="#comprendre">Les racines</a> · <a href="#questionnaire">Le test</a> · <a href="#art/adulte">L’Art d’être heureux</a> · <a href="#methode">Méthode et sources</a> · Version du test ${esc(cfg.version)}</span>
+    <span><button type="button" class="hv-linkbtn" id="reset-progress">Effacer ma progression locale</button></span></footer>`;
 }
 
 /** Première partie à faire : la première incomplète (ou la première). */
@@ -637,6 +638,13 @@ const setStatus = (msg) => { const s = $('#sum-status'); if (s) s.innerHTML = `$
 
 function bind() {
   document.querySelectorAll('[data-anchor]').forEach(bindAnchor);
+  $('#skip-main')?.addEventListener('click', (event) => {
+    const heading = $('#app h1, #app h2');
+    if (!heading) return;
+    event.preventDefault();
+    heading.tabIndex = -1;
+    heading.focus();
+  });
   $('#resume')?.addEventListener('click', openResume);
   $('#resume-bottom')?.addEventListener('click', openResume);
   $('#pause')?.addEventListener('click', openPause);
@@ -649,6 +657,25 @@ function bind() {
   $('#reset')?.addEventListener('click', () => {
     if (!confirm('Effacer toutes tes réponses de ce navigateur ?')) return;
     state.q = emptyState(cfg); saveAnswers(); goHash('#questionnaire');
+  });
+  $('#reset-progress')?.addEventListener('click', () => {
+    if (!confirm('Effacer les réponses, la progression et l’accès au test gardés dans ce navigateur ? Garde ton fichier de reprise si tu veux retrouver ta progression.')) return;
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(LIEU_KEY);
+    } catch {
+      toast('Impossible d’effacer les données gardées dans ce navigateur.');
+      return;
+    }
+    parcoursReset();
+    clearTimeout(advanceTimer);
+    state.q = emptyState(cfg);
+    state.screen = 0;
+    state.pos = 'open';
+    state.landing = null;
+    state.meta.who = '';
+    goHash('#');
+    toast('Ta progression locale a été effacée.');
   });
   document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => goScreen(Number(b.dataset.go))));
   if (state.view === 'screen') {

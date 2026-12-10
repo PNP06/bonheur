@@ -113,7 +113,7 @@ export function artHTML(data, segs) {
   const rules = data[ed].rules;
   const [mode = '', id = ''] = segs.slice(1);
   const pdf = Boolean(data.downloads?.[ed]?.available);
-  const tail = ['ressenti', 'categorie', 'theme', 'regle'].includes(mode) && id ? `/${mode}/${id}` : '';
+  const tail = ['ressenti', 'categorie', 'theme', 'regle'].includes(mode) && id ? `/${mode}/${escapeHtml(encodeURIComponent(id))}` : '';
   const tabs = `<nav class="art-tabs" aria-label="Choisir une édition">${Object.entries(EDITIONS).map(([k, e]) => `<a href="#art/${e.route}${tail}"${k === ed ? ' aria-current="page"' : ''}><b>${escapeHtml(e.label)}</b><span>${escapeHtml(e.audience)}</span></a>`).join('')}</nav>`;
   const dl = pdf ? `<a class="btn" href="${EDITIONS[ed].download}" download>Télécharger le PDF</a>` : '<span class="btn" aria-disabled="true">PDF en préparation</span>';
   if (mode === 'regle') {
