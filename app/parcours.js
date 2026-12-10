@@ -5,7 +5,7 @@
 // Comme les réponses du test, cet état reste dans ce navigateur (localStorage) et voyage dans le fichier de
 // reprise (app/resume.js). Rien n'est envoyé. Les personnes qui avaient déjà commencé le test gardent l'accès.
 
-import { CHAPTERS, TOUS_CHAPITRES } from './content.js';
+import { CHAPTERS, BONUS, TOUS_CHAPITRES } from './content.js';
 import { diplomeCle, cleValide, cleTexte, cleDepuisTexte, dipAujourdhui } from './diplome.js';
 
 const PARCOURS_KEY = 'bonheur-comprendre-v1';
@@ -123,9 +123,11 @@ export function parcoursFromCode(code) {
   pSave();
 }
 
-/** Détails transférables d'un chapitre ou du test final (format de sauvegarde v2). */
+/** Détails transférables d'un chapitre ou du test final (format de sauvegarde v2).
+ * bonus : les chapitres bonus terminés. Ils voyagent ici et non dans parcoursCode(), qui ne décrit que le parcours
+ * du diplôme (décision de David, 10 décembre 2026 : la progression du bonus ne se perd pas en changeant d'appareil). */
 export function parcoursDetails() {
-  return JSON.parse(JSON.stringify({ encours: pState.encours, qz: pState.qz }));
+  return JSON.parse(JSON.stringify({ encours: pState.encours, qz: pState.qz, bonus: BONUS.filter((c) => pState.done.has(c.id)).map((c) => c.id) }));
 }
 
 /** Réimporte uniquement les états structurés valides, sans effacer le parcours local. */
@@ -134,9 +136,11 @@ export function parcoursRestore(details) {
   const encours = details.encours;
   if (encours && typeof encours === 'object' && !Array.isArray(encours)) {
     for (const [id, value] of Object.entries(encours)) {
-      if (CHAPTERS.some((c) => c.id === id) && enCoursValide(value)) pState.encours[id] = { ev: value.ev, step: value.step };
+      if (estChapitre(id) && enCoursValide(value)) pState.encours[id] = { ev: value.ev, step: value.step };
     }
   }
+  // Anciens fichiers v2 sans « bonus » : rien à faire.
+  if (Array.isArray(details.bonus)) details.bonus.forEach((id) => { if (BONUS.some((c) => c.id === id)) pState.done.add(id); });
   if (details.qz !== undefined && details.qz !== null && enCoursValide(details.qz)) pState.qz = details.qz;
   pSave();
   return true;
